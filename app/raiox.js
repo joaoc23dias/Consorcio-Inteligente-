@@ -36,10 +36,10 @@ const FOLGA = { 1: 900, 2: 1500, 4: 3000, 8: 6000, 12: 9000 };
 export const FAIXA = { 1: 'até R$ 1 mil', 2: 'entre R$ 1 mil e R$ 2 mil', 4: 'entre R$ 2 mil e R$ 4 mil', 8: 'entre R$ 4 mil e R$ 8 mil', 12: 'acima de R$ 8 mil' };
 
 export const PERGUNTAS = [
-  { id: 'obj', t: 'O que você quer conquistar primeiro?', op: [['imovel', 'Imóvel para morar'], ['renda', 'Imóvel para gerar renda'], ['terreno', 'Terreno ou construção'], ['veiculo', 'Veículo'], ['empresa', 'Algo para a empresa'], ['decidir', 'Ainda estou decidindo']], prov: 'Primeira camada gravada. Ela já muda o que vem dentro.' },
+  { id: 'obj', t: 'O que você quer conquistar primeiro?', op: [['imovel', 'Imóvel para morar'], ['renda', 'Imóvel para gerar renda'], ['terreno', 'Terreno ou construção'], ['veiculo', 'Veículo'], ['empresa', 'Algo para a empresa'], ['decidir', 'Ainda estou decidindo']], prov: '' },
   { id: 'mes', t: 'Quanto cabe no seu mês, com folga?', op: [['1', 'Até R$ 1 mil'], ['2', 'R$ 1 mil a R$ 2 mil'], ['4', 'R$ 2 mil a R$ 4 mil'], ['8', 'R$ 4 mil a R$ 8 mil'], ['12', 'Acima de R$ 8 mil']], prov: 'Essa resposta mudou bastante o seu cenário.' },
   { id: 'tempo', t: 'Quando você quer o crédito na mão?', op: [['ja', 'O quanto antes'], ['12m', 'Nos próximos 12 meses'], ['3a', 'Entre 1 e 3 anos'], ['plano', 'Sem pressa, quero planejar']], prov: 'Com essa, o seu caminho já tem forma.' },
-  { id: 'rec', t: 'Você tem algo guardado para usar como lance?', op: [['0', 'Ainda não'], ['10', 'Até 10% do crédito'], ['30', 'Entre 10% e 30%'], ['31', 'Mais de 30%']], prov: 'Falta uma. É ela que fecha o lacre.' },
+  { id: 'rec', t: 'Você tem algo guardado para usar como lance?', op: [['0', 'Ainda não'], ['10', 'Até 10% do crédito'], ['30', 'Entre 10% e 30%'], ['31', 'Mais de 30%']], prov: 'Falta uma para o seu Raio-X.' },
   { id: 'pri', t: 'O que pesa mais na sua decisão?', op: [['seg', 'Segurança: não apertar o orçamento'], ['vel', 'Velocidade: usar logo o crédito'], ['cres', 'Crescimento: somar patrimônio'], ['custo', 'Custo: pagar menos no total']], prov: '' },
 ];
 
@@ -48,7 +48,7 @@ export const brl = (v, cents = false) =>
 
 export function perfil(r) {
   if ((r.tempo === 'ja' || r.tempo === '12m') && (r.rec === '30' || r.rec === '31' || r.pri === 'vel')) return ['O Acelerador', 'Você quer o crédito logo e tem como acelerar.'];
-  if (r.pri === 'cres' || r.obj === 'renda' || r.obj === 'empresa') return ['O Construtor de Patrimônio', 'Você pensa em patrimônio como algo que se soma, um ativo depois do outro.'];
+  if (r.pri === 'cres' || r.obj === 'renda' || r.obj === 'empresa') return ['O Construtor de Patrimônio', 'Você pensa em patrimônio como algo que se soma, um bem depois do outro.'];
   if (r.pri === 'custo' || r.tempo === 'plano') return ['O Estrategista', 'Você prefere decidir com calma e pagar menos no total.'];
   return ['O Guardião', 'Para você, segurança vem antes de qualquer pressa.'];
 }

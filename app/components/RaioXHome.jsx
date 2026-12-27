@@ -1,0 +1,88 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import { track } from '@vercel/analytics';
+import './../home-inteligente.css';
+import './../cartas-inteligente.css';
+import './../paginas-inteligente.css';
+import { WHATSAPP } from '../content';
+import { PERGUNTAS, calcula, perfil, brl, codifica, FAIXA } from '../raiox';
+import { RX as C } from './paginasCopy';
+
+const wa = (t) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+
+export default function RaioXHome() {
+  const [passo, setPasso] = useState(-1);
+  const [r, setR] = useState({});
+  const [nome, setNome] = useState('');
+  const foco = useRef(null);
+  useEffect(() => { if (passo >= 0) foco.current?.focus({ preventScroll: true }); }, [passo]);
+  const fim = passo >= PERGUNTAS.length;
+  const q = PERGUNTAS[passo];
+  const rot = (id) => { const p = PERGUNTAS.find((x) => x.id === id); return (p.op.find(([v]) => v === r[id]) || [, ''])[1]; };
+
+  const escolhe = (v) => {
+    const novo = { ...r, [q.id]: v };
+    setR(novo); setPasso(passo + 1); track('raiox_resposta', { p: q.id, v });
+    if (passo + 1 >= PERGUNTAS.length) track('raiox_fim', {});
+  };
+
+  let res = null;
+  if (fim) {
+    const k = calcula(r); const [pNome, pTxt] = perfil(r);
+    const serie = String(Date.now()).slice(-5);
+    const link = `/raio-x?d=${codifica({ r, nome: nome.trim() || 'você', serie })}`;
+    res = { k, pNome, pTxt, link };
+  }
+
+  return (
+    <section className="hi rxh" id="estrategia" aria-labelledby="rxh-t">
+      <div className="rxh-grade">
+        <div className="rxh-esq">
+          <h2 id="rxh-t" className="hi-h2">{C.h2}</h2>
+          <p className="rxh-lead">{C.lead}</p>
+          {passo < 0 && (
+            <div className="rxh-inicio">
+              <button type="button" className="bt bt-ouro" onClick={() => { setPasso(0); track('raiox_inicio', {}); }}>{C.cta}</button>
+              <p className="rxh-meta">{C.meta}</p>
+            </div>
+          )}
+          {q && (
+            <fieldset key={passo} className="rxh-q">
+              <legend><span className="rxh-prog">{C.prog.replace('{n}', passo + 1).replace('{t}', PERGUNTAS.length)}</span><span className="rxh-qt" ref={foco} tabIndex={-1}>{q.t}</span></legend>
+              <div className="rxh-ops">{q.op.map(([v, t]) => <button key={v} type="button" onClick={() => escolhe(v)}>{t}</button>)}</div>
+              {passo > 0 && <button type="button" className="rxh-voltar" onClick={() => setPasso(passo - 1)}>{C.voltar}</button>}
+            </fieldset>
+          )}
+          {res && (
+            <div className="rxh-res" role="status">
+              <h3 ref={foco} tabIndex={-1}>{res.pNome}</h3>
+              <p>{res.pTxt} {C.pronto}</p>
+              <dl>
+                <div><dt>{C.rCheia}</dt><dd className="hi-num">{brl(res.k.c[0])}</dd><small>{C.rCheiaNota.replace('{p}', brl(res.k.c[1], true)).replace('{m}', res.k.c[3]).replace('{r}', brl(res.k.c[1] * 3))}</small></div>
+              </dl>
+              {res.k.meia && res.k.meia[0] > res.k.c[0] && <p className="rxh-meia">{C.rMeiaLinha.replace('{c}', brl(res.k.meia[0])).replace('{p}', brl(res.k.meia[2], true)).replace('{cheia}', brl(res.k.meia[1], true)).replace('{r}', brl(res.k.meia[1] * 3))}</p>}
+              <label className="rxh-nome"><span className="rotulo">{C.nomeL}</span><input value={nome} onChange={(e) => setNome(e.target.value.slice(0, 18))} placeholder={C.nomePh} autoComplete="given-name" /></label>
+              <div className="ci-acoes">
+                <a className="bt bt-ouro" href={res.link} target="_blank" rel="noopener" onClick={() => track('raiox_abrir', {})}>{C.abrir}</a>
+                <a className="ci-link" href={wa(C.msg.replace('{perfil}', res.pNome).replace('{credito}', brl(res.k.c[0])).replace('{mes}', FAIXA[r.mes] || ''))} target="_blank" rel="noopener noreferrer">{C.levar}</a>
+              </div>
+              <p className="ci-micro rxh-nota">{C.nota}</p>
+            </div>
+          )}
+        </div>
+
+        <aside className="rxh-ficha" aria-label={C.fichaAria}>
+          <header><b>{C.ficha}</b><span>{fim ? C.fichaOk : C.fichaN.replace('{n}', Object.keys(r).length)}</span></header>
+          <ol>
+            {PERGUNTAS.map((p, i) => (
+              <li key={p.id} className={r[p.id] ? 'on' : passo === i ? 'agora' : ''}>
+                <span>{C.campos[p.id]}</span><b>{r[p.id] ? rot(p.id) : '\u00a0'}</b>
+              </li>
+            ))}
+          </ol>
+          <div className="rxh-barra" aria-hidden="true"><i style={{ width: `${(Object.keys(r).length / PERGUNTAS.length) * 100}%` }} /></div>
+        </aside>
+      </div>
+    </section>
+  );
+}

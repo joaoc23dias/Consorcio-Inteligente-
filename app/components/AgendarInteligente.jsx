@@ -1,0 +1,100 @@
+'use client';
+import { useEffect, useState } from 'react';
+import { track } from '@vercel/analytics';
+import './../home-inteligente.css';
+import './../cartas-inteligente.css';
+import './../paginas-inteligente.css';
+import { WHATSAPP } from '../content';
+import { enviaLead, whatsValido } from './lead';
+import { AG as C } from './paginasCopy';
+
+const OBJETIVOS = ['Imóvel', 'Veículo', 'Patrimônio'];
+function proximoDiaUtil() {
+  const hoje = new Date(); const d = new Date(hoje);
+  do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0 || d.getDay() === 6);
+  const amanha = new Date(hoje); amanha.setDate(hoje.getDate() + 1);
+  return d.toDateString() === amanha.toDateString() ? 'Amanhã' : d.toLocaleDateString('pt-BR', { weekday: 'long' }).replace(/^./, (c) => c.toUpperCase());
+}
+
+export default function AgendarInteligente() {
+  const [horarios, setHorarios] = useState(['Amanhã às 9h', 'Amanhã às 14h']);
+  const [objetivo, setObjetivo] = useState(OBJETIVOS[0]);
+  const [horario, setHorario] = useState(0);
+  const [erros, setErros] = useState({});
+  const [plano, setPlano] = useState(null);
+
+  useEffect(() => {
+    const dia = proximoDiaUtil(); setHorarios([`${dia} às 9h`, `${dia} às 14h`]);
+    const q = new URLSearchParams(window.location.search);
+    const credito = Number(q.get('credito')); const bem = q.get('bem');
+    if (!credito || !['imovel', 'veiculo'].includes(bem)) return;
+    const meia = Number(q.get('meia')); const prazo = Number(q.get('prazo'));
+    const f0 = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    const f2 = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 });
+    setObjetivo(bem === 'imovel' ? 'Imóvel' : 'Veículo');
+    setPlano(`carta de ${f0(credito)} para ${bem === 'imovel' ? 'imóvel' : 'veículo'}${prazo ? `, ${prazo} meses` : ''}${meia ? `, ½ parcela de ${f2(meia)}` : ''}`);
+  }, []);
+
+  function enviar(e) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const nome = form.nome.value.trim();
+    const whatsapp = form.whatsapp.value.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
+    const cidade = form.cidade.value.trim();
+    const novos = {};
+    if (!nome) novos.nome = C.eNome;
+    if (!whatsValido(whatsapp)) novos.whatsapp = C.eWhats;
+    if (!form.ok.checked) novos.ok = C.eOk;
+    setErros(novos);
+    if (Object.keys(novos).length) { form[Object.keys(novos)[0]].focus(); return; }
+    const h = horarios[horario];
+    const texto = `Olá, João! Sou ${nome}${cidade ? `, de ${cidade}` : ''}. Quero conquistar: ${objetivo}.${plano ? ` Fiz a conta no simulador: ${plano}.` : ''} Melhor horário para a ligação: ${h.toLowerCase()}. Meu WhatsApp: ${whatsapp}.`;
+    enviaLead({ origem: 'agendamento', nome, whatsapp, cidade, respostas: { Objetivo: objetivo, Horário: h, ...(plano ? { Simulação: plano } : {}) }, consentimento: true, site: form.site.value });
+    track('formulario_enviado', { objetivo });
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+  }
+
+  const campo = (id, rot, props) => (
+    <div className="ag-campo">
+      <label htmlFor={`ag-${id}`}>{rot}</label>
+      <input id={`ag-${id}`} name={id} aria-invalid={!!erros[id]} aria-describedby={erros[id] ? `ag-e-${id}` : undefined} {...props} />
+      {erros[id] && <p id={`ag-e-${id}`} className="ag-erro" role="alert">{erros[id]}</p>}
+    </div>
+  );
+
+  return (
+    <section className="hi ag" id="diagnostico" aria-labelledby="ag-t">
+      <div className="ag-grade">
+        <div>
+          <h2 id="ag-t" className="hi-h2">{C.h2}</h2>
+          <p className="ag-lead">{C.lead}</p>
+          <p className="ag-leva-t">{C.levaT}</p>
+          <ul className="ag-leva">{C.leva.map((x) => <li key={x}>{x}</li>)}</ul>
+          <p className="ag-agenda">{C.agenda}</p>
+        </div>
+        <form className="ag-form" noValidate onSubmit={enviar}>
+          {plano && <p className="plano-vindo ag-plano" role="status">{C.plano.replace('{plano}', plano)}</p>}
+          {campo('nome', C.lNome, { type: 'text', autoComplete: 'name', placeholder: C.pNome })}
+          {campo('whatsapp', C.lWhats, { type: 'tel', inputMode: 'tel', autoComplete: 'tel', placeholder: '(19) 99999-9999' })}
+          {campo('cidade', C.lCidade, { type: 'text', autoComplete: 'address-level2', placeholder: C.pCidade })}
+          <div role="group" aria-labelledby="ag-r-obj"><span className="rotulo" id="ag-r-obj">{C.lObj}</span>
+            <div className="seg">{OBJETIVOS.map((o) => <button key={o} type="button" aria-pressed={objetivo === o} onClick={() => setObjetivo(o)}>{o}</button>)}</div></div>
+          <div role="group" aria-labelledby="ag-r-h"><span className="rotulo" id="ag-r-h">{C.lHora}</span>
+            <div className="seg">{horarios.map((h, i) => <button key={h} type="button" aria-pressed={horario === i} onClick={() => setHorario(i)}>{h}</button>)}</div></div>
+          <label className="ag-ok"><input type="checkbox" name="ok" aria-invalid={!!erros.ok} /><span>{C.ok} <a href="/privacidade">{C.okLink}</a></span></label>
+          {erros.ok && <p className="ag-erro" role="alert">{erros.ok}</p>}
+          <input type="text" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" className="ag-isca" />
+          <button type="submit" className="bt bt-ouro ag-enviar">{C.enviar}</button>
+          <p className="ag-calma">{C.calma}</p>
+        </form>
+      </div>
+      <div className="ag-faq">
+        <h3 className="hi-h2 ag-faq-t">{C.faqH}</h3>
+        <div className="faq">
+          {C.faq.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          <a href="/duvidas" className="ci-link claro">{C.todas}</a>
+        </div>
+      </div>
+    </section>
+  );
+}

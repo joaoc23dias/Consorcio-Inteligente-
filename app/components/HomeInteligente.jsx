@@ -217,7 +217,7 @@ function iniciar() {
     .observe(document.querySelector('#plano .acao'));
   ['grafico'].forEach((id) => new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); conferir(); }).observe($(id)));
   new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); conferir(); }).observe(document.querySelector('.leituras'));
-  document.querySelectorAll('#conduz .acao, #mes').forEach((el) => new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); conferir(); }).observe(el));
+  document.querySelectorAll('#conduz .acao, #mes, #estrategia, #diagnostico').forEach((el) => new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); conferir(); }).observe(el));
 
   document.querySelectorAll('.vplay').forEach((bt) => bt.onclick = () => { const box = bt.parentElement, v = box.querySelector('video'); v.controls = true; box.classList.add('tocando'); v.play(); v.focus(); });
 

@@ -1,5 +1,4 @@
-import Simulador, { SimFim } from '../../components/Simulador';
-import Comparativo from '../../components/Comparativo';
+import SimuladorInteligente from '../../components/SimuladorInteligente';
 
 export const metadata = {
   title: 'Simulador de consórcio de imóvel e veículo HS | João Dias',
@@ -11,9 +10,7 @@ export const metadata = {
 export default function PaginaSimulador() {
   return (
     <>
-      <Simulador />
-      <Comparativo />
-      <SimFim />
+      <SimuladorInteligente />
     </>
   );
 }

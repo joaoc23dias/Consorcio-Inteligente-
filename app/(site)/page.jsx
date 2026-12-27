@@ -1,15 +1,15 @@
 import HomeInteligente from '../components/HomeInteligente';
-import EstrategiaPresente from '../components/EstrategiaPresente';
-import Agendar from '../components/Agendar';
+import RaioXHome from '../components/RaioXHome';
+import AgendarInteligente from '../components/AgendarInteligente';
 
 // Início: simulador com a tabela HS, como funciona pela rolagem, clientes, fontes oficiais,
-// quem conduz, o diagnóstico por e-mail e o agendamento.
+// quem conduz, o Raio-X Patrimonial na tela e o agendamento do diagnóstico.
 export default function Home() {
   return (
     <>
       <HomeInteligente />
-      <EstrategiaPresente />
-      <Agendar />
+      <RaioXHome />
+      <AgendarInteligente />
     </>
   );
 }
