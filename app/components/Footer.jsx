@@ -34,15 +34,16 @@ export default function Footer() {
             {' · '}
             <a href="https://hsconsorcios.com.br/wp-content/uploads/2025/01/Regulamento-Geral.-Requisitos-para-liberacao-do-credito.pdf" target="_blank" rel="noopener noreferrer">Requisitos para liberação do crédito</a>
           </p>
-          <p className="nota" style={{ margin: '18px 0 0', padding: '2px 0 2px 14px', color: 'var(--ink-soft)' }}>
+          <p className="nota nota-seg" style={{ margin: '18px 0 0', color: 'var(--ink-soft)' }}>
             <strong style={{ fontWeight: 600 }}>Segurança:</strong> o único WhatsApp oficial do João Dias é (19) 99818-7567. Nenhum pagamento é feito fora do contrato com a HS Consórcios. Desconfie de pedidos de depósito ou Pix em nome de terceiros.
           </p>
         </div>
       </div>
       <div className="wrap" style={{ marginTop: 40, paddingTop: 24, borderTop: '1px solid var(--rule)', textAlign: 'center' }}>
-        <p className="marca-rodape" style={{ margin: 0 }}>
-          <span className="marca-nome">João Dias</span>
-          <span className="marca-tag">Consórcio Inteligente</span>
+        <p className="assinatura-c" style={{ margin: 0 }}>
+          <span className="ac-txt"><span className="ac-nome">JOÃO DIAS</span><span className="ac-tag">Consórcio Inteligente</span></span>
+          <span className="ac-fio" aria-hidden="true" />
+          <img src="/hi/cerebro-ouro.svg" alt="" width="30" height="30" />
         </p>
         <p style={{ fontSize: 12, color: 'var(--ink-muted)', margin: '6px 0 0' }}>© {new Date().getFullYear()} Todos os direitos reservados.</p>
       </div>

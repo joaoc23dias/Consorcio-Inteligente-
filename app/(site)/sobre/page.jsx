@@ -1,4 +1,4 @@
-import { SobreTopo, SobreEmpresas, SobreRegiao, SobreMetodo, SobreDocs, SobreFim } from '../../components/Sobre';
+import { SobreTopo, SobreEmpresas, SobreRegiao, SobreDocs, SobreFim } from '../../components/Sobre';
 
 export const metadata = {
   title: 'Sobre João Dias, especialista em consórcio em Mococa | Gaia Group e HS',
@@ -13,7 +13,6 @@ export default function PaginaSobre() {
       <SobreTopo />
       <SobreEmpresas />
       <SobreRegiao />
-      <SobreMetodo />
       <SobreDocs />
       <SobreFim />
     </>

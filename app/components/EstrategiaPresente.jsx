@@ -15,7 +15,7 @@ const SIM = '0123456789ABCDEF#%&▒░';
 const HEX = '0123456789ABCDEF';
 const OBJ = { imovel: 'o imóvel para morar', renda: 'o imóvel para gerar renda', terreno: 'o terreno', veiculo: 'o veículo', empresa: 'o que você quer para a empresa', decidir: 'o que você ainda está decidindo' };
 const TEMPO = { ja: 'a sua vontade de ter o crédito logo', '12m': 'o prazo de 12 meses que você quer', '3a': 'o seu horizonte de 1 a 3 anos', plano: 'a sua disposição de planejar sem pressa' };
-const analise = (r) => `Analisei as suas cinco respostas. Para ${OBJ[r.obj]}, o que mais chamou atenção foi ${TEMPO[r.tempo]} combinado com o que cabe no seu mês. Essa combinação muda a ordem certa das decisões, e é exatamente aqui que a maioria erra quando`;
+const analise = (r) => `Analisei as suas cinco respostas. Para ${OBJ[r.obj]}, o que mais chamou atenção foi ${TEMPO[r.tempo]} combinado com o que cabe no seu mês. Essa combinação muda a ordem certa das decisões`;
 const cifra = () => ' ' + Array.from({ length: 22 }, (_, i) => (i % 6 === 5 ? ' ' : SIM[(Math.random() * SIM.length) | 0])).join('');
 
 // no celular o topo da peça usa a versão curta do estado
@@ -242,7 +242,7 @@ export default function EstrategiaPresente() {
             {fase === 'abertura' && (
               <div key="a" className="pres-q">
                 <p className="pres-rot">Qual é a sua estratégia?</p>
-                <h2 id="pres-titulo" className="pres-h">Responda 5 perguntas. O seu plano de consórcio chega no seu e-mail.</h2>
+                <h2 id="pres-titulo" className="pres-h">Responda 5 perguntas e veja o seu Raio-X Patrimonial na hora.</h2>
                 <p className="pres-lead">Montado a partir das suas respostas, com os valores da tabela HS. Leva menos de um minuto.</p>
                 <button type="button" className="btn btn-pri pres-btn" onClick={comecar}>Começar</button>
                 <p className="pres-meta"><span>5 respostas</span><span>menos de 1 minuto</span><span>sem custo</span></p>
@@ -275,8 +275,8 @@ export default function EstrategiaPresente() {
             {fase === 'lacrado' && (
               <div key="l" className="pres-q">
                 <p className="pres-rot">Lacrado</p>
-                <h3 className="pres-h3">Está pronto. Ninguém mais tem um igual.</h3>
-                <div className="pres-ia"><p className="tag"><i />Escrito agora, a partir das suas respostas</p><p aria-hidden="true">{texto}<span className="cf">{cifrado}</span></p>{cifrado && <small>O restante está dentro da peça.</small>}</div>
+                <h3 className="pres-h3">Está pronto, com as suas cinco respostas.</h3>
+                <div className="pres-ia"><p className="tag"><i />Montado a partir das suas respostas</p><p aria-hidden="true">{texto}<span className="cf">{cifrado}</span></p>{cifrado && <small>O restante está dentro da peça.</small>}</div>
                 <p className="pres-sub">Falta gravar para quem é.</p>
                 <form className="pres-campo" onSubmit={gravaNome} noValidate>
                   <input type="text" name="nome" placeholder="Seu primeiro nome" autoComplete="given-name" maxLength={18} aria-label="Seu primeiro nome" />
@@ -292,7 +292,7 @@ export default function EstrategiaPresente() {
                 <div className="pres-capa" aria-label="Prévia da capa, com o conteúdo lacrado">
                   <div className="top"><span>Peça nº {numero.current}</span><span>Preparado em {hoje}</span></div>
                   <h4>Raio-X Patrimonial de {nome}</h4>
-                  <p><Cadeado /><span>O valor que cabe no seu mês, e que ninguém te mostrou</span></p>
+                  <p><Cadeado /><span>O crédito que o seu mês sustenta hoje</span></p>
                   <p><Cadeado /><span>O caminho que a maioria escolhe sem fazer a conta</span></p>
                   <p><Cadeado /><span>A estratégia de lance que faz sentido para o seu caso</span></p>
                   <div className="borra" aria-hidden="true"><i style={{ width: '92%' }} /><i style={{ width: '78%' }} /><i style={{ width: '86%' }} /></div>
@@ -306,7 +306,7 @@ export default function EstrategiaPresente() {
                   <input type="text" name="site" tabIndex={-1} autoComplete="off" className="pres-isca" aria-hidden="true" />
                   <label className="pres-ok"><input type="checkbox" name="ok" /><span>Quero receber o meu Raio-X e autorizo o contato sobre ele.</span></label>
                   {erro && <p className="pres-erro">{erro}</p>}
-                  <p className="pres-lgpd">Enviado por João Dias, especialista em planejamento patrimonial da Gaia Group. Seus dados não são compartilhados, e você pode sair da lista quando quiser.</p>
+                  <p className="pres-lgpd">Enviado por João Dias, especialista em planejamento patrimonial da Gaia Group. Seus dados são usados só no seu atendimento, como descrito na Política de Privacidade, e você pode sair da lista quando quiser.</p>
                 </form>
               </div>
             )}

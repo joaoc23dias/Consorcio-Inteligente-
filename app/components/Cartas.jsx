@@ -11,9 +11,9 @@ const CAPA = '/cartas-cena.webp';
 const CAPA_CAMINHOS = [{ id: 'linha', d: 'M60 676 L700 608 L740 602', dur: 3.4 }];
 const CAPA_PONTOS = [
   { x: 880, y: 392, rotulo: 'O que saber antes de comprar', caminhos: ['linha'], halo: { y: 470, rx: 230, ry: 140 }, href: '#antes' },
-  { x: 1010, y: 560, rotulo: 'A carta contemplada é para mim?', caminhos: ['linha'], halo: { y: 575, rx: 220, ry: 70 }, href: '#para-mim' },
+  { x: 1040, y: 520, lado: 'vira', rotulo: 'A carta contemplada é para mim?', caminhos: ['linha'], halo: { y: 600, rx: 200, ry: 60 }, href: '#para-mim' },
 ];
-const CAPA_BRILHOS = [{ x: 880, y: 392, ponto: 0 }, { x: 1010, y: 560 }];
+const CAPA_BRILHOS = [{ x: 880, y: 392, ponto: 0 }, { x: 1040, y: 520 }];
 
 const wa = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
 
@@ -30,9 +30,9 @@ export function CartasTopo() {
           <nav aria-label="Você está em" className="trilha trilha-clara">
             <a href="/">Início</a> <span aria-hidden="true">/</span> <span aria-current="page">Cartas contempladas</span>
           </nav>
-          <h1 id="cartas-titulo" className="mesa-h1 cartas-h1">Carta contemplada: compre crédito liberado ou venda a sua.</h1>
+          <h1 id="cartas-titulo" className="mesa-h1 cartas-h1">Compre uma carta contemplada ou venda a sua.</h1>
           <p className="mesa-lead">
-            Uma carta contemplada é um ativo com valor de mercado. Você compra uma carta já liberada ou vende a sua com segurança jurídica: a Gaia Group intermedeia a negociação e a HS Consórcios aprova a transferência.
+            Carta contemplada é uma cota que já foi contemplada e pode ser transferida. Você compra uma com entrada paga a quem vende, ou vende a sua, com contrato formal: a Gaia Group intermedeia a negociação e a HS Consórcios aprova a transferência.
           </p>
           <div className="mesa-ctas">
             <a href="#para-mim" className="btn btn-pri" onClick={() => track('cartas_topo', { lado: 'para-mim' })}>A carta contemplada é para mim?</a>
@@ -49,7 +49,7 @@ export function CartasTopo() {
 // Antes de comprar: o que a pessoa precisa saber e se a carta é para ela, antes de pedir cotação.
 const ANTES = [
   { t: 'Entrada obrigatória', d: 'A entrada é o valor pago a quem está vendendo a carta. Sem ela, a compra não acontece.' },
-  { t: 'Saldo e aportes restantes', d: 'Você assume o saldo devedor e segue com os aportes até o fim do grupo. Mostramos o custo total antes de decidir.' },
+  { t: 'Saldo e parcelas restantes', d: 'Você assume o saldo devedor e segue com as parcelas até o fim do grupo. Mostramos o custo total antes de decidir.' },
   { t: 'Análise da HS Consórcios', d: 'A administradora analisa o crédito de quem assume a carta. A transferência só sai com a aprovação dela.' },
   { t: 'Contrato e cessão', d: 'Tudo formalizado, com contrato revisado pelo jurídico da Gaia Group. Com a aprovação, o crédito vai para a compra do bem.' },
 ];
@@ -94,10 +94,6 @@ export function CartasAntes() {
               <a href="/simulador" className="ca-link">Ver o consórcio estratégico no Simulador</a>
             </div>
           </div>
-          <div className="mesa-ctas ca-ctas">
-            <a href="#comprar" className="btn btn-pri" onClick={() => track('cartas_antes', { lado: 'comprar' })}>Faz sentido, quero comprar</a>
-            <a href="#vender" className="ca-vender" onClick={() => track('cartas_antes', { lado: 'vender' })}>Tenho uma carta e quero vender</a>
-          </div>
         </div>
       </div>
     </section>
@@ -141,7 +137,7 @@ const LADOS = [
     titulo: 'Quero comprar',
     para: 'Para quem já tem a entrada e quer usar o crédito agora, sem esperar a contemplação. A entrada é obrigatória: é o valor pago a quem vende a carta.',
     itens: [
-      'Crédito já liberado, pronto para a compra do imóvel ou veículo',
+      'Crédito já contemplado, usado na compra depois da aprovação da HS',
       'Análise do saldo devedor e do custo total antes de qualquer decisão',
       'Comparativo honesto com o financiamento, número contra número',
     ],
@@ -152,7 +148,7 @@ const LADOS = [
     id: 'vender',
     tag: 'Para quem já contemplou',
     titulo: 'Quero vender',
-    para: 'Para quem contemplou e prefere transformar a carta em capital para outro projeto.',
+    para: 'Para quem contemplou e não vai usar o crédito agora. A carta parada continua com parcela todo dia 10. Saiba quanto ela vale hoje, sem compromisso.',
     itens: [
       'Avaliação do valor de mercado da sua carta',
       'Busca de comprador e negociação conduzidas pelo nosso time',
@@ -170,7 +166,7 @@ const GARANTIAS = [
     nome: 'Você',
     itens: [
       'Cotação individual da sua carta, sem tabela genérica',
-      'Saldo devedor, aportes restantes e custo total antes de assinar',
+      'Saldo devedor, parcelas restantes e custo total antes de assinar',
       'Comparativo com o financiamento, número contra número',
     ],
   },
@@ -225,7 +221,7 @@ export default function Cartas() {
                 <div className="bezel-core pad-box" style={{ padding: 36 }}>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 16px', alignItems: 'center', justifyContent: 'space-between', margin: '0 0 10px' }}>
                     <h3 className="cartas-h2" style={{ margin: 0, fontSize: 40, color: escuro ? 'var(--bg)' : 'var(--green)' }}>{l.titulo}</h3>
-                    <span className="tag-pill">{l.tag}</span>
+                    
                   </div>
                   <p className="cp" style={{ marginBottom: 20 }}>{l.para}</p>
                   <ul style={{ listStyle: 'none', margin: '0 0 32px', padding: 0, flex: 1 }}>
@@ -255,7 +251,7 @@ export default function Cartas() {
 
         <div className="garantias" aria-labelledby="garantias-titulo" ref={garantiasRef}>
           <div className="garantias-topo">
-            <p className="eyebrow" style={{ margin: 0 }}>Segurança da negociação</p>
+            
             <h2 id="garantias-titulo" className="cartas-h2" style={{ margin: 0 }}>Cada etapa tem um responsável, e nada acontece sem contrato.</h2>
           </div>
           <div className="garantias-grade">
@@ -314,7 +310,7 @@ export default function Cartas() {
                   )}
                 </figure>
                 <div className="pad-box" style={{ padding: 40, display: 'flex', flexDirection: 'column' }}>
-                  <p className="eyebrow" style={{ marginBottom: 10 }}>{c.perfil} · Cliente Gaia Group</p>
+                  
                   <h4 style={{ margin: '0 0 24px', fontFamily: 'var(--serif)', fontWeight: 400, fontSize: 32, lineHeight: 1.2, color: 'var(--green)' }}>{c.titulo}</h4>
                   <ol style={{ listStyle: 'none', margin: 0, padding: 0, flex: 1 }}>
                     {c.etapas.map((e) => (
@@ -326,7 +322,7 @@ export default function Cartas() {
                   </ol>
                   <div style={{ height: 24 }} />
                   <a href={wa('Olá, João! Vi o caso real no site e quero entender como usar a carta contemplada na minha estratégia.')} target="_blank" rel="noopener noreferrer" className="btn btn-pri" style={{ alignSelf: 'flex-start' }} onClick={() => track('cartas_whatsapp', { lado: 'caso' })}>
-                    Quero uma estratégia assim
+                    Quero saber se cartas fazem sentido para mim
                   </a>
                 </div>
               </div>

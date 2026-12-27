@@ -7,7 +7,7 @@ const LINHAS = [
   { rotulo: 'Crédito', a: brl.format(C.credito), b: brl.format(C.credito) },
   { rotulo: 'Entrada exigida', a: 'Não exige', b: `${brl.format(C.financiamento.entrada)} (20% do imóvel)` },
   { rotulo: 'Prazo', a: `${C.consorcio.prazo} meses`, b: `${C.financiamento.prazo} meses (35 anos)` },
-  { rotulo: 'Primeiro mês', a: `${brl.format(C.consorcio.primeiroAporte)} (meio aporte)`, b: `${brl2.format(C.financiamento.primeiraPrestacao)} (SAC)` },
+  { rotulo: 'Primeiro mês', a: `${brl.format(C.consorcio.primeiroAporte)} (½ parcela até a contemplação)`, b: `${brl2.format(C.financiamento.primeiraPrestacao)} (SAC)` },
   { rotulo: 'Custo além do crédito', a: `${brl.format(C.consorcio.custoAlem)} (estrutura do grupo)`, b: `${brl.format(C.financiamento.custoAlem)} em juros` },
   { rotulo: 'Total no prazo', a: brl.format(C.consorcio.total), b: brl.format(C.financiamento.total), destaque: true },
   { rotulo: 'Acesso ao imóvel', a: 'Após a contemplação, com estratégia', b: 'Imediato, após aprovação do crédito' },
@@ -21,7 +21,7 @@ export default function Comparativo() {
         <div className="row" style={{ gap: 48, alignItems: 'flex-end', justifyContent: 'space-between' }}>
           <div className="col" style={{ flex: '1 1 560px' }}>
             <h2 id="comp-titulo" className="cartas-h2 comp-h2" style={{ margin: 0 }}>
-              O mesmo imóvel. <span className="num">{brl.format(diferenca)}</span> de diferença.
+              Exemplo com crédito de R$ 400 mil: <span className="num">{brl.format(diferenca)}</span> a menos em custo nominal.
             </h2>
           </div>
           <p className="cp col" style={{ flex: '0 1 360px' }}>
@@ -66,7 +66,7 @@ export default function Comparativo() {
         </div>
 
         <p className="cp" style={{ fontSize: 12, marginTop: 20, maxWidth: '62ch' }}>
-          Financiamento: números do <a href={C.fonte.url} target="_blank" rel="noopener noreferrer">{C.fonte.texto}</a> para um imóvel de R$ 500 mil com R$ 400 mil financiados: taxa efetiva de {C.financiamento.taxa}, sistema SAC, {C.financiamento.prazo} meses e primeiro pagamento de {brl2.format(C.financiamento.primeiraPrestacao)}. O total soma apenas amortização e juros com essa taxa; seguros, TR e tarifas não entram, então o custo real é maior. Consórcio: tabela HS de referência (out/2026), estrutura operacional de 22% e fundo de reserva de 1%, sem o reajuste anual do grupo. Valores de referência, sujeitos a análise de crédito e às condições de cada contratação.
+          Financiamento: números do <a href={C.fonte.url} target="_blank" rel="noopener noreferrer">{C.fonte.texto}</a> para um imóvel de R$ 500 mil com R$ 400 mil financiados: taxa efetiva de {C.financiamento.taxa}, sistema SAC, {C.financiamento.prazo} meses e primeiro pagamento de {brl2.format(C.financiamento.primeiraPrestacao)}. O total soma apenas amortização e juros com essa taxa; seguros, TR e tarifas não entram, então o custo real é maior. Consórcio: tabela HS de referência (dez/2026), taxa de administração de 22% e fundo de reserva de 1%, sem o reajuste anual, que corrige crédito e parcela a cada 12 meses. Com o reajuste, o total pago em reais é maior que o da tabela. Valores de referência, sujeitos a análise de crédito e às condições de cada contratação.
         </p>
       </div>
     </section>

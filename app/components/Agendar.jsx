@@ -15,13 +15,13 @@ const PERGUNTAS_INICIO = [
 ];
 
 const LEVA = [
-  'Um plano por escrito com crédito, aporte e prazo',
-  'O aporte que cabe no seu mês, com folga',
+  'Um plano por escrito com crédito, parcela e prazo',
+  'A parcela que cabe no seu mês, com folga',
   'A estratégia de contemplação com os dados reais do grupo',
   'O comparativo com o financiamento para o seu caso',
 ];
 
-const OBJETIVOS = ['Imóvel', 'Veículo', 'Investimento'];
+const OBJETIVOS = ['Imóvel', 'Veículo', 'Patrimônio'];
 // Próximo dia útil (o atendimento é de segunda a sexta): na sexta e no sábado, "amanhã" cairia fora do horário.
 function proximoDiaUtil() {
   const hoje = new Date();
@@ -65,7 +65,7 @@ export default function Agendar() {
         <div className="col" style={{ flex: '1 1 420px' }}>
           <h2 id="agendar-titulo" className="h2">Agende o seu diagnóstico patrimonial.</h2>
           <p className="lead">
-            No diagnóstico você sai com o seu cenário claro, os números na mesa e o caminho que faz sentido para o seu patrimônio.
+            Você sai do diagnóstico com crédito, parcela, prazo e estratégia de lance por escrito, comparados com o financiamento para o seu caso. Se não fizer sentido, eu digo na primeira conversa.
           </p>
           <p className="cp">
             Deixe seu contato e escolha o horário. Eu te ligo por 5 minutos para entender o seu objetivo e marcar o diagnóstico patrimonial.
@@ -76,7 +76,7 @@ export default function Agendar() {
           </ul>
           <figure className="prova-form">
             <blockquote>“{AVALIACOES_GOOGLE[1].texto.split('. ').slice(0, 2).join('. ')}.”</blockquote>
-            <figcaption>{AVALIACOES_GOOGLE[1].nome} · avaliação no Google · +2.000 famílias atendidas pela Gaia Group</figcaption>
+            <figcaption>{AVALIACOES_GOOGLE[1].nome} · avaliação no Google · cliente da Gaia Group</figcaption>
           </figure>
         </div>
         <form

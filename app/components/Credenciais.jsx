@@ -27,15 +27,16 @@ export default function Credenciais({ linkSobre = false }) {
             <p className="cred-texto">
               É aqui que o seu plano é desenhado e acompanhado, nos escritórios de Ribeirão Preto, São José do Rio Pardo e Mococa ou por videochamada.
             </p>
-            <Numeros itens={[['+R$ 250 mi', 'em créditos comercializados'], ['+2.000', 'famílias atendidas'], ['9 anos', 'de entregas reais'], ['3', 'escritórios na região']]} />
+            <Numeros itens={[['3', 'escritórios na região'], ['+R$ 50 mi', 'em crédito contratado por João']]} />
           </article>
           <article className="cred-empresa">
             <Image src="/logo-hs.png" alt="HS Consórcios, uma empresa do Grupo Herval" width={200} height={53} className="cred-logo" />
             <p className="cred-papel">É quem administra o seu consórcio.</p>
             <p className="cred-texto">
-              Maior administradora do Brasil no setor imobiliário. Empresa do Grupo Herval, autorizada pelo Banco Central.
+              Administradora do Grupo Herval desde 1993, autorizada pelo Banco Central.
             </p>
-            <Numeros itens={[['+R$ 3 bi', 'em bens entregues em 2025'], ['+2.600', 'contemplações por mês'], ['+1.400', 'corretores'], ['+410 mil', 'cotas ativas']]} />
+            <Numeros itens={[['R$ 11 bi', 'em créditos liberados desde 1993'], ['361 mil', 'consorciados ativos'], ['282', 'grupos administrados'], ['65 mil', 'bens entregues']]} />
+            <p className="cp small cred-fonte">Fonte: demonstrações financeiras auditadas da HS, 31/12/2025.</p>
             <p className="cred-links">
               <SeloRA />
               <a href={BC_URL} target="_blank" rel="noopener noreferrer">Consultar no Banco Central</a>
@@ -43,7 +44,7 @@ export default function Credenciais({ linkSobre = false }) {
           </article>
         </div>
         <div className="cred-escritorios" id="escritorios">
-          <h3 className="cartas-h2 cred-cidades">Atendimento presencial em <em>três cidades</em>.</h3>
+          <h3 className="cartas-h2 cred-cidades">Atendimento presencial em três cidades.</h3>
           <ul>
             {ESCRITORIOS.map((e) => (
               <li key={e.cidade}>

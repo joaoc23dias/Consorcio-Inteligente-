@@ -36,7 +36,7 @@ export default function SeloRA() {
       <span id="ra-balao" role="dialog" aria-label="Reputação da HS Consórcios no Reclame Aqui" className="ra-balao">
         <span className="ra-topo"><Selo /><span><small>Reputação</small><strong>{RECLAME_AQUI.selo}</strong></span></span>
         <span className="ra-nota">Nota {RECLAME_AQUI.nota}/10 no Reclame Aqui</span>
-        <span className="ra-texto">A confiança dos clientes da HS Consórcios reflete o compromisso com transparência e excelência no atendimento.</span>
+        <span className="ra-texto">Avaliação feita pelos próprios clientes na plataforma.</span>
         <a href={RECLAME_AQUI.url} target="_blank" rel="noopener noreferrer">Ver a página da HS no Reclame Aqui</a>
         <span className="ra-fonte">{RECLAME_AQUI.fonte}.</span>
       </span>

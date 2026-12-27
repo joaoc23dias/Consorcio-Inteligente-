@@ -18,7 +18,7 @@ export const metadata = {
   robots: { index: true, follow: true },
   openGraph: {
     title: 'João Dias · Consórcio estratégico e planejamento patrimonial',
-    description: 'Seu próximo ativo merece uma estratégia, não uma cota qualquer. Consórcio HS e cartas contempladas pela Gaia Group.',
+    description: 'Consórcio de imóvel e veículo pela HS Consórcios, com a estratégia de contemplação desenhada no diagnóstico patrimonial. Consórcio HS e cartas contempladas pela Gaia Group.',
     url: SITE_URL,
     siteName: 'João Dias · Consórcio Inteligente',
     locale: 'pt_BR',

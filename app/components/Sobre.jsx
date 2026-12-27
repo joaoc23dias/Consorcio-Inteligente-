@@ -21,7 +21,7 @@ function useAceso(limiar = 0.35) {
   return [ref, aceso];
 }
 
-// número que conta do zero até o valor publicado, mantendo prefixo e sufixo (+R$ 250 mi, +2.000, 9 anos)
+// número que conta do zero até o valor publicado, mantendo prefixo e sufixo (R$ 11 bi, 361 mil, 282)
 function Conta({ valor, ligado }) {
   const m = valor.match(/^([^\d]*)([\d.]+)(.*)$/);
   const alvo = m ? Number(m[2].replace(/\./g, '')) : 0;
@@ -63,7 +63,7 @@ export function SobreTopo() {
           </nav>
           <h1 id="sobre-titulo" className="mesa-h1 sb-h1">Sou João Dias, especialista em consórcio estratégico em Mococa e região.</h1>
           <p className="mesa-lead">
-            Trato o plano de cada cliente com o cuidado que tenho com o meu. Sou de Mococa e há uma década trabalho nos mercados financeiro e imobiliário. Hoje sou especialista em planejamento patrimonial pela Gaia Group, que tem a HS Consórcios como administradora exclusiva, e atendo com o Consórcio Inteligente: o plano começa pelo seu objetivo, não pela parcela.
+            Trato o plano de cada cliente com o cuidado que tenho com o meu. Sou de Mococa e tenho mais de R$ 50 milhões em crédito contratado. Hoje sou especialista em planejamento patrimonial pela Gaia Group, que tem a HS Consórcios como administradora exclusiva, e atendo com o Consórcio Inteligente: o plano começa pelo seu objetivo, não pela parcela.
           </p>
           <div className="mesa-ctas">
             <a href="/#diagnostico" className="btn btn-pri" onClick={() => track('sobre_cta', { onde: 'topo' })}>Agendar meu diagnóstico</a>
@@ -71,7 +71,7 @@ export function SobreTopo() {
           </div>
         </div>
         <figure className="sb-retrato">
-          <Image src="/joao-retrato.webp" alt="João Dias, de óculos e camisa preta, em retrato com fundo escuro" width={1168} height={1347} priority sizes="(max-width: 960px) 92vw, 520px" />
+          <Image src="/joao-retrato.webp" alt="João Dias, de óculos e camiseta preta, em retrato com fundo verde-escuro" width={1040} height={1299} priority sizes="(max-width: 960px) 92vw, 520px" />
         </figure>
       </div>
     </section>
@@ -90,13 +90,14 @@ export function SobreEmpresas() {
             <Image src="/logo-gaia-vermelho.png" alt="Gaia Group Investimentos & Consórcios" width={92} height={73} className="sb-logo" />
             <p className="sb-papel">É onde você é atendido</p>
             <p className="sb-texto">É aqui que o seu plano é desenhado e acompanhado, nos escritórios de Ribeirão Preto, São José do Rio Pardo e Mococa ou por videochamada.</p>
-            <Numeros ligado={aceso} itens={[['+R$ 250 mi', 'em créditos comercializados'], ['+2.000', 'famílias atendidas'], ['9 anos', 'de entregas reais'], ['3', 'escritórios na região']]} />
+            <Numeros ligado={aceso} itens={[['3', 'escritórios na região'], ['+R$ 50 mi', 'em crédito contratado por João']]} />
           </article>
           <article className="sb-emp" style={{ '--n': 1 }}>
             <Image src="/logo-hs.png" alt="HS Consórcios, uma empresa do Grupo Herval" width={200} height={53} className="sb-logo" />
             <p className="sb-papel">É quem administra o seu consórcio</p>
-            <p className="sb-texto">Maior administradora do Brasil no setor imobiliário. Empresa do Grupo Herval, autorizada pelo Banco Central.</p>
-            <Numeros ligado={aceso} itens={[['+R$ 3 bi', 'em bens entregues em 2025'], ['+2.600', 'contemplações por mês'], ['+1.400', 'corretores'], ['+410 mil', 'cotas ativas']]} />
+            <p className="sb-texto">Administradora do Grupo Herval desde 1993, autorizada pelo Banco Central.</p>
+            <Numeros ligado={aceso} itens={[['R$ 11 bi', 'em créditos liberados desde 1993'], ['361 mil', 'consorciados ativos'], ['282', 'grupos administrados'], ['65 mil', 'bens entregues']]} />
+            <p className="cp small cred-fonte">Fonte: demonstrações financeiras auditadas da HS, 31/12/2025.</p>
             <p className="sb-links">
               <SeloRA />
               <a href={BC_URL} target="_blank" rel="noopener noreferrer">Consultar no Banco Central</a>
@@ -204,7 +205,7 @@ const DOCUMENTOS = [
 
 export function SobreDocs() {
   return (
-    <section className="sec sb-docs" aria-labelledby="docs-titulo" style={{ paddingTop: 0 }}>
+    <section className="sec sb-docs" aria-labelledby="docs-titulo">
       <div className="wrap">
         <h2 id="docs-titulo" className="cartas-h2" style={{ fontSize: 'clamp(26px, 2.6vw, 34px)' }}>Documentos oficiais</h2>
         <ul className="sb-docs-grade">
@@ -228,9 +229,9 @@ export function SobreFim() {
   return (
     <section className="cartas-fim" aria-labelledby="sb-fim-titulo">
       <div className="wrap cartas-fim-grade">
-        <h2 id="sb-fim-titulo" className="cartas-fim-h">Agora que você sabe quem está do seu lado, vamos colocar o seu plano na mesa.</h2>
+        <h2 id="sb-fim-titulo" className="cartas-fim-h">O seu plano começa numa conversa de diagnóstico.</h2>
         <div>
-          <p className="cartas-fim-texto">No diagnóstico patrimonial, olhamos juntos o que você quer conquistar, quanto cabe no seu fluxo e qual estratégia faz sentido para você.</p>
+          <p className="cartas-fim-texto">No diagnóstico patrimonial, sem custo, presencial em três cidades ou por vídeo, olhamos juntos o que você quer conquistar e quanto cabe no seu fluxo. Você leva o plano por escrito e decide depois.</p>
           <div className="mesa-ctas">
             <a href="/#diagnostico" className="btn btn-pri" onClick={() => track('sobre_cta', { onde: 'fim' })}>Agendar meu diagnóstico</a>
             <a href={wa('Olá, João! Vi a sua página no site e quero conversar sobre o meu planejamento.')} target="_blank" rel="noopener noreferrer" className="mesa-link">Falar no WhatsApp</a>

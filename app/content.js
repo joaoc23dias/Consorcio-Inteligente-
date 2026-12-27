@@ -18,14 +18,14 @@ export const PASSOS = [
 
 export const QUANDO_NAO = [
   { t: 'Você precisa do bem amanhã', d: 'Consórcio não é compra imediata. Se você tem entrada, avaliamos uma carta contemplada; se não tem, dizemos que não é o caso.' },
-  { t: 'O aporte aperta o seu mês', d: 'Se não couber com folga, refazemos o plano ou recuamos.' },
+  { t: 'A parcela aperta o seu mês', d: 'Se não couber com folga, refazemos o plano ou recuamos.' },
   { t: 'O objetivo ainda não está claro', d: 'Primeiro estruturamos, depois escolhemos o crédito.' },
   { t: 'Alguém prometeu data de contemplação', d: 'Ninguém pode garantir data de contemplação. Desconfie de quem promete.' },
 ];
 
 export const PILARES = [
   { t: 'Segurança', d: 'O plano respeita o seu fluxo e a sua reserva.' },
-  { t: 'Patrimônio', d: 'Cada aporte constrói o crédito do seu próximo ativo.' },
+  { t: 'Patrimônio', d: 'Cada parcela constrói o crédito do seu próximo ativo.' },
   { t: 'Alavancagem', d: 'Estratégia de lance pensada com os dados reais do grupo.' },
 ];
 
@@ -35,38 +35,38 @@ export const DEPOIMENTOS = [
   { nome: '[Nome do cliente] · [cidade]', detalhe: 'Contemplado no veículo · atendido por [consultor] · [mês/ano]' },
 ];
 
-// Fontes: gaiagroup.com.br (famílias e anos) e site institucional da Gaia em construção (créditos), consultados em 25/11/2026.
+// Números do João confirmados por ele (dez/2026). Os antigos da Gaia saíram: não aparecem em gaiagroup.com.br (conferido em 27/12/2026).
 export const NUMEROS_JOAO = [
-  { valor: '+R$ 250 mi', rotulo: 'em créditos comercializados' },
-  { valor: '+2.000', rotulo: 'famílias atendidas' },
-  { valor: '9 anos', rotulo: 'de entregas reais' },
+  { valor: '+R$ 50 mi', rotulo: 'em crédito contratado por João' },
+  { valor: '3', rotulo: 'escritórios na região' },
 ];
 
-// Fonte: site oficial da HS Consórcios (hsconsorcios.com.br, seção "Nossos números"), consultado em 25/11/2026.
-export const HS_DESTAQUE = 'Maior administradora do Brasil no setor imobiliário';
+// Fonte: demonstrações financeiras auditadas da HS Administradora de Consórcios S.A., 31/12/2025 (hsconsorcios.com.br).
+export const HS_DESTAQUE = 'Administradora do Grupo Herval desde 1993';
 export const NUMEROS_HS = [
-  { valor: '30+ anos', rotulo: 'de mercado, desde 1993' },
-  { valor: '+410 mil', rotulo: 'cotas ativas' },
-  { valor: '+R$ 3 bi', rotulo: 'em bens entregues em 2025' },
-  { valor: '+2.600', rotulo: 'contemplações por mês' },
+  { valor: 'R$ 11 bi', rotulo: 'em créditos liberados desde 1993' },
+  { valor: '361 mil', rotulo: 'consorciados ativos' },
+  { valor: '282', rotulo: 'grupos administrados' },
+  { valor: '65 mil', rotulo: 'bens entregues' },
 ];
-// Fonte: página da HS Consórcios no Reclame Aqui, dados de 01/03/2026 a 31/08/2026.
-export const RECLAME_AQUI = { selo: 'RA1000', nota: '9,1', fonte: 'Dados divulgados pela HS Consórcios em hsconsorcios.com.br', url: 'https://www.reclameaqui.com.br/empresa/hs-consorcios/' };
-export const NUMEROS_HS_FONTE = 'Dados divulgados pela HS Consórcios em hsconsorcios.com.br, novembro de 2026.';
+// Fonte: página da HS Consórcios no Reclame Aqui.
+export const RECLAME_AQUI = { selo: 'Ótimo', nota: '8,8', fonte: 'Reclame Aqui, média de 01/01/2026 a 30/06/2026, consultada em 27/12/2026', url: 'https://www.reclameaqui.com.br/empresa/hs-consorcios/' };
+export const NUMEROS_HS_FONTE = 'Demonstrações financeiras auditadas da HS, 31/12/2025.';
 
 export const FAQ = [
-  { q: 'Quando o consórcio não faz sentido?', a: 'Quando você precisa do bem amanhã e não tem entrada, quando o aporte aperta o seu mês, quando o objetivo ainda não está claro ou quando alguém promete data de contemplação. Nesses casos, você ouve isso de mim na primeira conversa.', lista: QUANDO_NAO.map((x) => `${x.t}: ${x.d}`) },
+  { q: 'Quando o consórcio não faz sentido?', a: 'Quando você precisa do bem amanhã e não tem entrada, quando a parcela aperta o seu mês, quando o objetivo ainda não está claro ou quando alguém promete data de contemplação. Nesses casos, você ouve isso de mim na primeira conversa.', lista: QUANDO_NAO.map((x) => `${x.t}: ${x.d}`) },
   { q: 'Qual a relação entre João Dias, a Gaia Group e a HS?', a: 'João atende pela Gaia Group, que tem a HS Consórcios (Grupo Herval) como administradora exclusiva. A HS é autorizada pelo Banco Central e administra os grupos, as assembleias e as contemplações.' },
   { q: 'Em quanto tempo sou contemplado?', a: 'Ninguém pode garantir uma data. A HS contempla todo mês, em assembleia, pela Loteria Federal e pelas modalidades de lance. No diagnóstico, montamos a estratégia de lance com os dados reais do grupo.' },
-  { q: 'Consórcio tem juros?', a: 'O consórcio estratégico não tem juros, e tem taxa de administração. O custo é a estrutura operacional do grupo (taxa de administração), o fundo de reserva e o seguro obrigatório depois da contemplação. Crédito e parcela são reajustados uma vez por ano. Tudo vem por escrito antes da assinatura.' },
+  { q: 'Consórcio tem juros?', a: 'Não tem juros. Os custos são a taxa de administração, o fundo de reserva e o seguro obrigatório depois da contemplação. Crédito e parcela são reajustados uma vez por ano. Tudo vem por escrito antes da assinatura.' },
   { q: 'Vocês trabalham com carta contemplada?', a: 'Sim. Para quem já tem entrada e quer o crédito agora, ou para quem contemplou e quer vender. A cotação é individual, direto no WhatsApp, na página Cartas contempladas.' },
-  { q: 'Quanto custa o diagnóstico patrimonial?', a: 'Nada. É personalizado e você só segue se fizer sentido.' },
+  { q: 'Quanto custa o diagnóstico patrimonial?', a: 'Nada. Você sai com crédito, parcela, prazo e estratégia de lance por escrito e decide depois, sem compromisso.' },
+  { q: 'E se eu esperar um momento melhor?', a: 'Esperar não reduz o custo do consórcio, e cada mês fora do grupo é uma assembleia em que você não concorre. Esperar só faz sentido se a parcela ainda não cabe com folga, e isso eu digo no diagnóstico.' },
   { q: 'Já sou cliente. Com quem falo?', a: 'Com o seu consultor, direto no WhatsApp.' },
 ];
 
 // Tabelas oficiais HS Consórcios (referência out/2026). Atualizar sempre que a HS mudar a tabela.
 // [crédito, aporte integral, meio aporte, prazo em meses]
-export const TABELA_REF = 'Tabela HS Consórcios de referência (out/2026)';
+export const TABELA_REF = 'Tabela HS Consórcios de referência (dez/2026)';
 export const TABELA_HS = {
   imovel: [
     [100000, 683.2, 341.5, 180], [150000, 1024.8, 512.25, 180], [200000, 1230, 615, 200],
@@ -125,11 +125,11 @@ export const CARTAS_CASOS = [
     cliente: 'Paulo',
     profissao: 'Corretor de seguros',
     perfil: 'Investidor',
-    titulo: 'Começou com uma carta para conhecer. Hoje tem uma carteira de 15.',
+    titulo: 'Começou com uma carta para entender. Hoje tem 15.',
     etapas: [
-      { rotulo: 'Começo', texto: 'Fez a primeira carta para entender, na prática, como o consórcio estratégico funciona na prática para quem investe.' },
+      { rotulo: 'Começo', texto: 'Fez a primeira carta para entender, na prática, como o consórcio estratégico funciona para quem investe.' },
       { rotulo: 'Confiança', texto: 'Com a primeira funcionando, fez mais três. Depois da contemplação delas, montou uma carteira de 15 cartas.' },
-      { rotulo: 'Resultado', texto: 'Uma das cartas foi contemplada no primeiro mês. No vídeo, ele conta como isso entrou na estratégia da carteira.' },
+      { rotulo: 'Resultado', texto: 'No vídeo, ele conta como monta e acompanha a carteira de cartas.' },
     ],
   },
 ];
@@ -141,19 +141,19 @@ export const LOGO_HS = '/logo-hs.png';
 export const CARTAS_PARA_QUEM = {
   e: [
     'Tem a entrada disponível e quer comprar o imóvel ou o veículo agora, sem esperar contemplação',
-    'Tem renda compatível com os aportes restantes e passa na análise de crédito da administradora',
+    'Tem renda compatível com as parcelas restantes e passa na análise de crédito da administradora',
     'Quer comparar, número contra número, com o financiamento antes de decidir',
     'Contemplou, não vai usar o crédito agora e quer transformar a carta em capital',
   ],
   porque: [
-    'Crédito já liberado: você negocia o bem como comprador à vista',
-    'Custo estrutural do consórcio no lugar dos juros do financiamento bancário',
-    'Aportes previsíveis até o fim do grupo, sem depender da aprovação de um banco',
+    'Crédito já contemplado: aprovada a transferência, você negocia o bem como comprador à vista',
+    'Custo total na mesa: entrada paga a quem vende, mais o saldo do grupo, comparado com o financiamento antes de decidir',
+    'Parcelas previstas no contrato até o fim do grupo, com reajuste anual',
     'Transferência formal, com contrato e aprovação da HS Consórcios',
   ],
   nao: [
     'Quem não tem entrada: para você, o caminho certo é o consórcio estratégico desde o início',
-    'Quem tem restrição no nome ou renda que não comporta os aportes restantes',
+    'Quem tem restrição no nome ou renda que não comporta as parcelas restantes',
     'Quem procura crédito sem custo ou ganho garantido na revenda',
     'Quem quer apenas especular, sem um bem definido para comprar',
   ],
@@ -162,8 +162,8 @@ export const CARTAS_PARA_QUEM = {
 export const CARTAS_PASSOS = [
   { t: 'Separe a entrada', d: 'A entrada é o valor pago a quem está vendendo a carta. Sem ela, a compra não acontece.' },
   { t: 'Peça a cotação', d: 'Clique no botão, informe bem, crédito e entrada. A cotação chega no seu WhatsApp.' },
-  { t: 'Análise e contrato', d: 'Avaliamos saldo e aportes restantes. A transferência é formalizada e aprovada pela administradora.' },
-  { t: 'Compre o bem', d: 'Com a aprovação, o crédito é usado na compra do imóvel ou veículo, e você segue com os aportes.' },
+  { t: 'Análise e contrato', d: 'Avaliamos saldo e parcelas restantes. A transferência é formalizada e aprovada pela administradora.' },
+  { t: 'Compre o bem', d: 'Com a aprovação, o crédito é usado na compra do imóvel ou veículo, e você segue com as parcelas.' },
 ];
 
 export const CARTAS_FAQ_COMPLETA = [
@@ -174,7 +174,7 @@ export const CARTAS_FAQ_COMPLETA = [
   { q: 'Para quem a carta contemplada não é?', lista: CARTAS_PARA_QUEM.nao },
   { q: 'É seguro comprar ou vender uma carta?', a: 'Sim, quando a transferência é feita do jeito certo: com contrato, cessão registrada e aprovação da administradora. Nada de acordo de gaveta: os contratos passam pelo jurídico da Gaia Group, conduzido por advogada especialista em direito imobiliário, e nós conduzimos cada etapa.' },
   { q: 'Quem compra a minha carta?', a: 'Pessoas que já têm entrada e querem o crédito agora, e investidores que acompanham esse mercado. Nosso papel é encontrar o comprador certo e conduzir a negociação.' },
-  { q: 'Quanto vale a minha carta?', a: 'Depende do crédito, do saldo devedor, dos aportes restantes e do momento do mercado. Por isso não publicamos valores: você solicita a cotação e recebe o número da sua cota, analisada individualmente.' },
+  { q: 'Quanto vale a minha carta?', a: 'Depende do crédito, do saldo devedor, das parcelas restantes e do momento do mercado. Por isso não publicamos valores: você solicita a cotação e recebe o número da sua cota, analisada individualmente.' },
   { q: 'Quanto tempo leva?', a: 'Varia conforme a negociação e a análise da administradora. Na cotação você já recebe uma estimativa realista para o seu caso.' },
 ];
 

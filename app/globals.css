@@ -1873,3 +1873,52 @@ html { scroll-behavior: smooth; }
 .obj-bem:active .obj-img img { transform: scale(.98); transition-duration: 120ms; }
 @media (max-width: 960px) { .obj-img::after { display: none; } }
 @media (prefers-reduced-motion: reduce) { .obj-img::after { transition: none; } .obj-bem:focus-visible .obj-img img { transform: none; } }
+
+/* ============================================================
+   Acabamento Consórcio Inteligente (dez/2026): o resto do site no padrão da home nova.
+   Sem itálico dourado nos títulos, sem kit de cartões brancos, ilustrações em linha.
+   ============================================================ */
+.h1 em, .h2 em, .cartas-h2 em, .cartas-fim-h em, .pres-h em, .topo2-h1 em, .obj-h2 em, .cred-cidades em, .duvidas-titulo em, #agendar-titulo em,
+.on-green .h1 em, .on-green .h2 em, .cartas-fim .cartas-fim-h em { font-style: normal; color: inherit; }
+/* cartões brancos viram blocos com fio, como na home */
+.pres-caixa, .ca-lado, .bezel, .garantias, .guia, .sb-docs a, .sb-doc {
+  background: transparent !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important;
+  border-top: 1px solid rgba(15,44,36,.16) !important; padding-left: 0 !important; padding-right: 0 !important;
+}
+.bezel > *, .ca-lado > * { box-shadow: none !important; }
+/* o formulário de agendamento continua legível sobre o verde, sem cara de cartão branco */
+.pad-box { background: #F3EFE6 !important; box-shadow: none !important; border-radius: 16px !important; border: 0 !important; }
+/* ilustração em linha no simulador */
+.sim-linha { display: block; width: 100%; height: auto; color: var(--ouro-claro, #E8C480); overflow: visible; }
+.sim-bem img { display: none; }
+.cred-fonte { margin-top: 10px; opacity: .8; }
+.bezel > *, .ca-lado > *, .garantias > * { background: transparent !important; border-radius: 0 !important; border: 0 !important; }
+
+/* Revisão de design pré-lançamento */
+.cena-pergunta.vira .cp-caixa { left: auto; right: 34px; }
+.cena-pergunta.vira::after { left: -34px; background: linear-gradient(270deg, var(--gold-light), rgba(205,166,98,.35)); }
+.cartas-topo { overflow-x: clip; }
+.on-green a:focus-visible, .on-green button:focus-visible, .sim-topo :focus-visible, .sb-topo :focus-visible, .cartas-topo :focus-visible, .cartas-fim :focus-visible { outline: 2px solid #CDA662; outline-offset: 3px; }
+.sim-res { background: transparent; border: 0; border-top: 1px solid rgba(205,166,98,.35); border-radius: 0; box-shadow: none; }
+.nota-verde { background: transparent !important; border: 0 !important; border-top: 1px solid rgba(15,44,36,.16) !important; border-radius: 0 !important; padding: 28px 0 0 !important; }
+.nota-seg { border: 0 !important; border-top: 1px solid var(--rule) !important; border-radius: 0 !important; padding: 14px 0 0 !important; background: transparent !important; }
+.nota-seg::before { display: none !important; }
+.assinatura-c { display: inline-flex; align-items: center; gap: 14px; }
+.ac-txt { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
+.ac-nome { font-family: var(--sans, 'Montserrat Variable', sans-serif); font-weight: 600; font-size: 13px; letter-spacing: .24em; color: var(--ink, #0F2C24); }
+.ac-tag { font-family: var(--serif); font-style: italic; font-size: 18px; color: #75561F; }
+.ac-fio { width: 1px; height: 34px; background: #CDA662; }
+.whats-flutuante { background: #0F2C24; color: #E8C480; border: 1px solid rgba(205,166,98,.55); box-shadow: 0 10px 24px -8px rgba(0,0,0,.35); }
+.whats-flutuante:hover { background: #1E4A3D; color: #E8C480; }
+.whats-flutuante:focus-visible { outline-color: #CDA662; }
+.comp-m-a { border-left: 0 !important; }
+.sim-ref { color: rgba(244,242,235,.66) !important; }
+.migalha a, .rodape a, .topo nav a { padding-block: 11px; display: inline-block; }
+@media (max-width: 960px) { .cartas-capa { min-height: 240px; margin-top: 24px; } }
+.ra-gatilho { background: transparent; border: 0; border-bottom: 1px solid rgba(205,166,98,.6); border-radius: 0; padding: 6px 0; }
+.ra-gatilho:hover, .ra-aberto .ra-gatilho { border-color: #CDA662; box-shadow: none; }
+.ra-gatilho svg, .ra-gatilho img { filter: grayscale(1) sepia(1) saturate(3) hue-rotate(5deg); }
+.sb-mapa text { font-size: 12px; fill: rgba(244,241,234,.78); }
+.barra-wa { background: #0F2C24 !important; color: #E8C480 !important; border-color: rgba(205,166,98,.55) !important; }
+@media (max-width: 960px) { .cartas-capa { display: none; } }
+.nota-verde .btn { background: transparent !important; color: var(--green, #1E4A3D) !important; border: 0 !important; border-bottom: 1px solid #CDA662 !important; border-radius: 0 !important; padding: 6px 0 !important; box-shadow: none !important; }

@@ -281,7 +281,7 @@ export default function CenaViva({
       <div className="cena-palco cena-camada">
         {pontos.map((p, i) => (
           p.href ? (
-            <a key={`r${i}`} href={p.href} tabIndex={-1} className={`cena-pergunta${ativo === i ? ' on' : ''}`}
+            <a key={`r${i}`} href={p.href} tabIndex={-1} className={`cena-pergunta${ativo === i ? ' on' : ''}${p.lado ? ` ${p.lado}` : ''}`}
               style={{ left: `${(p.x / w) * 100}%`, top: `${(p.y / h) * 100}%` }}>
               <i className="cp-ponto" aria-hidden="true" />
               <span className="cp-caixa">{p.rotulo}<span className="cp-seta" aria-hidden="true">→</span></span>

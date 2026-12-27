@@ -30,7 +30,7 @@ export default async function OpengraphImage() {
             <div style={{ fontFamily: 'Montserrat', fontSize: 22, color: '#1E4A3D' }}>João Dias | Consórcio Inteligente</div>
           </div>
           <div style={{ fontFamily: 'Montserrat', fontSize: 15, color: '#56695F', marginTop: 12 }}>
-            Gaia Group · Administração exclusiva HS Consórcios
+            Gaia Group · Representante exclusiva da HS Consórcios
           </div>
         </div>
         <img src={fotoSrc} width={480} height={630} style={{ objectFit: 'cover' }} alt="" />
