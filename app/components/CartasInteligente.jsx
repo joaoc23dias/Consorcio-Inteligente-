@@ -5,6 +5,7 @@ import './../home-inteligente.css';
 import './../cartas-inteligente.css';
 import { WHATSAPP } from '../content';
 import { COPY as C } from './cartasCopy';
+import Selos from './Selos';
 
 const wa = (t) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const fill = (t, v) => t.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
@@ -227,6 +228,7 @@ export default function CartasInteligente() {
               ))}
             </dl>
             <p className="ci-gaveta">{C.quem.gaveta}</p>
+            <Selos className="selos-quem" />
           </div>
         </div>
       </section>

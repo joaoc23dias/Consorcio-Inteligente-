@@ -77,7 +77,7 @@ export const TABELA_HS = {
   ],
   veiculo: [
     [40000, 464, 232, 100], [50000, 580, 290, 100], [60000, 696, 348, 100],
-    [80000, 928, 464, 100],
+    [80000, 928, 464, 100], [100000, 1160, 580, 120], [120000, 1392, 696, 120],
     [150000, 1449.9, 724.95, 120], [200000, 1933.2, 966.6, 120], [250000, 2416.52, 1208.25, 120],
     [300000, 2899.8, 1449.9, 120], [400000, 3314, 1657.2, 140], [500000, 4142.5, 2071.5, 140],
   ],
@@ -85,9 +85,9 @@ export const TABELA_HS = {
 
 // Dados institucionais (preencher antes de publicar)
 export const GAIA = {
-  razaoSocial: '[Razão social da Gaia Group]',
-  cnpj: '[CNPJ da Gaia Group]',
-  email: 'contato@gaiagroup.com.br',
+  razaoSocial: 'GAIAGROUP LTDA',
+  cnpj: '52.178.248/0001-40',
+  email: 'joao@gaiagroup.com.br',
   horario: 'Segunda a sexta, das 9h às 18h',
 };
 

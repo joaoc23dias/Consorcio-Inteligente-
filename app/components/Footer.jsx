@@ -1,14 +1,15 @@
 import Image from 'next/image';
 import { GAIA, BC_URL } from '../content';
 import { PAGINAS } from './Paginas';
+import Selos from './Selos';
 
 export default function Footer() {
   return (
     <footer style={{ padding: '56px 0 40px', background: 'var(--bg)', borderTop: '1px solid var(--rule)' }}>
+      <div className="wrap"><Selos className="selos-rodape" /></div>
       <div className="wrap row" style={{ gap: 28, alignItems: 'flex-start', justifyContent: 'space-between' }}>
         <div className="row" style={{ alignItems: 'center', gap: 22 }}>
           <Image src="/logo-gaia-vermelho.png" alt="Gaia Group Investimentos & Consórcios" width={78} height={62} />
-          <Image src="/logo-hs.png" alt="HS Consórcios, uma empresa do Grupo Herval" width={135} height={36} />
         </div>
         <nav aria-label="Páginas" className="rodape-nav">
           {[...PAGINAS, { href: '/duvidas', t: 'Dúvidas' }].map((p) => <a key={p.href} href={p.href}>{p.t}</a>)}

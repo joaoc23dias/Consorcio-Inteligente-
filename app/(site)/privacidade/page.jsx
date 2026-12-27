@@ -57,7 +57,7 @@ export default function Privacidade() {
               Você pode pedir, a qualquer momento, confirmação do tratamento, acesso, correção, eliminação dos dados, informação sobre compartilhamento e revogação do consentimento. Basta {temEmail ? `escrever para ${GAIA.email} ou ` : ''}chamar no WhatsApp {whats}.
             </p>
 
-            <p style={{ marginTop: 40, fontSize: 13 }}>Última atualização: [data de publicação].</p>
+            <p style={{ marginTop: 40, fontSize: 13 }}>Última atualização: 27/12/2026.</p>
           </div>
         </section>
   );

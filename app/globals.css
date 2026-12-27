@@ -1927,3 +1927,21 @@ html { scroll-padding-top: 84px; scroll-padding-bottom: 100px; }
 .hi .mes :focus-visible, .hi .clientes :focus-visible, .hi .confia :focus-visible, .hi.ci :focus-visible, .hi.pi :focus-visible, .hi.rxh :focus-visible, .hi .ci-quem :focus-visible, .hi .pd-lista :focus-visible, .whats-flutuante:focus-visible, .rodape :focus-visible { outline-color: #75561F; }
 .hi .pi-topo :focus-visible, .hi .ci-topo :focus-visible, .hi .ci-fim :focus-visible, .hi .ps-onde :focus-visible, .hi.ag :focus-visible { outline-color: #CDA662; }
 .rx h1, .rx-barra span { overflow-wrap: anywhere; }
+/* Selos de confiança */
+.selos { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; }
+.selos-t { margin: 0; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; color: var(--ink-muted, #4F5F58); flex: 0 0 auto; }
+.selos ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 34px; }
+.selos li { display: flex; align-items: center; }
+.selos a { display: inline-flex; align-items: center; min-height: 44px; }
+.selos img { width: auto; display: block; }
+.selos .selo-hs { height: 34px; }
+.selos .selo-abac { height: 46px; }
+.selos .selo-bc { height: 42px; }
+.selos .selo-ra { height: 48px; }
+.selos-claro .selos-t { color: rgba(243,239,230,.7); }
+.selos-claro .selo-hs { filter: brightness(0) invert(.94); }
+.selos-rodape { padding-bottom: 32px; margin-bottom: 32px; border-bottom: 1px solid var(--rule); }
+.hi .selos-confia { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--fio-escuro); }
+.hi .selos-quem { margin-top: 28px; }
+.hi .confia-selos { max-width: 1320px; margin: 0 auto; }
+.hi .selos-t { color: #33463F; }
