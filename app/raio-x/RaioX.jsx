@@ -73,7 +73,7 @@ export default function RaioX() {
         </div>
         <p className="rx-convite">Esse é o diagnóstico patrimonial: uma conversa presencial em Ribeirão Preto, São José do Rio Pardo ou Mococa, ou por vídeo. Você sai com o plano desenhado, decidindo seguir ou não.</p>
         <a className="rx-cta" href={wa} target="_blank" rel="noopener noreferrer">Agendar o meu diagnóstico</a>
-        <div className="rx-assina"><b>João Dias</b>Especialista em planejamento patrimonial · Gaia Group · Método SPA®</div>
+        <div className="rx-assina"><b>João Dias</b>Especialista em planejamento patrimonial · Gaia Group · Consórcio Inteligente</div>
         <p className="rx-legal">Documento informativo, gerado a partir das respostas no site e da tabela de referência da HS Consórcios, sem caráter de proposta ou oferta. Consórcio não é investimento e não tem data de contemplação garantida. A liberação do crédito depende da análise cadastral e de renda da administradora (Regulamento HS, item 60.1). Valores sujeitos a reajuste e confirmados no atendimento. Você recebeu este documento porque o solicitou; para não receber mais contatos, basta responder ao e-mail.</p>
         <div className="rx-rod"><span>Peça nº {serie}</span><span>3 de 3</span></div>
       </section>

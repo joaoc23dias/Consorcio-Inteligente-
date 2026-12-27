@@ -238,8 +238,8 @@ export default function CenaViva({
             </filter>
             <radialGradient id={`halo-${uid}`}>
               <stop offset="0" stopColor="#F1DDB3" stopOpacity=".55" />
-              <stop offset=".45" stopColor="#BFD6EE" stopOpacity=".18" />
-              <stop offset="1" stopColor="#BFD6EE" stopOpacity="0" />
+              <stop offset=".45" stopColor="#D3E2D8" stopOpacity=".18" />
+              <stop offset="1" stopColor="#D3E2D8" stopOpacity="0" />
             </radialGradient>
           </defs>
           {pontos.map((p, i) => (

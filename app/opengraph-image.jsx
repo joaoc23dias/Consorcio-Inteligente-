@@ -17,7 +17,7 @@ export default async function OpengraphImage() {
 
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', background: '#F7F7F3' }}>
+      <div style={{ width: '100%', height: '100%', display: 'flex', background: '#F3EFE6' }}>
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 64px', width: 720 }}>
           <div style={{ fontFamily: 'Montserrat', fontSize: 16, letterSpacing: 4, color: '#8C7036', textTransform: 'uppercase' }}>
             Planejamento patrimonial
@@ -26,8 +26,8 @@ export default async function OpengraphImage() {
             Seu próximo ativo merece uma estratégia, não uma cota qualquer.
           </div>
           <div style={{ display: 'flex', alignItems: 'center', marginTop: 36 }}>
-            <div style={{ width: 40, height: 2, background: '#13233B', marginRight: 16 }} />
-            <div style={{ fontFamily: 'Montserrat', fontSize: 22, color: '#13233B' }}>João Dias | Consórcio Inteligente</div>
+            <div style={{ width: 40, height: 2, background: '#1E4A3D', marginRight: 16 }} />
+            <div style={{ fontFamily: 'Montserrat', fontSize: 22, color: '#1E4A3D' }}>João Dias | Consórcio Inteligente</div>
           </div>
           <div style={{ fontFamily: 'Montserrat', fontSize: 15, color: '#6E7872', marginTop: 12 }}>
             Gaia Group · Administração exclusiva HS Consórcios

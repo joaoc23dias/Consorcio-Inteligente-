@@ -13,8 +13,8 @@ const TIPOS = [
 
 // As mesmas peças da mesa da home: o bem escolhido pousa sobre o tampo de vidro do resultado.
 const BENS = {
-  imovel: { nome: 'casa', w: 334, h: 289 },
-  veiculo: { nome: 'carro', w: 341, h: 214 },
+  imovel: { nome: 'casa', w: 327, h: 185 },
+  veiculo: { nome: 'carro', w: 334, h: 144 },
 };
 
 // Número que corre até o valor novo, em vez de saltar.
@@ -114,8 +114,7 @@ export default function Simulador() {
         <div className="sim-res" aria-live="polite">
           <div className="sim-palco" aria-hidden="true">
             <div key={tipo} className="sim-bem" style={{ aspectRatio: `${bem.w} / ${bem.h}`, width: tipo === 'imovel' ? '58%' : '62%' }}>
-              <img src={`/pouso2/${bem.nome}-reflexo.webp`} alt="" />
-              <img src={`/pouso2/${bem.nome}.webp`} alt="" />
+              <img src={`/bens/${bem.nome}.webp`} alt="" />
             </div>
             <span key={`f${pulso}`} className="sim-friso" />
           </div>
@@ -164,7 +163,7 @@ export function SimFim() {
           <p className="cartas-fim-texto">Aporte que cabe no seu fluxo, prazo, estratégia de contemplação e o comparativo com o financiamento, com os seus números.</p>
           <div className="mesa-ctas">
             <a href="/#diagnostico" className="btn btn-pri" onClick={() => track('simulacao_fim', {})}>Agendar meu diagnóstico</a>
-            <a href="/#metodo" className="mesa-link">Conhecer o Método SPA®</a>
+            <a href="/#metodo" className="mesa-link">Ver como funciona</a>
           </div>
         </div>
       </div>

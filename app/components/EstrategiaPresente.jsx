@@ -77,7 +77,7 @@ function criaPeca(cv, palco, calmo) {
     const [sx0, sy0] = proj(SELO[0], SELO[1], FZ);
     if (st.lacrado || st.brilho > 0.02) {
       const g = ctx.createRadialGradient(sx0, sy0, 0, sx0, sy0, esc * (0.55 + st.brilho * 0.5));
-      g.addColorStop(0, `rgba(214,175,97,${0.16 + st.brilho * 0.35})`); g.addColorStop(1, 'rgba(214,175,97,0)');
+      g.addColorStop(0, `rgba(205,166,98,${0.16 + st.brilho * 0.35})`); g.addColorStop(1, 'rgba(205,166,98,0)');
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     }
     ctx.globalCompositeOperation = 'lighter';
@@ -98,7 +98,7 @@ function criaPeca(cv, palco, calmo) {
       }
       if (st.fantasma === 1) {
         const g2 = ctx.createRadialGradient(sx0, sy0, 0, sx0, sy0, esc * 0.6);
-        g2.addColorStop(0, `rgba(214,175,97,${0.1 * resp})`); g2.addColorStop(1, 'rgba(214,175,97,0)');
+        g2.addColorStop(0, `rgba(205,166,98,${0.1 * resp})`); g2.addColorStop(1, 'rgba(205,166,98,0)');
         ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
       }
     }
@@ -132,7 +132,7 @@ function criaPeca(cv, palco, calmo) {
       P.length = nomeIni;
       const oc = document.createElement('canvas'); oc.width = 700; oc.height = 140; const o = oc.getContext('2d');
       o.fillStyle = '#fff'; o.textAlign = 'center'; o.textBaseline = 'middle';
-      let fs = 120; const fonte = (n) => `650 ${n}px "Schibsted Grotesk Variable", Arial, sans-serif`; o.font = fonte(fs);
+      let fs = 120; const fonte = (n) => `650 ${n}px "Montserrat Variable", Arial, sans-serif`; o.font = fonte(fs);
       while (o.measureText(nome).width > 640 && fs > 40) { fs -= 6; o.font = fonte(fs); }
       o.fillText(nome, 350, 72);
       const d = o.getImageData(0, 0, 700, 140).data, agora = performance.now();

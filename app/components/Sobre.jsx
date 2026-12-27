@@ -63,7 +63,7 @@ export function SobreTopo() {
           </nav>
           <h1 id="sobre-titulo" className="mesa-h1 sb-h1">Sou João Dias. Cuido do patrimônio de quem confia em mim como cuido do meu.</h1>
           <p className="mesa-lead">
-            Sou de Mococa e há uma década trabalho nos mercados financeiro e imobiliário. Hoje sou especialista em planejamento patrimonial pela Gaia Group, que tem a HS Consórcios como administradora exclusiva, e atendo com o Método SPA® da Gaia Group.
+            Sou de Mococa e há uma década trabalho nos mercados financeiro e imobiliário. Hoje sou especialista em planejamento patrimonial pela Gaia Group, que tem a HS Consórcios como administradora exclusiva, e atendo com o Consórcio Inteligente: o plano começa pelo seu objetivo, não pela parcela.
           </p>
           <div className="mesa-ctas">
             <a href="/#diagnostico" className="btn btn-pri" onClick={() => track('sobre_cta', { onde: 'topo' })}>Agendar meu diagnóstico</a>
@@ -71,7 +71,7 @@ export function SobreTopo() {
           </div>
         </div>
         <figure className="sb-retrato">
-          <Image src="/joao-sobre.webp" alt="João Dias sentado à mesa de estratégia, no escritório" width={960} height={1200} priority sizes="(max-width: 960px) 92vw, 520px" />
+          <Image src="/joao-retrato.webp" alt="João Dias, de óculos e camisa preta, em retrato com fundo escuro" width={1168} height={1347} priority sizes="(max-width: 960px) 92vw, 520px" />
         </figure>
       </div>
     </section>
@@ -174,7 +174,7 @@ export function SobreMetodo() {
     <section id="metodo" className="sec sb-metodo" aria-labelledby="sb-met-titulo">
       <div className="wrap">
         <div className="sb-met-topo">
-          <h2 id="sb-met-titulo" className="cartas-h2">Método SPA® da Gaia Group: segurança, patrimônio e alavancagem.</h2>
+          <h2 id="sb-met-titulo" className="cartas-h2">Como funciona o <em>Consórcio Inteligente</em>.</h2>
           <dl className="sb-pilares">
             {PILARES.map((p) => (
               <div key={p.t}><dt>{p.t}</dt><dd>{p.d}</dd></div>

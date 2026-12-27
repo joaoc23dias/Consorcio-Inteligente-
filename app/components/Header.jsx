@@ -38,9 +38,13 @@ export default function Header() {
       <div className="wrap row header-row" style={{ alignItems: 'center', justifyContent: 'space-between', gap: 16, paddingTop: 14, paddingBottom: 14 }}>
         <a href="/" className="marca" aria-label="João Dias, Consórcio Inteligente, Gaia Group. Página inicial">
           <Image src="/logo-gaia-branco.png" alt="" width={70} height={55} className="marca-gaia" priority />
-          <span className="marca-texto">
-            <span className="marca-nome">João Dias</span>
-            <span className="marca-tag">Consórcio Inteligente</span>
+          <span className="marca-assina">
+            <span className="marca-texto">
+              <span className="marca-nome">João Dias</span>
+              <span className="marca-tag">Consórcio Inteligente</span>
+            </span>
+            <span className="marca-fio" aria-hidden="true" />
+            <img src="/cerebro-ouro.svg" alt="" width="40" height="35" className="marca-cerebro" />
           </span>
         </a>
         <nav aria-label="Principal" className="nav">

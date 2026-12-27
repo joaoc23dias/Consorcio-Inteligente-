@@ -65,9 +65,9 @@ function caminho({ objetivo, entrada, prazo }) {
     return {
       chave: 'conversa',
       titulo: 'O seu primeiro passo é desenhar o objetivo.',
-      texto: 'Antes de escolher crédito ou prazo, estruturamos o que você quer conquistar e quanto cabe no seu mês. É assim que o Método SPA® começa.',
+      texto: 'Antes de escolher crédito ou prazo, estruturamos o que você quer conquistar e quanto cabe no seu mês. É assim que o Consórcio Inteligente começa.',
       itens: ['Objetivo definido com números', 'Aporte que cabe com folga', 'Comparativo entre os caminhos possíveis'],
-      link: { href: '/#metodo', t: 'Conhecer o Método SPA®' },
+      link: { href: '/#metodo', t: 'Ver como funciona' },
     };
   }
   if (prazo === 'agora' && entrada !== 'nao') {

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AVALIACOES_GOOGLE } from '../content';
 
-const CORES = ['#13233B', '#2B4A6F', '#4A5361', '#1D3352', '#3A5878'];
+const CORES = ['#1E4A3D', '#1E4A3D', '#3F534B', '#2A5C4C', '#3A7861'];
 
 function Cartao({ a, i }) {
   const [aberto, setAberto] = useState(false);

@@ -6,7 +6,7 @@ import Image from 'next/image';
 // A biografia fica na página Sobre; aqui não se repete.
 const PARAGRAFOS = [
   'Em uma década nos mercados financeiro e imobiliário, vi muita gente deixar de construir patrimônio não por falta de renda, mas por falta de um plano.',
-  'Por isso eu não começo pela cota nem pelo aporte. Começo pelo que você quer conquistar, pelo que cabe no seu mês e pelo tempo que você tem. Só depois o consórcio entra, como ferramenta, dentro do Método SPA® da Gaia Group.',
+  'Por isso eu não começo pela cota nem pelo aporte. Começo pelo que você quer conquistar, pelo que cabe no seu mês e pelo tempo que você tem. Só depois o consórcio entra, como ferramenta, dentro de um plano feito para você. É isso que eu chamo de Consórcio Inteligente.',
   'Também vou te dizer quando o consórcio não faz sentido para você. Ninguém pode prometer data de contemplação, e eu não prometo.',
 ];
 const DESTAQUE = 'O que eu ofereço é clareza: os números na mesa antes de qualquer assinatura.';
@@ -26,7 +26,7 @@ export default function CartaJoao() {
     <section id="carta" ref={ref} className={`carta2${aberta ? ' aberta' : ''}`} aria-labelledby="carta-titulo">
       <div className="wrap carta2-grade">
         <figure className="carta2-foto">
-          <Image src="/joao-sobre.webp" alt="João Dias sentado à mesa de estratégia, no escritório" width={960} height={1200} sizes="(max-width: 960px) 80vw, 440px" />
+          <Image src="/joao-retrato.webp" alt="João Dias, de óculos e camisa preta, em retrato com fundo escuro" width={1168} height={1347} sizes="(max-width: 960px) 80vw, 440px" />
         </figure>
         <article className="carta2-papel">
           <h2 id="carta-titulo" className="carta2-h">Antes da nossa conversa.</h2>

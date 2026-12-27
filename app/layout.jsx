@@ -1,8 +1,8 @@
 import './globals.css';
-import '@fontsource-variable/schibsted-grotesk';
-import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource-variable/schibsted-grotesk/wght-italic.css';
-import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/montserrat';
+import '@fontsource-variable/montserrat/wght-italic.css';
 import { Analytics } from '@vercel/analytics/react';
 import Melhorias from './components/Melhorias';
 import { ESCRITORIOS, WHATSAPP, GAIA } from './content';
@@ -27,7 +27,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#F7F7F3',
+  themeColor: '#F3EFE6',
 };
 
 const TELEFONE = `+${WHATSAPP}`;
