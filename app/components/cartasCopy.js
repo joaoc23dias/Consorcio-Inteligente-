@@ -3,7 +3,7 @@ const BC = 'https://olinda.bcb.gov.br/olinda/servico/Instituicoes_em_funcionamen
 const RA = 'https://www.reclameaqui.com.br/empresa/hs-consorcios/';
 
 export const META = {
-  title: 'Comprar e vender carta contemplada | Ribeirão Preto',
+  title: 'Carta contemplada HS | João Dias, Mococa e região',
   description: 'Compre ou venda carta contemplada da HS Consórcios em Ribeirão Preto e região. Cotação individual, contrato revisado por advogada e aprovação da HS.',
 };
 
@@ -63,7 +63,7 @@ export const COPY = {
     gaveta: 'Sem acordo de gaveta. A cota só muda de titular com contrato de cessão e aprovação da HS.',
   },
   caso: {
-    h2: 'Paulo comprou uma carta para entender. Hoje são 15.',
+    h2: 'Paulo fez uma carta para entender. Hoje são 15.',
     p: ['Paulo é corretor de seguros e investidor. Ele começou com uma carta só, para conhecer o processo de perto, e conta no vídeo como chegou às 15.'],
     aviso: 'Relato de cliente da Gaia Group. Cada carta tem números próprios, e o resultado de outra pessoa não garante preço, prazo ou lucro para você.',
   },

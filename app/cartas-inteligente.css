@@ -8,7 +8,7 @@
 .hi .ci-migalha{display:flex;gap:10px;font-size:13px;color:var(--tx-claro2);margin-bottom:28px}
 .hi .ci-migalha a{color:var(--tx-claro);text-decoration:none;padding-block:11px;margin-block:-11px}
 .hi .ci-migalha a:hover{color:var(--marfim)}
-.hi .ci .hi-h1{max-width:12ch}
+.hi.ci .hi-h1{max-width:12ch}
 .hi .ci-lead{margin:24px 0 0;font-size:17px;line-height:1.65;color:var(--tx-claro);max-width:46ch}
 .hi .ci-confia{margin:28px 0 0;padding-top:18px;border-top:1px solid var(--fio-claro);font-size:14px;line-height:1.55;color:var(--marfim);max-width:46ch}
 

@@ -171,7 +171,7 @@ function Video() {
   const box = useRef(null);
   const tocar = () => {
     const v = box.current.querySelector('video');
-    box.current.classList.add('tocando'); v.controls = true; v.play(); track('cartas_video', {});
+    box.current.classList.add('tocando'); v.controls = true; v.play(); v.focus(); track('cartas_video', {});
   };
   return (
     <div className="vbox" ref={box}>
@@ -197,7 +197,7 @@ export default function CartasInteligente() {
             <nav className="ci-migalha" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span>Cartas contempladas</span></nav>
             <h1 id="ci-t1" className="hi-h1">{C.hero.h1}</h1>
             <p className="ci-lead">{C.hero.lead}</p>
-            <div className="hi-prova ci-prova"><img src="/hi/joao-avatar.webp" alt="" width="64" height="64" /><p><b className="hi-num">+R$ 50 mi</b><span>em crédito contratado por João Dias, especialista da Gaia Group, pela HS Consórcios.</span></p></div>
+            <div className="hi-prova ci-prova"><img src="/hi/joao-avatar.webp" alt="" width="64" height="64" /><p><b className="hi-num">+R$ 50 mi</b><span>em crédito contratado por João Dias, especialista em consórcio estratégico na Gaia Group, pela HS Consórcios.</span></p></div>
             <p className="ci-confia">{C.hero.trust}</p>
           </div>
           <div className="ci-painel" id={modo}>

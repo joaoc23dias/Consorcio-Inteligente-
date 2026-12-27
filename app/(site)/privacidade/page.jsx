@@ -1,9 +1,10 @@
-import { GAIA, WHATSAPP } from '../../content';
+import { GAIA, WHATSAPP, OG_BASE } from '../../content';
 
 export const metadata = {
   title: 'Política de Privacidade | João Dias · Consórcio Inteligente',
   description: 'Como tratamos os dados pessoais enviados pelo site, conforme a Lei Geral de Proteção de Dados (LGPD).',
   alternates: { canonical: '/privacidade' },
+  openGraph: { ...OG_BASE, title: 'Política de Privacidade | João Dias', description: 'Como tratamos os dados pessoais enviados pelo site, conforme a LGPD.', url: '/privacidade' },
 };
 
 // Rascunho: revisar com o jurídico da Gaia Group antes de publicar.
@@ -26,7 +27,7 @@ export default function Privacidade() {
             <h2>Quais dados coletamos</h2>
             <ul>
               <li>Os que você informa nos formulários: nome, WhatsApp, cidade, objetivo e horário preferido para contato.</li>
-              <li>As respostas do diagnóstico rápido (objetivo, entrada e prazo) e o caminho indicado, quando você envia o seu contato.</li>
+              <li>As respostas do Raio-X Patrimonial, do simulador e das perguntas da página de cartas, quando você decide enviá-las pelo WhatsApp.</li>
               <li>A página de onde o contato foi enviado e, se houver, a campanha de origem (parâmetros UTM).</li>
               <li>Os valores que você escolhe no simulador, quando decide enviá-los pelo WhatsApp.</li>
               <li>Dados de navegação anônimos e agregados, para medir o uso do site (páginas vistas e cliques), sem cookies de publicidade.</li>

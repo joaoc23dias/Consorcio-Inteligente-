@@ -15,7 +15,7 @@ export default function Footer() {
         </nav>
         <div style={{ maxWidth: 640, fontSize: 12, color: 'var(--ink-muted)', lineHeight: 1.7 }}>
           <p style={{ margin: 0 }}>
-            João Dias atua pela Gaia Group, que tem a HS Consórcios (Grupo Herval) como administradora exclusiva, autorizada pelo Banco Central. Consórcio não é investimento financeiro; a contemplação acontece pela Loteria Federal ou por lance, sem data garantida.
+            João Dias atende pela Gaia Group, representante exclusiva da HS Consórcios (Grupo Herval), autorizada pelo Banco Central. Consórcio não é investimento financeiro; a contemplação acontece pela Loteria Federal ou por lance, sem data garantida.
           </p>
           {!GAIA.cnpj.startsWith('[') && (
             <p style={{ margin: '10px 0 0' }}>{GAIA.razaoSocial} · CNPJ {GAIA.cnpj}</p>
@@ -35,7 +35,7 @@ export default function Footer() {
             <a href="https://hsconsorcios.com.br/wp-content/uploads/2025/01/Regulamento-Geral.-Requisitos-para-liberacao-do-credito.pdf" target="_blank" rel="noopener noreferrer">Requisitos para liberação do crédito</a>
           </p>
           <p className="nota nota-seg" style={{ margin: '18px 0 0', color: 'var(--ink-soft)' }}>
-            <strong style={{ fontWeight: 600 }}>Segurança:</strong> o único WhatsApp oficial do João Dias é (19) 99818-7567. Nenhum pagamento é feito fora do contrato com a HS Consórcios. Desconfie de pedidos de depósito ou Pix em nome de terceiros.
+            <strong style={{ fontWeight: 600 }}>Segurança:</strong> o único WhatsApp oficial do João Dias é (19) 99818-7567. As parcelas são pagas só pelos boletos da HS Consórcios. Na compra de carta contemplada, a entrada vai para o titular da cota, conforme o contrato de cessão revisado pela advogada da Gaia. Desconfie de qualquer Pix ou depósito fora desses contratos.
           </p>
         </div>
       </div>

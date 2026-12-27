@@ -55,7 +55,7 @@ export const NUMEROS_HS_FONTE = 'Demonstrações financeiras auditadas da HS, 31
 
 export const FAQ = [
   { q: 'Quando o consórcio não faz sentido?', a: 'Quando você precisa do bem amanhã e não tem entrada, quando a parcela aperta o seu mês, quando o objetivo ainda não está claro ou quando alguém promete data de contemplação. Nesses casos, você ouve isso de mim na primeira conversa.', lista: QUANDO_NAO.map((x) => `${x.t}: ${x.d}`) },
-  { q: 'Qual a relação entre João Dias, a Gaia Group e a HS?', a: 'João atende pela Gaia Group, que tem a HS Consórcios (Grupo Herval) como administradora exclusiva. A HS é autorizada pelo Banco Central e administra os grupos, as assembleias e as contemplações.' },
+  { q: 'Qual a relação entre João Dias, a Gaia Group e a HS?', a: 'João atende pela Gaia Group, representante exclusiva da HS Consórcios (Grupo Herval). A HS é autorizada pelo Banco Central e administra os grupos, as assembleias e as contemplações.' },
   { q: 'Em quanto tempo sou contemplado?', a: 'Ninguém pode garantir uma data. A HS contempla todo mês, em assembleia, pela Loteria Federal e pelas modalidades de lance. No diagnóstico, montamos a estratégia de lance com os dados reais do grupo.' },
   { q: 'Consórcio tem juros?', a: 'Não tem juros. Os custos são a taxa de administração, o fundo de reserva e o seguro obrigatório depois da contemplação. Crédito e parcela são reajustados uma vez por ano. Tudo vem por escrito antes da assinatura.' },
   { q: 'Vocês trabalham com carta contemplada?', a: 'Sim. Para quem já tem entrada e quer o crédito agora, ou para quem contemplou e quer vender. A cotação é individual, direto no WhatsApp, na página Cartas contempladas.' },
@@ -77,7 +77,7 @@ export const TABELA_HS = {
   ],
   veiculo: [
     [40000, 464, 232, 100], [50000, 580, 290, 100], [60000, 696, 348, 100],
-    [80000, 928, 464, 100], [100000, 1160, 580, 120], [120000, 1392, 696, 120],
+    [80000, 928, 464, 100],
     [150000, 1449.9, 724.95, 120], [200000, 1933.2, 966.6, 120], [250000, 2416.52, 1208.25, 120],
     [300000, 2899.8, 1449.9, 120], [400000, 3314, 1657.2, 140], [500000, 4142.5, 2071.5, 140],
   ],
@@ -186,3 +186,6 @@ export const AVALIACOES_GOOGLE = [
 // as dúvidas mostram só o que complementa. O schema de FAQ continua com todas.
 const MOVIDAS = new Set(['Preciso ter entrada para comprar uma carta contemplada?', 'Para quem é a carta contemplada?', 'Como usar uma carta contemplada?', 'Para quem a carta contemplada não é?']);
 export const CARTAS_FAQ = CARTAS_FAQ_COMPLETA.filter((f) => !MOVIDAS.has(f.q));
+
+// Base de Open Graph compartilhada (cada página repete, porque o openGraph da página substitui o da raiz).
+export const OG_BASE = { siteName: 'João Dias | Consórcio Inteligente', locale: 'pt_BR', type: 'website', images: [{ url: '/og-joao-dias.jpg', width: 1200, height: 630, alt: 'João Dias, especialista em consórcio estratégico na Gaia Group, pela HS Consórcios' }] };

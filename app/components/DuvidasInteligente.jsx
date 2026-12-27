@@ -76,7 +76,7 @@ export default function DuvidasInteligente() {
         <div className="ci-fim-grade">
           <h2 id="pd-t3" className="hi-h2">{C.fimH2}</h2>
           <div><p>{C.fimP}</p>
-            <div className="ci-acoes"><a className="bt bt-ouro" href="/#diagnostico">{C.fimCta}</a><a className="ci-link claro" href={wa(C.msg.replace('{pergunta}', '...'))} target="_blank" rel="noopener noreferrer">{C.fimCta2}</a></div></div>
+            <div className="ci-acoes"><a className="bt bt-ouro" href="/#diagnostico">{C.fimCta}</a><a className="ci-link claro" href={wa(C.fimMsg)} target="_blank" rel="noopener noreferrer">{C.fimCta2}</a></div></div>
         </div>
       </section>
     </div>

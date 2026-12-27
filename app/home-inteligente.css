@@ -9,7 +9,7 @@
   accent-color:var(--ouro);
 }
 .hi *{box-sizing:border-box}
-.hi{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scrollbar-color:var(--pinho) var(--fundo)}
+.hi{-webkit-font-smoothing:antialiased;scrollbar-color:var(--pinho) var(--fundo)}
 .hi{margin:0;font-family:var(--sans);background:var(--escuro);color:var(--marfim);line-height:1.6;caret-color:var(--ouro)}
 .hi ::selection{background:var(--ouro);color:var(--escuro)}
 .hi img,.hi video{display:block;max-width:100%}

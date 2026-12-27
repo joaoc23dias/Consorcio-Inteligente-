@@ -15,6 +15,7 @@ export default function RaioXHome() {
   const [r, setR] = useState({});
   const [nome, setNome] = useState('');
   const foco = useRef(null);
+  const serieRef = useRef(String(Date.now()).slice(-5));
   useEffect(() => { if (passo >= 0) foco.current?.focus({ preventScroll: true }); }, [passo]);
   const fim = passo >= PERGUNTAS.length;
   const q = PERGUNTAS[passo];
@@ -29,7 +30,7 @@ export default function RaioXHome() {
   let res = null;
   if (fim) {
     const k = calcula(r); const [pNome, pTxt] = perfil(r);
-    const serie = String(Date.now()).slice(-5);
+    const serie = serieRef.current;
     const link = `/raio-x?d=${codifica({ r, nome: nome.trim() || 'você', serie })}`;
     res = { k, pNome, pTxt, link };
   }
@@ -66,7 +67,7 @@ export default function RaioXHome() {
                 <a className="bt bt-ouro" href={res.link} target="_blank" rel="noopener" onClick={() => track('raiox_abrir', {})}>{C.abrir}</a>
                 <a className="ci-link" href={wa(C.msg.replace('{perfil}', res.pNome).replace('{credito}', brl(res.k.c[0])).replace('{mes}', FAIXA[r.mes] || ''))} target="_blank" rel="noopener noreferrer">{C.levar}</a>
               </div>
-              <p className="ci-micro rxh-nota">{C.nota}</p>
+              <p className="ci-micro rxh-nota">{C.nota}{r.obj === 'renda' ? ' Renda do bem não garantida.' : ''}</p>
             </div>
           )}
         </div>

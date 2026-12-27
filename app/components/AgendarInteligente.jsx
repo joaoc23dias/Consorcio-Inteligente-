@@ -25,6 +25,7 @@ export default function AgendarInteligente() {
 
   useEffect(() => {
     const dia = proximoDiaUtil(); setHorarios([`${dia} às 9h`, `${dia} às 14h`]);
+    if (window.location.hash === '#diagnostico') { const ir = () => document.querySelector(new URLSearchParams(window.location.search).get('credito') ? '.ag-form' : '#diagnostico')?.scrollIntoView(); setTimeout(ir, 60); setTimeout(ir, 600); }
     const q = new URLSearchParams(window.location.search);
     const credito = Number(q.get('credito')); const bem = q.get('bem');
     if (!credito || !['imovel', 'veiculo'].includes(bem)) return;

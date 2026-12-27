@@ -78,15 +78,15 @@ export function jogadas(r, k) {
   if (r.rec === '30' || r.rec === '31') {
     b.push(['Lance fixo com recursos próprios', `Você tem recursos para disputar o lance fixo de 30% sem tirar nada da carta. Numa carta de ${brl(c[0])}, o lance seria de ${brl(c[0] * 0.3)}, e o crédito liberado continua sendo ${brl(c[0])}. Aumenta as suas chances nas assembleias, sem data garantida.`]);
   } else if (r.rec === '10') {
-    b.push(['Lance combinado', `Os recursos que você tem guardados cobrem parte do lance. O restante pode sair da própria carta, com a alavancagem estratégica de até 30%. Numa carta de ${brl(c[0])}, um lance de 30% soma ${brl(c[0] * 0.3)}: uma parte sua, uma parte da carta.`]);
+    b.push(['Lance combinado', `Os recursos que você tem guardados cobrem parte do lance. O restante pode sair da própria carta, com a alavancagem estratégica de até 30%. Numa carta de ${brl(c[0])}, um lance de 30% soma ${brl(c[0] * 0.3)}: uma parte sua, uma parte da carta. A parte que sai da carta reduz o crédito que você recebe.`]);
   } else {
     b.push(['Alavancagem estratégica, sem capital próprio', 'Mesmo sem recursos guardados, dá para disputar o lance usando até 30% da própria carta. Por isso a carta é dimensionada para que os 70% que ficam cubram o que você quer conquistar.']);
   }
   if (j && j[0] !== c[0]) {
-    b.push(['A jogada para o seu caso', `Uma carta de ${brl(j[0])}, com ½ parcela de ${brl(j[2], true)} até a contemplação, cabe no seu mês. Com o lance de 30% saindo da própria carta, ficam cerca de ${brl(j[0] * 0.7)} para o seu objetivo. O que acontece com a parcela depois da contemplação muda tudo nessa conta, e é a página seguinte.`]);
+    b.push(['A jogada para o seu caso', `Uma carta de ${brl(j[0])}, com ½ parcela de ${brl(j[2], true)} até a contemplação, cabe no seu mês. Com o lance de 30% saindo da própria carta, ficam cerca de ${brl(j[0] * 0.7)} para o seu objetivo. Depois da contemplação, a parcela passa a ser de pelo menos ${brl(j[1], true)}, e isso entra na conta do diagnóstico.`]);
   }
   if (r.tempo === 'ja' || r.tempo === '12m') {
-    b.push(['Se o prazo não pode esperar', 'Existe um atalho: comprar uma carta já contemplada, com crédito liberado. Exige entrada, paga a quem vende a carta, e a transferência só acontece com a aprovação da HS. Para alguns perfis, é o caminho mais rápido até o bem.']);
+    b.push(['Se o prazo não pode esperar', 'Existe um atalho: comprar uma carta já contemplada, cujo crédito é liberado depois da aprovação da HS. Exige entrada, paga a quem vende a carta, e a transferência só acontece com a aprovação da HS. Para alguns perfis, é o caminho mais rápido até o bem.']);
   }
   return b;
 }

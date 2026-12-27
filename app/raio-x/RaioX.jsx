@@ -9,60 +9,62 @@ export default function RaioX() {
   const sp = useSearchParams();
   let d = null;
   try { d = decodifica(sp.get('d') || ''); } catch { d = null; }
-  if (!d || !d.r || !d.nome) return <main className="rx-vazio"><p>Este Raio-X não foi encontrado. Responda as perguntas em <a href="/#estrategia">Qual é a sua estratégia?</a></p></main>;
+  if (!d || !d.r) return <main className="rx-vazio"><p>Este Raio-X não foi encontrado. <a href="/#estrategia">Faça o seu Raio-X na página inicial.</a></p></main>;
 
-  const { r, nome, serie } = d;
+  const { r, serie } = d;
+  const nome = d.nome && d.nome !== 'você' ? String(d.nome).slice(0, 18) : '';
+  const titulo = nome ? `Raio-X Patrimonial de ${nome}` : 'Seu Raio-X Patrimonial';
   const k = calcula(r);
   const [pNome, pTxt] = perfil(r);
   const { c, fin, cons, meia, bem } = k;
   const hoje = new Date().toLocaleDateString('pt-BR');
-  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá, João! Sou ${nome}, recebi o meu Raio-X Patrimonial (peça nº ${serie}) e quero conversar sobre a última página.`)}`;
+  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá, João! ${nome ? `Sou ${nome}, ` : ''}recebi o meu Raio-X Patrimonial (peça nº ${serie}) e quero conversar sobre a última página.`)}`;
   const selo = [0, 1, 2, 3, 4].map((i) => <circle key={i} cx="60" cy="60" r={14 + i * 10} fill="none" stroke="#C9A86A" strokeWidth="1" strokeDasharray="1.5 3.2" opacity={0.55 + i * 0.09} />);
 
   return (
     <main className="rx">
-      <div className="rx-barra"><span>Raio-X Patrimonial de {nome}</span><button type="button" onClick={() => window.print()}>Salvar em PDF</button></div>
+      <div className="rx-barra"><span>{titulo}</span><button type="button" onClick={() => window.print()}>Salvar em PDF</button></div>
 
       <section className="rx-pag rx-capa">
         <div className="rx-cab"><span>Peça nº {serie}</span><span>Preparado em {hoje}</span></div>
         <svg className="rx-selo" viewBox="0 0 120 120" aria-hidden="true">{selo}<circle cx="60" cy="60" r="4" fill="#C9A86A" /></svg>
         <div className="rx-topo">
           <p className="rx-k">Raio-X Patrimonial</p>
-          <h1>{nome}, este documento foi montado com as suas cinco respostas.</h1>
+          <h1>{nome ? `${nome}, este` : 'Este'} documento foi montado com as suas cinco respostas.</h1>
           <p className="rx-sub">Perfil patrimonial: <b>{pNome}</b>. {pTxt}</p>
         </div>
         <div className="rx-valor">
           <p className="rx-k">O crédito que o seu mês sustenta hoje</p>
           <p className="rx-numero">{brl(c[0])}</p>
-          <p className="rx-expl">é o crédito para {bem} que o seu fluxo de {FAIXA[r.mes]} já sustenta hoje, com folga, pela tabela da HS Consórcios.</p>
+          <p className="rx-expl">é o crédito para {bem} que o que cabe no seu mês ({FAIXA[r.mes]}) já sustenta hoje, com folga, pela tabela da HS Consórcios.</p>
           <div className="rx-trio">
-            <div><span>Aporte mensal</span><b>{brl(c[1], true)}</b></div>
+            <div><span>Parcela mensal</span><b>{brl(c[1], true)}</b></div>
             <div><span>Prazo</span><b>{c[3]} meses</b></div>
             <div><span>Renda mínima para liberar*</span><b>{brl(c[1] * 3)}</b></div>
           </div>
-          <p className="rx-segredo"><b>* Regra de liberação do crédito:</b> a administradora só libera o crédito para quem tem renda líquida de pelo menos 3 vezes a parcela, podendo somar a do cônjuge.{meia && meia[0] > c[0] && <> E existe um jeito de chegar a uma carta de <b>{brl(meia[0])}</b> com o mesmo fluxo. Ele está na página 3.</>}</p>
+          <p className="rx-segredo"><b>* Regra de liberação do crédito:</b> a administradora só libera o crédito para quem tem renda líquida de pelo menos 3 vezes a parcela, podendo somar a do cônjuge.{meia && meia[0] > c[0] && <> Com ½ parcela de <b>{brl(meia[2], true)}</b> até a contemplação, dá para chegar a uma carta de <b>{brl(meia[0])}</b>. Depois da contemplação, a parcela passa a ser de pelo menos {brl(meia[1], true)}, com renda mínima de {brl(meia[1] * 3)}. Esse caminho é desenhado no diagnóstico.</>}</p>
         </div>
-        <div className="rx-linha"><div><b>João Dias</b>Especialista em planejamento patrimonial</div><div><b>Gaia Group</b>Investimentos e Consórcios</div><div><b>HS Consórcios</b>Grupo Herval, autorizada pelo Banco Central</div></div>
+        <div className="rx-linha"><div><b>João Dias</b>Especialista em consórcio estratégico</div><div><b>Gaia Group</b>Investimentos e Consórcios</div><div><b>HS Consórcios</b>Grupo Herval, autorizada pelo Banco Central</div></div>
         <div className="rx-rod"><span>Documento pessoal e informativo</span><span>1 de 3</span></div>
       </section>
 
       <section className="rx-pag">
-        <div className="rx-cab"><span>Raio-X Patrimonial de {nome}</span><span>Peça nº {serie}</span></div>
-        <p className="rx-cap">O caminho que a maioria escolhe sem fazer a conta</p>
+        <div className="rx-cab"><span>{titulo}</span><span>Peça nº {serie}</span></div>
+        <p className="rx-cap">Financiamento e consórcio, lado a lado</p>
         <h2>Para os mesmos {brl(c[0])}, o financiamento soma {brl(fin.total - cons.total)} a mais em valores nominais, antes do reajuste anual do consórcio.</h2>
         <div className="rx-faixa">
-          <div><h4>Financiamento bancário</h4><p><span>Entrada</span><b>{brl(fin.entrada)}</b></p><p><span>Por mês, {fin.meses} meses</span><b>{brl(fin.pmt, true)}</b></p><p><span>Total desembolsado</span><b>{brl(fin.total)}</b></p></div>
-          <div className="nos"><h4>Consórcio estratégico</h4><p><span>Entrada</span><b>Nenhuma</b></p><p><span>Por mês, {c[3]} meses</span><b>{brl(c[1], true)}</b></p><p><span>Total desembolsado</span><b>{brl(cons.total)}</b></p></div>
+          <div><h3>Financiamento bancário</h3><p><span>Entrada</span><b>{brl(fin.entrada)}</b></p><p><span>Por mês, {fin.meses} meses</span><b>{brl(fin.pmt, true)}</b></p><p><span>Total desembolsado</span><b>{brl(fin.total)}</b></p></div>
+          <div className="nos"><h3>Consórcio estratégico</h3><p><span>Entrada</span><b>Nenhuma</b></p><p><span>Por mês, {c[3]} meses</span><b>{brl(c[1], true)}</b></p><p><span>Total desembolsado</span><b>{brl(cons.total)}</b></p></div>
         </div>
         <p className="rx-honesto">A conta honesta tem dois lados: o financiamento entrega o {bem} agora, e no consórcio o crédito chega na contemplação, sem data garantida. Por isso a pergunta certa é como chegar antes.</p>
         <p className="rx-cap" style={{ marginTop: '9mm' }}>A jogada para chegar antes</p>
-        <div className="rx-jog">{jogadas(r, k).map(([t, x]) => <div key={t} className="rx-bloco"><h4>{t}</h4><p>{x}</p></div>)}</div>
-        <p className="rx-fonte">Financiamento: {fin.fonte} Tabela Price, sem seguros e tarifas. Consórcio: estrutura do grupo de {Math.round(cons.pct * 100)}% sobre o crédito, sem o seguro cobrado após a contemplação{k.tipo === 'imovel' ? '; crédito e parcela reajustados juntos a cada 12 meses' : ''}. Prazos diferentes; valores nominais. A HS contempla todo mês pela Loteria Federal ou por lance, com 6 modalidades, entre elas o lance fixo de 30% e as Fidelidades. Lances aumentam as chances, sem garantia de data.</p>
+        <div className="rx-jog">{jogadas(r, k).map(([t, x]) => <div key={t} className="rx-bloco"><h3>{t}</h3><p>{x}</p></div>)}</div>
+        <p className="rx-fonte">Financiamento: {fin.fonte} Tabela Price, sem seguros e tarifas. Consórcio: estrutura do grupo de {Math.round(cons.pct * 100)}% sobre o crédito, sem o seguro cobrado após a contemplação; crédito e parcela reajustados juntos a cada 12 meses. Prazos diferentes; valores nominais. A HS tem 6 modalidades de contemplação: o sorteio pela Loteria Federal, o lance fixo de 30% e as Fidelidades de 6, 12, 18 e 24 meses. Lances aumentam as chances, sem garantia de data.</p>
         <div className="rx-rod"><span>João Dias · Gaia Group</span><span>2 de 3</span></div>
       </section>
 
       <section className="rx-pag rx-conversa">
-        <div className="rx-cab"><span>Raio-X Patrimonial de {nome}</span><span>Peça nº {serie}</span></div>
+        <div className="rx-cab"><span>{titulo}</span><span>Peça nº {serie}</span></div>
         <p className="rx-cap">A página mais importante</p>
         <h2>O que só se resolve numa conversa.</h2>
         <p className="rx-lead">Até aqui, os números saíram de uma tabela. Daqui em diante, eles dependem de coisas que um formulário não pergunta.</p>
@@ -73,8 +75,8 @@ export default function RaioX() {
         </div>
         <p className="rx-convite">Esse é o diagnóstico patrimonial: uma conversa presencial em Ribeirão Preto, São José do Rio Pardo ou Mococa, ou por vídeo. Você sai com o plano desenhado, decidindo seguir ou não.</p>
         <a className="rx-cta" href={wa} target="_blank" rel="noopener noreferrer">Agendar o meu diagnóstico</a>
-        <div className="rx-assina"><b>João Dias</b>Especialista em planejamento patrimonial · Gaia Group · Consórcio Inteligente</div>
-        <p className="rx-legal">Documento informativo, gerado a partir das respostas no site e da tabela de referência da HS Consórcios, sem caráter de proposta ou oferta. Consórcio não é investimento e não tem data de contemplação garantida. A liberação do crédito depende da análise cadastral e de renda da administradora (Regulamento HS, item 60.1). Valores sujeitos a reajuste e confirmados no atendimento. Você recebeu este documento porque o solicitou; para não receber mais contatos, basta responder ao e-mail.</p>
+        <div className="rx-assina"><b>João Dias</b>Especialista em consórcio estratégico · Gaia Group · Consórcio Inteligente</div>
+        <p className="rx-legal">Documento informativo, gerado a partir das respostas no site e da tabela de referência da HS Consórcios, sem caráter de proposta ou oferta. Consórcio não é investimento e não tem data de contemplação garantida. A liberação do crédito depende da análise cadastral e de renda da administradora (Regulamento HS, item 60.1). Valores sujeitos a reajuste e confirmados no atendimento. Você recebeu este documento porque o solicitou; para não receber mais contatos, é só avisar no WhatsApp (19) 99818-7567.{r.obj === 'renda' ? ' Renda do bem não garantida.' : ''}</p>
         <div className="rx-rod"><span>Peça nº {serie}</span><span>3 de 3</span></div>
       </section>
     </main>

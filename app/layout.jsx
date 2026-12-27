@@ -5,7 +5,7 @@ import '@fontsource-variable/montserrat';
 import '@fontsource-variable/montserrat/wght-italic.css';
 import { Analytics } from '@vercel/analytics/react';
 import Melhorias from './components/Melhorias';
-import { ESCRITORIOS, WHATSAPP, GAIA } from './content';
+import { ESCRITORIOS, WHATSAPP, GAIA, OG_BASE } from './content';
 
 const SITE_URL = 'https://www.consorciointeligente.com.br';
 
@@ -13,17 +13,16 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'Consórcio estratégico em Mococa e região | João Dias · HS',
   description:
-    'Consórcio de imóvel e veículo pela HS Consórcios com João Dias, especialista da Gaia Group. Diagnóstico patrimonial em Mococa, Ribeirão Preto e São José do Rio Pardo.',
+    'Consórcio de imóvel e veículo pela HS Consórcios com João Dias, especialista em consórcio estratégico. Diagnóstico patrimonial em Mococa e região.',
   alternates: { canonical: '/' },
   robots: { index: true, follow: true },
   openGraph: {
-    title: 'João Dias · Consórcio estratégico e planejamento patrimonial',
-    description: 'Consórcio de imóvel e veículo pela HS Consórcios, com a estratégia de contemplação desenhada no diagnóstico patrimonial. Consórcio HS e cartas contempladas pela Gaia Group.',
+    ...OG_BASE,
+    title: 'João Dias · Consórcio estratégico em Mococa e região',
+    description: 'Consórcio de imóvel e veículo pela HS Consórcios, com a estratégia de contemplação desenhada no diagnóstico patrimonial.',
     url: SITE_URL,
-    siteName: 'João Dias · Consórcio Inteligente',
-    locale: 'pt_BR',
-    type: 'website',
   },
+  twitter: { card: 'summary_large_image', images: ['/og-joao-dias.jpg'] },
 };
 
 export const viewport = {
@@ -47,7 +46,7 @@ const jsonLd = {
       '@type': 'Person',
       '@id': `${SITE_URL}/#joao`,
       name: 'João Dias',
-      jobTitle: 'Especialista em consórcio estratégico e planejamento patrimonial',
+      jobTitle: 'Especialista em consórcio estratégico',
       homeLocation: { '@type': 'City', name: 'Mococa' },
       url: SITE_URL,
       image: `${SITE_URL}/joao-topo.webp`,
@@ -59,7 +58,7 @@ const jsonLd = {
       '@type': 'FinancialService',
       '@id': `${SITE_URL}/#gaia`,
       name: 'Gaia Group Investimentos & Consórcios',
-      url: SITE_URL,
+      url: 'https://www.gaiagroup.com.br/',
       telephone: TELEFONE,
       email: GAIA.email,
       logo: `${SITE_URL}/logo-gaia-vermelho.png`,
