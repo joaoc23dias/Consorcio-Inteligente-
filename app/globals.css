@@ -1704,7 +1704,7 @@ html { scroll-behavior: smooth; }
 .marca-fio { width: 1px; height: 34px; background: var(--ouro); opacity: .8; }
 .marca-cerebro { width: 40px; height: auto; display: block; }
 @media (max-width: 760px) {
-  .topo .marca-nome { font-size: 9.5px; letter-spacing: .28em; }
+  .topo .marca-nome { font-size: 11px; letter-spacing: .24em; }
   .topo .marca-tag { font-size: 16px; }
   .marca-fio { height: 26px; }
   .marca-cerebro { width: 30px; }

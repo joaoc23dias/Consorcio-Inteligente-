@@ -9,7 +9,7 @@ export default function BarraMobile() {
   const caminho = usePathname();
   const [visivel, setVisivel] = useState(false);
   useEffect(() => {
-    const hero = document.querySelector('.mesa-ctas');
+    const hero = document.querySelector('.mesa-ctas, .ci-painel');
     const diag = document.getElementById('diagnostico');
     let passouHero = false, noDiag = false;
     const atualizar = () => setVisivel(passouHero && !noDiag);
@@ -20,12 +20,13 @@ export default function BarraMobile() {
     return () => { io1.disconnect(); io2.disconnect(); };
   }, []);
 
-  const msg = 'Olá, João! Vi o seu site e quero conversar sobre um diagnóstico patrimonial.';
+  const cartas = caminho === '/cartas-contempladas';
+  const msg = cartas ? 'Olá, João. Vim pela página de cartas contempladas e quero uma cotação.' : 'Olá, João! Vi o seu site e quero conversar sobre um diagnóstico patrimonial.';
   // Na home, o simulador tem a própria barra de WhatsApp com o plano montado.
   if (caminho === '/') return null;
   return (
     <div className={`barra-mobile${visivel ? ' on' : ''}`} aria-hidden={!visivel}>
-      <a href="/#diagnostico" className="btn btn-pri" tabIndex={visivel ? 0 : -1} onClick={() => track('barra_mobile', { acao: 'diagnostico' })}>Agendar diagnóstico</a>
+      <a href={cartas ? '#triagem' : '/#diagnostico'} className="btn btn-pri" tabIndex={visivel ? 0 : -1} onClick={() => track('barra_mobile', { acao: cartas ? 'triagem' : 'diagnostico' })}>{cartas ? 'Pedir cotação' : 'Agendar diagnóstico'}</a>
       <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer" className="btn barra-wa" aria-label="Conversar no WhatsApp" tabIndex={visivel ? 0 : -1} onClick={() => track('barra_mobile', { acao: 'whatsapp' })}>
         <IconeWhats size={24} />
       </a>
