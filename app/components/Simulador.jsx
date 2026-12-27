@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { track } from '@vercel/analytics';
+import useValorCorrendo from './useValorCorrendo';
 import { TABELA_HS, TABELA_REF, WHATSAPP } from '../content';
 
 const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
@@ -16,28 +17,6 @@ const BENS = {
   imovel: { nome: 'casa', w: 327, h: 185 },
   veiculo: { nome: 'carro', w: 334, h: 144 },
 };
-
-// Número que corre até o valor novo, em vez de saltar.
-function useValorCorrendo(alvo) {
-  const [v, setV] = useState(alvo);
-  const atual = useRef(alvo);
-  useEffect(() => {
-    const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const de = atual.current;
-    if (calmo || de === alvo) { atual.current = alvo; setV(alvo); return; }
-    let raf; const t0 = performance.now(); const DUR = 520;
-    const passo = (t) => {
-      const k = Math.min(1, (t - t0) / DUR);
-      const e = 1 - Math.pow(1 - k, 3);
-      const n = de + (alvo - de) * e;
-      atual.current = n; setV(n);
-      if (k < 1) raf = requestAnimationFrame(passo);
-    };
-    raf = requestAnimationFrame(passo);
-    return () => cancelAnimationFrame(raf);
-  }, [alvo]);
-  return v;
-}
 
 export default function Simulador() {
   const [tipo, setTipo] = useState('imovel');
@@ -137,7 +116,7 @@ export default function Simulador() {
         </div>
 
         <div className="sim-tl">
-          <ol key={`t${pulso}`} className="sim-linha" aria-label="Como o plano anda">
+          <ol key={`t${tipo}`} className="sim-linha" aria-label="Como o plano anda">
             {etapas.map((e, n) => (
               <li key={e.t} style={{ '--n': n }}>
                 <div className="sim-label">{e.t}</div>

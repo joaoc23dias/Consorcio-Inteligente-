@@ -22,7 +22,16 @@ const LEVA = [
 ];
 
 const OBJETIVOS = ['Imóvel', 'Veículo', 'Investimento'];
-const HORARIOS = ['Amanhã às 9h', 'Amanhã às 14h'];
+// Próximo dia útil (o atendimento é de segunda a sexta): na sexta e no sábado, "amanhã" cairia fora do horário.
+function proximoDiaUtil() {
+  const hoje = new Date();
+  const d = new Date(hoje);
+  do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0 || d.getDay() === 6);
+  const amanha = new Date(hoje); amanha.setDate(hoje.getDate() + 1);
+  return d.toDateString() === amanha.toDateString() ? 'Amanhã' : d.toLocaleDateString('pt-BR', { weekday: 'long' }).replace(/^./, (c) => c.toUpperCase());
+}
+const DIA = proximoDiaUtil();
+const HORARIOS = [`${DIA} às 9h`, `${DIA} às 14h`];
 
 export default function Agendar() {
   const [objetivo, setObjetivo] = useState(OBJETIVOS[0]);
@@ -54,11 +63,10 @@ export default function Agendar() {
     <section id="diagnostico" className="sec painel" aria-labelledby="agendar-titulo">
       <div className="wrap row" style={{ gap: 72, alignItems: 'center' }}>
         <div className="col" style={{ flex: '1 1 420px' }}>
-          <h2 id="agendar-titulo" className="h2">O seu lugar nessa mesa está reservado.</h2>
+          <h2 id="agendar-titulo" className="h2">Agende o seu <em>diagnóstico patrimonial</em>.</h2>
           <p className="lead">
             No diagnóstico você sai com o seu cenário claro, os números na mesa e o caminho que faz sentido para o seu patrimônio.
           </p>
-          <h3 className="h3 agendar-sub">Agende o seu diagnóstico patrimonial.</h3>
           <p className="cp">
             Deixe seu contato e escolha o horário. Eu te ligo por 5 minutos para entender o seu objetivo e marcar o diagnóstico patrimonial.
           </p>
@@ -112,11 +120,11 @@ export default function Agendar() {
           <Consentimento id="agendar" erro={erros.consentimento} />
           {erros.consentimento && <p id="agendar-erro-consentimento" className="error" role="alert">{erros.consentimento}</p>}
           <CampoRobo id="agendar" />
-          <button type="submit" className="btn btn-pri" style={{ marginTop: 8 }}>Agendar pelo WhatsApp</button>
+          <button type="submit" className="btn btn-pri" style={{ marginTop: 8 }}>Reservar minha ligação no WhatsApp</button>
         </form>
       </div>
       <div className="wrap duvidas-inicio">
-        <h3 className="h3">Dúvidas frequentes</h3>
+        <h3 className="cartas-h2 duvidas-titulo">Dúvidas frequentes</h3>
         <div>
           {PERGUNTAS_INICIO.map((q) => FAQ.find((f) => f.q === q)).filter(Boolean).map((f) => (
             <details key={f.q}>

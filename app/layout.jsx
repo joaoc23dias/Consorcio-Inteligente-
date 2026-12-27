@@ -11,9 +11,9 @@ const SITE_URL = 'https://www.consorciointeligente.com.br';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Consórcio estratégico e carta contemplada | João Dias',
+  title: 'Consórcio estratégico em Mococa e região | João Dias · HS',
   description:
-    'Planejamento patrimonial com consórcio estratégico HS e cartas contempladas. Escritórios em Ribeirão Preto, São José do Rio Pardo e Mococa.',
+    'Consórcio de imóvel e veículo pela HS Consórcios com João Dias, especialista da Gaia Group. Diagnóstico patrimonial em Mococa, Ribeirão Preto e São José do Rio Pardo.',
   alternates: { canonical: '/' },
   robots: { index: true, follow: true },
   openGraph: {
@@ -47,9 +47,10 @@ const jsonLd = {
       '@type': 'Person',
       '@id': `${SITE_URL}/#joao`,
       name: 'João Dias',
-      jobTitle: 'Especialista em planejamento patrimonial',
+      jobTitle: 'Especialista em consórcio estratégico e planejamento patrimonial',
+      homeLocation: { '@type': 'City', name: 'Mococa' },
       url: SITE_URL,
-      image: `${SITE_URL}/joao-dias-hero.jpg`,
+      image: `${SITE_URL}/joao-topo.webp`,
       sameAs: ['https://www.instagram.com/joaodias.consorcio/'],
       worksFor: { '@id': `${SITE_URL}/#gaia` },
       knowsAbout: ['Consórcio', 'Carta contemplada', 'Planejamento patrimonial', 'Consórcio de imóvel', 'Consórcio de veículo'],

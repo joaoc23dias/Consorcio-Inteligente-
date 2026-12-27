@@ -8,7 +8,7 @@ export default function Header() {
   const rota = usePathname();
   const inicio = rota === '/';
   const [aberto, setAberto] = useState(false);
-  const diag = inicio ? '#diagnostico' : '/#estrategia';
+  const diag = inicio ? '#diagnostico' : '/#diagnostico';
 
   // Quem chega por um link antigo (/#conta, /#cartas) vai para a página nova.
   useEffect(() => {

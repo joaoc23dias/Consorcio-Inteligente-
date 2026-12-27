@@ -25,12 +25,12 @@ export const QUANDO_NAO = [
 
 export const PILARES = [
   { t: 'Segurança', d: 'O plano respeita o seu fluxo e a sua reserva.' },
-  { t: 'Patrimônio', d: 'Cada aporte vira patrimônio que fica com você.' },
-  { t: 'Alavancagem', d: 'Estratégia de contemplação para acelerar o próximo ativo.' },
+  { t: 'Patrimônio', d: 'Cada aporte constrói o crédito do seu próximo ativo.' },
+  { t: 'Alavancagem', d: 'Estratégia de lance pensada com os dados reais do grupo.' },
 ];
 
 export const DEPOIMENTOS = [
-  { nome: 'Cliente Gaia Group', detalhe: 'Casa própria · contemplado, vendeu a carta e aumentou o poder de lance', citacao: 'Logo no primeiro mês nós já fomos contemplados. Vendemos essa carta e aumentou o nosso potencial de lance para as próximas.', video: '/casos/caso-carta-vendida.mp4', poster: '/casos/caso-carta-vendida.jpg' },
+  { nome: 'Cliente Gaia Group', detalhe: 'Carta de imóvel · contemplados no primeiro mês, venderam a carta', aviso: 'Depoimento real, publicado com autorização. Resultado individual: contemplação no primeiro mês é exceção. A HS contempla pela Loteria Federal ou por lance, sem data garantida, e a venda da carta depende do mercado e da aprovação da administradora.', citacao: 'Logo no primeiro mês nós já fomos contemplados. Vendemos essa carta e aumentou o nosso potencial de lance para as próximas.', video: '/casos/caso-carta-vendida.mp4', poster: '/casos/caso-carta-vendida.jpg' },
   { nome: '[Nome do cliente] · [cidade]', detalhe: 'Plano de investimento · atendido por [consultor] · [mês/ano]' },
   { nome: '[Nome do cliente] · [cidade]', detalhe: 'Contemplado no veículo · atendido por [consultor] · [mês/ano]' },
 ];
@@ -57,8 +57,8 @@ export const NUMEROS_HS_FONTE = 'Dados divulgados pela HS Consórcios em hsconso
 export const FAQ = [
   { q: 'Quando o consórcio não faz sentido?', a: 'Quando você precisa do bem amanhã e não tem entrada, quando o aporte aperta o seu mês, quando o objetivo ainda não está claro ou quando alguém promete data de contemplação. Nesses casos, você ouve isso de mim na primeira conversa.', lista: QUANDO_NAO.map((x) => `${x.t}: ${x.d}`) },
   { q: 'Qual a relação entre João Dias, a Gaia Group e a HS?', a: 'João atende pela Gaia Group, que tem a HS Consórcios (Grupo Herval) como administradora exclusiva. A HS é autorizada pelo Banco Central e administra os grupos, as assembleias e as contemplações.' },
-  { q: 'Em quanto tempo sou contemplado?', a: 'Ninguém pode garantir uma data. No diagnóstico, definimos a estratégia de contemplação com os dados reais do grupo.' },
-  { q: 'Consórcio tem juros?', a: 'No lugar dos juros do financiamento, o consórcio tem a estrutura operacional do grupo e o fundo de reserva, apresentados antes da assinatura.' },
+  { q: 'Em quanto tempo sou contemplado?', a: 'Ninguém pode garantir uma data. A HS contempla todo mês, em assembleia, pela Loteria Federal e pelas modalidades de lance. No diagnóstico, montamos a estratégia de lance com os dados reais do grupo.' },
+  { q: 'Consórcio tem juros?', a: 'O consórcio estratégico não tem juros, e tem taxa de administração. O custo é a estrutura operacional do grupo (taxa de administração), o fundo de reserva e o seguro obrigatório depois da contemplação. Crédito e parcela são reajustados uma vez por ano. Tudo vem por escrito antes da assinatura.' },
   { q: 'Vocês trabalham com carta contemplada?', a: 'Sim. Para quem já tem entrada e quer o crédito agora, ou para quem contemplou e quer vender. A cotação é individual, direto no WhatsApp, na página Cartas contempladas.' },
   { q: 'Quanto custa o diagnóstico patrimonial?', a: 'Nada. É personalizado e você só segue se fizer sentido.' },
   { q: 'Já sou cliente. Com quem falo?', a: 'Com o seu consultor, direto no WhatsApp.' },
@@ -127,9 +127,9 @@ export const CARTAS_CASOS = [
     perfil: 'Investidor',
     titulo: 'Começou com uma carta para conhecer. Hoje tem uma carteira de 15.',
     etapas: [
-      { rotulo: 'Começo', texto: 'Fez a primeira carta para entender, na prática, como o consórcio funciona como investimento.' },
+      { rotulo: 'Começo', texto: 'Fez a primeira carta para entender, na prática, como o consórcio estratégico funciona na prática para quem investe.' },
       { rotulo: 'Confiança', texto: 'Com a primeira funcionando, fez mais três. Depois da contemplação delas, montou uma carteira de 15 cartas.' },
-      { rotulo: 'Resultado', texto: 'Foi contemplado já no primeiro mês em uma das cartas, com retorno relevante para a carteira.' },
+      { rotulo: 'Resultado', texto: 'Uma das cartas foi contemplada no primeiro mês. No vídeo, ele conta como isso entrou na estratégia da carteira.' },
     ],
   },
 ];
@@ -183,7 +183,6 @@ export const CARTAS_FAQ_COMPLETA = [
 export const AVALIACOES_GOOGLE = [
   { nome: 'Taquara Pesca', data: 'agosto de 2025', texto: 'Super recomendo! Já são duas cartas adquiridas, uma de automóvel contemplada em 12 meses. A assessoria do pessoal fez toda diferença para envolver o melhor plano de investimento! Nota 10' },
   { nome: 'Paulo Cezar Gracias Junior', data: 'agosto de 2025', texto: 'Tinha um certo receio com o consórcio até conhecer o escritório. Após toda a explicação fiz uma carta e fui contemplado. Atualmente tenho mais de 4 cartas de consórcio. Recomendo totalmente o escritório pelo seu atendimento e seriedade!' },
-  { nome: 'Gabriel Vicente', data: 'agosto de 2025', texto: 'Uma empresa íntegra, correta e coerente! Com ótimo atendimento, que nos direciona sempre ao melhor investimento! Gaia é certeza de bons negócios!' },
   { nome: 'Moacyr Petrocelli', data: 'agosto de 2025', texto: 'Excelentes serviços! Atendimento personalizado e assertivo para cada necessidade! Parabéns!' },
   { nome: 'André Luiz Abbiati', data: 'agosto de 2025', texto: 'Excelente empresa, recomendo!' },
 ];

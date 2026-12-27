@@ -172,7 +172,7 @@ details .cp { padding: 0 0 24px; }
   .caso-video { width: 200px; margin: 0 auto; }
 }
 main > section.sec:not(.alt) + section.sec:not(.alt) { box-shadow: inset 0 1px 0 var(--rule); }
-.nota-verde { background: rgba(19,35,59,.07); padding: 28px 28px 28px 30px; }
+.nota-verde { background: rgba(30,74,61,.07); padding: 28px 28px 28px 30px; }
 /* Simulador compacto no topo */
 /* Barra fixa no celular */
 .barra-mobile { display: none; }
@@ -215,7 +215,7 @@ p.cp, .lead, footer .row p, details p, .nota p, p.nota { max-width: 62ch; }
 .av-trilho { list-style: none; margin: 0; padding: 4px 2px 12px; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 40px) / 3); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .av-trilho::-webkit-scrollbar { display: none; }
 .av-card { scroll-snap-align: start; background: var(--surface); border: 1px solid var(--rule); padding: 24px; display: flex; flex-direction: column; transition: transform .6s var(--ease), box-shadow .6s var(--ease), border-color .6s var(--ease); }
-.av-card:hover { transform: translateY(-4px); border-color: var(--rule-strong); box-shadow: 0 18px 36px -28px rgba(19,35,59,.35); }
+.av-card:hover { transform: translateY(-4px); border-color: var(--rule-strong); box-shadow: 0 18px 36px -28px rgba(30,74,61,.35); }
 .av-topo { display: flex; align-items: center; gap: 12px; }
 .av-avatar { width: 42px; height: 42px; border-radius: 50%; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 17px; flex: none; }
 .av-quem { display: flex; flex-direction: column; flex: 1; min-width: 0; }
@@ -276,12 +276,12 @@ main > section.painel + section, main > section + section.painel { box-shadow: n
 }
 /* Texto que acende palavra por palavra conforme a leitura avança */
 @property --rp { syntax: '<number>'; inherits: true; initial-value: 1; }
-.scrub .w { transition: opacity .2s linear; }
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .scrub { animation: scrub-rp linear both; animation-timeline: view(); animation-range: entry 70% cover 55%; }
     @keyframes scrub-rp { from { --rp: 0; } to { --rp: 1; } }
-    .scrub .w { opacity: clamp(.55, calc(var(--rp) * (var(--n) + 6) - var(--k)), 1); }
+    .scrub .w { opacity: clamp(.8, calc(var(--rp) * (var(--n) + 6) - var(--k)), 1); }
   }
 }
 /* Imagens se revelam por recorte, como uma cortina */
@@ -293,7 +293,7 @@ main > section.painel + section, main > section + section.painel { box-shadow: n
 /* Formas coerentes com os botões em pílula */
 .chip { border-radius: 999px; transition: background-color .4s var(--ease), border-color .4s var(--ease), color .4s var(--ease); }
 .input { border-radius: 10px; transition: border-color .3s var(--ease), box-shadow .3s var(--ease); }
-.input:focus { border-color: var(--green); box-shadow: 0 0 0 4px rgba(19,35,59,.08); }
+.input:focus { border-color: var(--green); box-shadow: 0 0 0 4px rgba(30,74,61,.08); }
 .painel .pad-box { border-radius: 24px; box-shadow: 0 40px 80px -48px rgba(0,0,0,.55); }
 .av-setas button { border-radius: 50%; }
 /* Cartas: etiqueta do card e bloco de garantias */
@@ -1830,3 +1830,46 @@ html { scroll-behavior: smooth; }
 .carta2-h { font-weight: 400; }
 @media (max-width: 760px) { .carta2-papel p { font-size: 16px; } }
 @media (min-width: 961px) { .topo2-prova { right: 88px; } }
+
+.topo2-nome { margin: 0 0 -6px; font-size: 14px; color: #D9E2DD; letter-spacing: .01em; }
+.topo2-nome strong { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 22px; color: var(--ouro-claro); }
+
+/* ============ ACABAMENTO PREMIUM (auditoria dez/2026) ============ */
+/* Topo no celular: o plano ao vivo vem antes da foto, que fica menor */
+@media (max-width: 960px) {
+  .plano { order: 3; margin: 18px 20px 0; }
+  .topo2-foto { order: 4; height: 320px; margin: 18px 20px 32px; }
+}
+/* Números sempre em Instrument Serif peso 400 (a fonte não tem negrito) */
+.sb-numeros dd, .cred-numeros dd, .sim-valor { font-family: var(--serif) !important; font-weight: 400 !important; letter-spacing: -.01em; }
+.sb-numeros dd { font-size: clamp(34px, 3.4vw, 46px); white-space: nowrap; }
+/* Rótulos: uma voz só, minúscula, sem caixa-alta espaçada */
+.sb-papel, .sim-label, .tag-pill, .ca-rot, .eyebrow { text-transform: none !important; letter-spacing: .01em !important; }
+/* Aviso de resultado individual no depoimento */
+.dep-aviso { margin: 14px 0 0; max-width: 46ch; font-size: 12px; line-height: 1.5; color: var(--on-green-soft); opacity: .85; }
+/* Contraste no painel escuro: setas e checks visíveis */
+.painel .av-setas button { background: transparent; border-color: rgba(243,239,230,.32); color: #F3EFE6; }
+.painel .av-setas button:hover:not(:disabled) { border-color: var(--ouro-claro); }
+.painel .leva li::before { border-color: var(--ouro); }
+/* Títulos de seção que estavam em Montserrat */
+.duvidas-titulo { font-size: clamp(30px, 3vw, 40px) !important; margin: 0 0 18px; }
+.cred-cidades { font-size: clamp(30px, 3.2vw, 42px) !important; margin: 0 0 12px; }
+.cred-cidades em, .duvidas-titulo em { font-style: italic; color: var(--gold); }
+.painel .cartas-h2, .painel .duvidas-titulo { color: #F3EFE6; }
+#agendar-titulo em { color: var(--ouro-claro); }
+
+/* Plano ao vivo: troca suave só quando a estrutura muda (imóvel e veículo trocam só o número) */
+@media (prefers-reduced-motion: no-preference) { .plano-troca { animation: plano-troca 200ms var(--ease-out) both; } }
+@media (prefers-reduced-motion: reduce) { .plano-troca { animation: plano-fade 150ms ease both; } }
+@keyframes plano-troca { from { opacity: 0; transform: translateY(4px); } }
+@keyframes plano-fade { from { opacity: 0; } }
+.plano-valor { font-variant-numeric: tabular-nums; }
+/* Quatro objetivos: fio dourado acende no hover e no foco; resposta ao toque */
+.obj-img { position: relative; }
+.obj-img::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ouro-claro); transform: scaleX(0); transform-origin: left; transition: transform 250ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .obj-bem:hover .obj-img::after { transform: scaleX(1); } }
+.obj-bem:focus-visible .obj-img::after { transform: scaleX(1); }
+.obj-bem:focus-visible .obj-img img { transform: translateY(-12px); }
+.obj-bem:active .obj-img img { transform: scale(.98); transition-duration: 120ms; }
+@media (max-width: 960px) { .obj-img::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .obj-img::after { transition: none; } .obj-bem:focus-visible .obj-img img { transform: none; } }

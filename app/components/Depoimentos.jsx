@@ -18,6 +18,7 @@ export default function Depoimentos() {
                 {d.citacao && <blockquote className="dep-citacao">“{d.citacao}”</blockquote>}
                 <div style={{ fontFamily: 'var(--sans)', fontWeight: 600, fontSize: 18 }}>{d.nome}</div>
                 <p className="cp" style={{ marginTop: 4, fontSize: 14 }}>{d.detalhe}</p>
+                {d.aviso && <p className="dep-aviso">{d.aviso}</p>}
               </figcaption>
             </figure>
           ))}

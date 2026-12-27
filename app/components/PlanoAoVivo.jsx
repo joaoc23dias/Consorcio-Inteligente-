@@ -1,6 +1,10 @@
 'use client';
 import { useState } from 'react';
 import { WHATSAPP } from '../content';
+import useValorCorrendo from './useValorCorrendo';
+
+const numero = (s) => Number(s.replace(/[^\d,]/g, '').replace(',', '.'));
+const brl2 = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 
 // Plano ao vivo: a pessoa escolhe o objetivo e vê o plano na hora.
 // Valores conferidos nas tabelas HS (imóvel e veículo) usadas pela Gaia, dez/2026.
@@ -31,7 +35,7 @@ const TABELAS = {
 const OBJETIVOS = [
   { id: 'imovel', nome: 'Comprar imóvel' },
   { id: 'veiculo', nome: 'Trocar de veículo' },
-  { id: 'investir', nome: 'Investir com consórcio' },
+  { id: 'investir', nome: 'Formar patrimônio' },
   { id: 'empresa', nome: 'Para a empresa' },
   { id: 'carta', nome: 'Carta contemplada' },
 ];
@@ -43,6 +47,7 @@ export default function PlanoAoVivo() {
   const [faixa, setFaixa] = useState(2);
   const tabela = TABELAS[objetivo];
   const linha = tabela ? tabela.linhas[Math.min(faixa, tabela.linhas.length - 1)] : null;
+  const meiaCorrendo = useValorCorrendo(linha ? numero(linha.meia) : null);
 
   const escolhe = (id) => setObjetivo(id);
   // Setas do teclado entre as abas, como pede o padrão de abas acessíveis.
@@ -77,6 +82,7 @@ export default function PlanoAoVivo() {
       </div>
 
       <div id="plano-painel" role="tabpanel" aria-labelledby={`obj-${objetivo}`} className="plano-painel">
+        <div key={tabela ? 'tabela' : objetivo} className="plano-troca">
         {tabela && (
           <div className="plano-tabela">
             <div className="plano-escolha">
@@ -92,7 +98,8 @@ export default function PlanoAoVivo() {
             </div>
             <div className="plano-resultado" aria-live="polite">
               <span className="plano-rotulo">½ parcela até a contemplação</span>
-              <strong className="plano-valor num">{linha.meia}</strong>
+              <strong className="plano-valor num" aria-hidden="true">{brl2.format(meiaCorrendo ?? numero(linha.meia))}</strong>
+              <span className="sr-only">{linha.meia} por mês até a contemplação</span>
               <span className="plano-detalhe num">Parcela integral {linha.inteira} · {linha.prazo}</span>
               <a
                 className="plano-link"
@@ -107,7 +114,7 @@ export default function PlanoAoVivo() {
         )}
         {objetivo === 'investir' && (
           <div className="plano-texto">
-            <p>Três caminhos: comprar um imóvel para alugar, vender a carta depois de contemplada ou levar o consórcio até o fim e resgatar corrigido. Qual faz sentido depende do seu prazo e do seu capital.</p>
+            <p>Três caminhos: comprar um imóvel para alugar, vender a carta depois de contemplada ou levar o consórcio até o fim do grupo e receber o crédito corrigido. Nenhum deles tem retorno garantido. Qual faz sentido depende do seu prazo e do seu capital.</p>
             <a className="btn btn-pri btn-sm" href="#diagnostico">Ver qual caminho é o meu</a>
           </div>
         )}
@@ -123,6 +130,7 @@ export default function PlanoAoVivo() {
             <a className="btn btn-pri btn-sm" href={zap('Olá, João. Quero uma cotação de carta contemplada.')} target="_blank" rel="noopener noreferrer">Pedir cotação no WhatsApp</a>
           </div>
         )}
+        </div>
       </div>
 
       <p className="plano-nota">

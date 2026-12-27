@@ -7,7 +7,7 @@ const BENS = [
   { img: '/bens/casa.webp', w: 327, h: 185, alt: 'Maquete branca de uma casa', nome: 'Casa própria', texto: 'Comprar pronto, comprar terreno, construir ou reformar.', link: '/simulador', cta: 'Ver os valores de imóvel' },
   { img: '/bens/carro.webp', w: 334, h: 144, alt: 'Maquete branca de um carro', nome: 'Veículo', texto: 'Carro, moto ou utilitário, novo ou usado, com planejamento.', link: '/simulador', cta: 'Ver os valores de veículo' },
   { img: '/bens/galpao.webp', w: 408, h: 223, alt: 'Maquete branca de um galpão com caminhão', nome: 'Para a empresa', texto: 'Galpão, sala comercial, máquinas e equipamentos no CNPJ.', link: '#diagnostico', cta: 'Conversar sobre a empresa' },
-  { img: '/bens/predio.webp', w: 273, h: 285, alt: 'Maquete branca de um prédio residencial', nome: 'Investimento imobiliário', texto: 'Usar a carta para comprar um imóvel para alugar. A renda do bem não é garantida.', link: '#diagnostico', cta: 'Ver os caminhos de investimento' },
+  { img: '/bens/predio.webp', w: 273, h: 285, alt: 'Maquete branca de um prédio residencial', nome: 'Imóvel para renda', texto: 'Usar a carta para comprar um imóvel para alugar. A renda do bem não é garantida.', link: '#diagnostico', cta: 'Ver as estratégias para renda' },
 ];
 
 export default function Objetivos() {

@@ -5,15 +5,15 @@ import Image from 'next/image';
 import CenaViva from './CenaViva';
 import { WHATSAPP, CARTAS_DEPOIMENTOS, CARTAS_CASOS, LOGO_HS, CARTAS_FAQ, BC_URL, CARTAS_PARA_QUEM } from '../content';
 
-const CAPA = '/cartas-chave.webp';
+const CAPA = '/cartas-cena.webp';
 
-// Coordenadas na imagem original (1376 x 676).
-const CAPA_CAMINHOS = [{ id: 'linha', d: 'M60 684 L726 551 L760 545', dur: 3.4 }];
+// Cena da capa (1376 x 676): maquetes de casa e carro sobre o tampo verde, sem mãos nem terno.
+const CAPA_CAMINHOS = [{ id: 'linha', d: 'M60 676 L700 608 L740 602', dur: 3.4 }];
 const CAPA_PONTOS = [
-  { x: 944, y: 274, rotulo: 'O que saber antes de comprar', caminhos: ['linha'], halo: { y: 300, rx: 150, ry: 130 }, href: '#antes' },
-  { x: 935, y: 488, rotulo: 'A carta contemplada é para mim?', caminhos: ['linha'], halo: { y: 515, rx: 230, ry: 80 }, href: '#para-mim' },
+  { x: 880, y: 392, rotulo: 'O que saber antes de comprar', caminhos: ['linha'], halo: { y: 470, rx: 230, ry: 140 }, href: '#antes' },
+  { x: 1010, y: 560, rotulo: 'A carta contemplada é para mim?', caminhos: ['linha'], halo: { y: 575, rx: 220, ry: 70 }, href: '#para-mim' },
 ];
-const CAPA_BRILHOS = [{ x: 925, y: 272, ponto: 0 }, { x: 928, y: 345 }];
+const CAPA_BRILHOS = [{ x: 880, y: 392, ponto: 0 }, { x: 1010, y: 560 }];
 
 const wa = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
 
@@ -23,7 +23,7 @@ export function CartasTopo() {
   return (
     <section className="mesa cartas-topo" aria-labelledby="cartas-titulo">
       <div className="mesa-fundo" aria-hidden="true">
-        <CenaViva src={CAPA} alt="" w={1376} h={676} origem={[0.72, 0.5]} alvo=".cartas-topo" caminhos={CAPA_CAMINHOS} pontos={CAPA_PONTOS} brilhos={CAPA_BRILHOS} prioridade raio={200} />
+        <CenaViva src={CAPA} alt="" w={1376} h={676} origem={[0.7, 0.55]} alvo=".cartas-topo" caminhos={CAPA_CAMINHOS} pontos={CAPA_PONTOS} brilhos={CAPA_BRILHOS} prioridade raio={200} />
       </div>
       <div className="wrap mesa-grade">
         <div className="mesa-texto">
@@ -224,7 +224,7 @@ export default function Cartas() {
               <div key={l.id} id={l.id} className={`col bezel lado${escuro ? ' bezel-dark' : ''}`} style={{ flex: '1 1 420px' }}>
                 <div className="bezel-core pad-box" style={{ padding: 36 }}>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 16px', alignItems: 'center', justifyContent: 'space-between', margin: '0 0 10px' }}>
-                    <h3 className="h3" style={{ margin: 0, fontSize: 34, color: escuro ? 'var(--bg)' : 'var(--green)' }}>{l.titulo}</h3>
+                    <h3 className="cartas-h2" style={{ margin: 0, fontSize: 40, color: escuro ? 'var(--bg)' : 'var(--green)' }}>{l.titulo}</h3>
                     <span className="tag-pill">{l.tag}</span>
                   </div>
                   <p className="cp" style={{ marginBottom: 20 }}>{l.para}</p>
@@ -291,7 +291,7 @@ export default function Cartas() {
         </div>
 
         <div style={{ marginTop: 72 }}>
-          <h2 className="cartas-h2" style={{ maxWidth: 640 }}>Quem usou a carta contemplada como investimento conta como foi.</h2>
+          <h2 className="cartas-h2" style={{ maxWidth: 640 }}>Um cliente que monta patrimônio com cartas contempladas conta como foi.</h2>
           {CARTAS_CASOS.map((c) => (
             <article key={c.video} className="bezel" style={{ marginTop: 32 }}>
               <div className="bezel-core caso-grid">
@@ -315,7 +315,7 @@ export default function Cartas() {
                 </figure>
                 <div className="pad-box" style={{ padding: 40, display: 'flex', flexDirection: 'column' }}>
                   <p className="eyebrow" style={{ marginBottom: 10 }}>{c.perfil} · Cliente Gaia Group</p>
-                  <h4 style={{ margin: '0 0 24px', fontFamily: 'var(--serif)', fontWeight: 500, fontSize: 30, lineHeight: 1.2, color: 'var(--green)' }}>{c.titulo}</h4>
+                  <h4 style={{ margin: '0 0 24px', fontFamily: 'var(--serif)', fontWeight: 400, fontSize: 32, lineHeight: 1.2, color: 'var(--green)' }}>{c.titulo}</h4>
                   <ol style={{ listStyle: 'none', margin: 0, padding: 0, flex: 1 }}>
                     {c.etapas.map((e) => (
                       <li key={e.rotulo} style={{ padding: '14px 0', borderTop: '1px solid var(--rule)' }}>

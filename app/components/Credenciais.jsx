@@ -43,7 +43,7 @@ export default function Credenciais({ linkSobre = false }) {
           </article>
         </div>
         <div className="cred-escritorios" id="escritorios">
-          <h3 className="h3">Atendimento presencial em três cidades.</h3>
+          <h3 className="cartas-h2 cred-cidades">Atendimento presencial em <em>três cidades</em>.</h3>
           <ul>
             {ESCRITORIOS.map((e) => (
               <li key={e.cidade}>

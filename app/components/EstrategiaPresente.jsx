@@ -71,7 +71,7 @@ function criaPeca(cv, palco, calmo) {
     ctx.clearRect(0, 0, W, H);
     if (!st.arrasto) { const alvo = st.angAlvo !== null ? st.angAlvo : calmo ? -0.35 : -0.3 + Math.sin(t / 4200) * 0.55; st.ang += (alvo - st.ang) * 0.04; }
     const cs = Math.cos(st.ang), sn = Math.sin(st.ang), ci = Math.cos(st.incl), si = Math.sin(st.incl);
-    const esc = Math.min(W * 0.34, H * 0.33), cx = W / 2, cy = H / 2 + H * 0.02, tt = t / 1000;
+    const esc = Math.min(W * 0.34, H * 0.33), cx = W / 2, cy = H / 2 + H * 0.02, tt = calmo ? 0 : t / 1000;
     st.brilho *= 0.965;
     const proj = (x, y, z) => { const rx = x * cs + z * sn, rz0 = -x * sn + z * cs, ry = y * ci - rz0 * si, rz = y * si + rz0 * ci, pz = 3 - rz; return [cx + (rx * esc * 3) / pz, cy - (ry * esc * 3) / pz, rz]; };
     const [sx0, sy0] = proj(SELO[0], SELO[1], FZ);
@@ -238,12 +238,12 @@ export default function EstrategiaPresente() {
     <section id="estrategia" className={`pres${fase !== 'abertura' ? ' pres-iniciado' : ''}`} aria-labelledby="pres-titulo" ref={secRef}>
       <div className="wrap">
         <div className="pres-caixa">
-          <div className="pres-esq" aria-live="polite">
+          <div className="pres-esq">
             {fase === 'abertura' && (
               <div key="a" className="pres-q">
                 <p className="pres-rot">Qual é a sua estratégia?</p>
-                <h2 id="pres-titulo" className="pres-h">Responda 5 perguntas. No final, existe algo preparado só para você.</h2>
-                <p className="pres-lead">Não é simulação nem folheto. É pessoal, montado a partir das suas respostas, e chega no seu e-mail.</p>
+                <h2 id="pres-titulo" className="pres-h">Responda 5 perguntas. O seu plano de consórcio chega no seu e-mail.</h2>
+                <p className="pres-lead">Montado a partir das suas respostas, com os valores da tabela HS. Leva menos de um minuto.</p>
                 <button type="button" className="btn btn-pri pres-btn" onClick={comecar}>Começar</button>
                 <p className="pres-meta"><span>5 respostas</span><span>menos de 1 minuto</span><span>sem custo</span></p>
               </div>
@@ -276,7 +276,7 @@ export default function EstrategiaPresente() {
               <div key="l" className="pres-q">
                 <p className="pres-rot">Lacrado</p>
                 <h3 className="pres-h3">Está pronto. Ninguém mais tem um igual.</h3>
-                <div className="pres-ia"><p className="tag"><i />Escrito agora, a partir das suas respostas</p><p>{texto}<span className="cf">{cifrado}</span></p>{cifrado && <small>O restante está dentro da peça.</small>}</div>
+                <div className="pres-ia"><p className="tag"><i />Escrito agora, a partir das suas respostas</p><p aria-hidden="true">{texto}<span className="cf">{cifrado}</span></p>{cifrado && <small>O restante está dentro da peça.</small>}</div>
                 <p className="pres-sub">Falta gravar para quem é.</p>
                 <form className="pres-campo" onSubmit={gravaNome} noValidate>
                   <input type="text" name="nome" placeholder="Seu primeiro nome" autoComplete="given-name" maxLength={18} aria-label="Seu primeiro nome" />
@@ -294,7 +294,7 @@ export default function EstrategiaPresente() {
                   <h4>Raio-X Patrimonial de {nome}</h4>
                   <p><Cadeado /><span>O valor que cabe no seu mês, e que ninguém te mostrou</span></p>
                   <p><Cadeado /><span>O caminho que a maioria escolhe sem fazer a conta</span></p>
-                  <p><Cadeado /><span>A jogada para chegar antes</span></p>
+                  <p><Cadeado /><span>A estratégia de lance que faz sentido para o seu caso</span></p>
                   <div className="borra" aria-hidden="true"><i style={{ width: '92%' }} /><i style={{ width: '78%' }} /><i style={{ width: '86%' }} /></div>
                   <span className="selo">Lacrado</span>
                 </div>

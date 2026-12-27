@@ -2,8 +2,9 @@ import Simulador, { SimFim } from '../../components/Simulador';
 import Comparativo from '../../components/Comparativo';
 
 export const metadata = {
-  title: 'Simulador de consórcio HS | João Dias · Consórcio Inteligente',
-  description: 'Faça a conta do aporte mensal pelas tabelas da HS Consórcios e compare o consórcio com o financiamento.',
+  title: 'Simulador de consórcio de imóvel e veículo HS | João Dias',
+  description: 'Veja a ½ parcela de cada crédito pelas tabelas da HS Consórcios e compare o consórcio estratégico com o financiamento.',
+  openGraph: { title: 'Simulador de consórcio de imóvel e veículo HS | João Dias', description: 'Veja a ½ parcela de cada crédito pelas tabelas da HS Consórcios e compare o consórcio estratégico com o financiamento.', url: '/simulador' },
   alternates: { canonical: '/simulador' },
 };
 

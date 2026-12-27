@@ -61,9 +61,9 @@ export function SobreTopo() {
           <nav aria-label="Você está em" className="trilha trilha-clara">
             <a href="/">Início</a> <span aria-hidden="true">/</span> <span aria-current="page">Sobre</span>
           </nav>
-          <h1 id="sobre-titulo" className="mesa-h1 sb-h1">Sou João Dias. Cuido do patrimônio de quem confia em mim como cuido do meu.</h1>
+          <h1 id="sobre-titulo" className="mesa-h1 sb-h1">Sou João Dias, especialista em consórcio estratégico em Mococa e região.</h1>
           <p className="mesa-lead">
-            Sou de Mococa e há uma década trabalho nos mercados financeiro e imobiliário. Hoje sou especialista em planejamento patrimonial pela Gaia Group, que tem a HS Consórcios como administradora exclusiva, e atendo com o Consórcio Inteligente: o plano começa pelo seu objetivo, não pela parcela.
+            Trato o plano de cada cliente com o cuidado que tenho com o meu. Sou de Mococa e há uma década trabalho nos mercados financeiro e imobiliário. Hoje sou especialista em planejamento patrimonial pela Gaia Group, que tem a HS Consórcios como administradora exclusiva, e atendo com o Consórcio Inteligente: o plano começa pelo seu objetivo, não pela parcela.
           </p>
           <div className="mesa-ctas">
             <a href="/#diagnostico" className="btn btn-pri" onClick={() => track('sobre_cta', { onde: 'topo' })}>Agendar meu diagnóstico</a>

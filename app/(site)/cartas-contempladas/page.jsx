@@ -3,8 +3,9 @@ import FaqSchema from '../../components/FaqSchema';
 import { CARTAS_FAQ_COMPLETA } from '../../content';
 
 export const metadata = {
-  title: 'Cartas contempladas HS: compra e venda | João Dias · Consórcio Inteligente',
-  description: 'Compra e venda de cartas contempladas da HS Consórcios com a intermediação da Gaia Group.',
+  title: 'Carta contemplada em Ribeirão Preto e região | Compra e venda HS',
+  description: 'Compre carta contemplada com crédito liberado ou venda a sua, com cessão aprovada pela HS Consórcios. Atendimento em Ribeirão Preto, Mococa e São José do Rio Pardo.',
+  openGraph: { title: 'Carta contemplada em Ribeirão Preto e região | Compra e venda HS', description: 'Compre carta contemplada com crédito liberado ou venda a sua, com cessão aprovada pela HS Consórcios. Atendimento em Ribeirão Preto, Mococa e São José do Rio Pardo.', url: '/cartas-contempladas' },
   alternates: { canonical: '/cartas-contempladas' },
 };
 
