@@ -1922,3 +1922,4 @@ html { scroll-behavior: smooth; }
 .barra-wa { background: #0F2C24 !important; color: #E8C480 !important; border-color: rgba(205,166,98,.55) !important; }
 @media (max-width: 960px) { .cartas-capa { display: none; } }
 .nota-verde .btn { background: transparent !important; color: var(--green, #1E4A3D) !important; border: 0 !important; border-bottom: 1px solid #CDA662 !important; border-radius: 0 !important; padding: 6px 0 !important; box-shadow: none !important; }
+.plano-vindo { margin: 0 0 4px; padding: 0 0 14px; border-bottom: 1px solid var(--rule); font-size: 14px; line-height: 1.5; color: var(--ink); }

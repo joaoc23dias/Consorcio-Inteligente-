@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { track } from '@vercel/analytics';
 import { WHATSAPP, AVALIACOES_GOOGLE, FAQ } from '../content';
 import { enviaLead, whatsValido } from './lead';
@@ -37,6 +37,21 @@ export default function Agendar() {
   const [objetivo, setObjetivo] = useState(OBJETIVOS[0]);
   const [horario, setHorario] = useState(HORARIOS[0]);
   const [erros, setErros] = useState({});
+  const [plano, setPlano] = useState(null);
+
+  // Conta vinda do simulador (/simulador): /?bem=imovel&credito=300000&meia=922.5&prazo=200#diagnostico
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const credito = Number(q.get('credito'));
+    const bem = q.get('bem');
+    if (!credito || !['imovel', 'veiculo'].includes(bem)) return;
+    const meia = Number(q.get('meia'));
+    const prazo = Number(q.get('prazo'));
+    const f0 = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    const f2 = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 });
+    setObjetivo(bem === 'imovel' ? 'Imóvel' : 'Veículo');
+    setPlano(`carta de ${f0(credito)} para ${bem === 'imovel' ? 'imóvel' : 'veículo'}${prazo ? `, ${prazo} meses` : ''}${meia ? `, ½ parcela de ${f2(meia)}` : ''}`);
+  }, []);
 
   function enviar(e) {
     e.preventDefault();
@@ -53,8 +68,8 @@ export default function Agendar() {
       form[Object.keys(novos)[0]].focus();
       return;
     }
-    const texto = `Olá, João! Sou ${nome}${cidade ? `, de ${cidade}` : ''}. Quero conquistar: ${objetivo}. Melhor horário para a ligação: ${horario.toLowerCase()}. Meu WhatsApp: ${whatsapp}.`;
-    enviaLead({ origem: 'agendamento', nome, whatsapp, cidade, respostas: { Objetivo: objetivo, Horário: horario }, consentimento: true, site: form.site.value });
+    const texto = `Olá, João! Sou ${nome}${cidade ? `, de ${cidade}` : ''}. Quero conquistar: ${objetivo}.${plano ? ` Fiz a conta no simulador: ${plano}.` : ''} Melhor horário para a ligação: ${horario.toLowerCase()}. Meu WhatsApp: ${whatsapp}.`;
+    enviaLead({ origem: 'agendamento', nome, whatsapp, cidade, respostas: { Objetivo: objetivo, Horário: horario, ...(plano ? { Simulação: plano } : {}) }, consentimento: true, site: form.site.value });
     track('formulario_enviado', { objetivo });
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
   }
@@ -85,6 +100,7 @@ export default function Agendar() {
           className="col pad-box"
           style={{ flex: '1 1 400px', background: 'var(--surface)', border: '1px solid var(--rule)', color: 'var(--ink)', padding: 40, display: 'flex', flexDirection: 'column', gap: 16 }}
         >
+          {plano && <p className="plano-vindo" role="status">A sua conta vai junto: {plano}. Tabela HS, sem o reajuste anual.</p>}
           <div className="field">
             <label htmlFor="nome">Seu nome</label>
             <input id="nome" name="nome" type="text" autoComplete="name" placeholder="Ex.: Ana Souza…" className="input"

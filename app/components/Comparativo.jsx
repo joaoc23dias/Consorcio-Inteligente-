@@ -6,8 +6,8 @@ const brl2 = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL'
 const LINHAS = [
   { rotulo: 'Crédito', a: brl.format(C.credito), b: brl.format(C.credito) },
   { rotulo: 'Entrada exigida', a: 'Não exige', b: `${brl.format(C.financiamento.entrada)} (20% do imóvel)` },
-  { rotulo: 'Prazo', a: `${C.consorcio.prazo} meses`, b: `${C.financiamento.prazo} meses (35 anos)` },
-  { rotulo: 'Primeiro mês', a: `${brl.format(C.consorcio.primeiroAporte)} (½ parcela até a contemplação)`, b: `${brl2.format(C.financiamento.primeiraPrestacao)} (SAC)` },
+  { rotulo: 'Prazo', a: `${C.consorcio.prazo} meses`, b: `${C.financiamento.prazo} meses (30 anos)` },
+  { rotulo: 'Primeiro mês', a: `${brl.format(C.consorcio.primeiroAporte)} (½ parcela até a contemplação)`, b: `${brl2.format(C.financiamento.primeiraPrestacao)} (Tabela Price)` },
   { rotulo: 'Custo além do crédito', a: `${brl.format(C.consorcio.custoAlem)} (estrutura do grupo)`, b: `${brl.format(C.financiamento.custoAlem)} em juros` },
   { rotulo: 'Total no prazo', a: brl.format(C.consorcio.total), b: brl.format(C.financiamento.total), destaque: true },
   { rotulo: 'Acesso ao imóvel', a: 'Após a contemplação, com estratégia', b: 'Imediato, após aprovação do crédito' },
@@ -66,7 +66,7 @@ export default function Comparativo() {
         </div>
 
         <p className="cp" style={{ fontSize: 12, marginTop: 20, maxWidth: '62ch' }}>
-          Financiamento: números do <a href={C.fonte.url} target="_blank" rel="noopener noreferrer">{C.fonte.texto}</a> para um imóvel de R$ 500 mil com R$ 400 mil financiados: taxa efetiva de {C.financiamento.taxa}, sistema SAC, {C.financiamento.prazo} meses e primeiro pagamento de {brl2.format(C.financiamento.primeiraPrestacao)}. O total soma apenas amortização e juros com essa taxa; seguros, TR e tarifas não entram, então o custo real é maior. Consórcio: tabela HS de referência (dez/2026), taxa de administração de 22% e fundo de reserva de 1%, sem o reajuste anual, que corrige crédito e parcela a cada 12 meses. Com o reajuste, o total pago em reais é maior que o da tabela. Valores de referência, sujeitos a análise de crédito e às condições de cada contratação.
+          Financiamento: taxa de {C.financiamento.taxa} ({C.fonte.texto}), para um imóvel de R$ 500 mil com R$ 400 mil financiados, Tabela Price, {C.financiamento.prazo} meses e prestação de {brl2.format(C.financiamento.primeiraPrestacao)}. A mesma base do Raio-X Patrimonial. O total soma apenas amortização e juros com essa taxa; seguros, TR e tarifas não entram, então o custo real é maior. Consórcio: tabela HS de referência (dez/2026), taxa de administração de 22% e fundo de reserva de 1%, sem o reajuste anual, que corrige crédito e parcela a cada 12 meses. Com o reajuste, o total pago em reais é maior que o da tabela. Valores de referência, sujeitos a análise de crédito e às condições de cada contratação.
         </p>
       </div>
     </section>

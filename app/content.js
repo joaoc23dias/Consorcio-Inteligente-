@@ -95,20 +95,15 @@ export const GAIA = {
 export const BC_URL = 'https://www.bcb.gov.br/estabilidadefinanceira/encontreinstituicao';
 
 // Comparativo: crédito de R$ 400 mil.
-// Financiamento: simulador oficial da Caixa (simuladorhabitacao.caixa.gov.br, Calculadora > Valor do imóvel + renda),
-// consultado em 24/11/2026: imóvel R$ 500 mil, entrada mínima R$ 100 mil, financiamento R$ 400 mil,
-// taxa efetiva 11,49% a.a., SAC, 420 meses, primeira parcela R$ 4.753,15.
-// O total soma só amortização + juros com essa taxa no SAC (sem seguros, TR e tarifas).
-// Consórcio: tabela HS (out/2026), estrutura operacional 22% + fundo de reserva 1%, sem reajuste anual.
-// Refazer a simulação na Caixa e atualizar quando a taxa mudar.
+// Financiamento: mesma base do Raio-X (app/raiox.js, FIN.imovel): Caixa SBPE, 12,05% a.a. + TR,
+// média de setembro de 2026 (Banco Central). Tabela Price, 360 meses, entrada de 20% (imóvel de R$ 500 mil).
+// Total = amortização + juros com essa taxa (sem TR, seguros e tarifas). Recalcular se a taxa mudar.
+// Consórcio: tabela HS (dez/2026), taxa de administração 22% + fundo de reserva 1%, sem reajuste anual.
 export const COMPARATIVO = {
   credito: 400000,
   consorcio: { prazo: 200, primeiroAporte: 1230, custoAlem: 92000, total: 492000 },
-  financiamento: { prazo: 420, taxa: '11,49% a.a.', primeiraPrestacao: 4753.15, entrada: 100000, custoAlem: 766635, total: 1166635 },
-  fonte: {
-    texto: 'Simulador oficial da Caixa, consultado em 24/11/2026',
-    url: 'https://simuladorhabitacao.caixa.gov.br/home',
-  },
+  financiamento: { prazo: 360, taxa: '12,05% a.a. + TR', primeiraPrestacao: 3940.31, entrada: 100000, custoAlem: 1018510, total: 1418510 },
+  fonte: { texto: 'Caixa, SBPE, média de setembro de 2026 (Banco Central)', url: null },
 };
 
 // Cartas contempladas: prova social e caso real.

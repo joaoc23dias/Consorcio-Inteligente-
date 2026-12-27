@@ -44,6 +44,7 @@ export default function Simulador() {
   };
 
   const texto = `Olá, João! Fiz a conta no seu site: carta de ${brl.format(credito)} para ${nomeTipo}, ${prazo} meses, ½ parcela de ${brl2.format(meio)} até a contemplação. Quero entender a melhor estratégia para o meu caso.`;
+  const linkDiag = `/?bem=${tipo}&credito=${credito}&meia=${meio}&prazo=${prazo}#diagnostico`;
   const linkWhats = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
   const p = (i / (tabela.length - 1)) * 100;
 
@@ -110,7 +111,7 @@ export default function Simulador() {
             </dl>
             <p className="sim-nota">Estimativa pela tabela HS, sem o reajuste anual. Contemplação pela Loteria Federal ou por lance, sem data garantida. O valor final e a estratégia de lance vêm no diagnóstico patrimonial.</p>
             <div className="mesa-ctas sim-ctas">
-              <a href="/#diagnostico" className="btn btn-pri" onClick={() => track('simulacao_diagnostico', { tipo, credito })}>Levar esta conta para o diagnóstico</a>
+              <a href={linkDiag} className="btn btn-pri" onClick={() => track('simulacao_diagnostico', { tipo, credito })}>Levar esta conta para o diagnóstico</a>
               <a href={linkWhats} target="_blank" rel="noopener noreferrer" className="mesa-link" onClick={() => track('simulacao_whatsapp', { tipo, credito })}>Conversar no WhatsApp</a>
             </div>
           </div>

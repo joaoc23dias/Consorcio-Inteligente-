@@ -63,7 +63,7 @@ export function SobreTopo() {
           </nav>
           <h1 id="sobre-titulo" className="mesa-h1 sb-h1">Sou João Dias, especialista em consórcio estratégico em Mococa e região.</h1>
           <p className="mesa-lead">
-            Trato o plano de cada cliente com o cuidado que tenho com o meu. Sou de Mococa e tenho mais de R$ 50 milhões em crédito contratado. Hoje sou especialista em planejamento patrimonial pela Gaia Group, que tem a HS Consórcios como administradora exclusiva, e atendo com o Consórcio Inteligente: o plano começa pelo seu objetivo, não pela parcela.
+            Trato o plano de cada cliente com o cuidado que tenho com o meu. Sou de Mococa e há uma década trabalho nos mercados financeiro e imobiliário, com mais de R$ 50 milhões em crédito contratado. Hoje sou especialista em planejamento patrimonial pela Gaia Group, que tem a HS Consórcios como administradora exclusiva, e atendo com o Consórcio Inteligente: o plano começa pelo seu objetivo, não pela parcela.
           </p>
           <div className="mesa-ctas">
             <a href="/#diagnostico" className="btn btn-pri" onClick={() => track('sobre_cta', { onde: 'topo' })}>Agendar meu diagnóstico</a>
