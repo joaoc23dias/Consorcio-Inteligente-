@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { track } from '@vercel/analytics';
 import { WHATSAPP } from '../content';
 
@@ -12,6 +13,7 @@ export const IconeWhats = ({ size = 26 }) => (
 );
 
 export default function WhatsFlutuante() {
+  const caminho = usePathname();
   const [visivel, setVisivel] = useState(false);
   useEffect(() => {
     const topo = document.querySelector('.mesa');
@@ -20,6 +22,8 @@ export default function WhatsFlutuante() {
     io.observe(topo);
     return () => io.disconnect();
   }, []);
+  // Na home, o simulador tem a própria barra de WhatsApp com o plano montado.
+  if (caminho === '/') return null;
   return (
     <a className={`whats-flutuante${visivel ? '' : ' oculto'}`} tabIndex={visivel ? undefined : -1} aria-hidden={visivel ? undefined : true}
       href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MSG)}`} target="_blank" rel="noopener noreferrer"

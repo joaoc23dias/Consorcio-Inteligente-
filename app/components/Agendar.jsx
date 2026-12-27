@@ -63,7 +63,7 @@ export default function Agendar() {
     <section id="diagnostico" className="sec painel" aria-labelledby="agendar-titulo">
       <div className="wrap row" style={{ gap: 72, alignItems: 'center' }}>
         <div className="col" style={{ flex: '1 1 420px' }}>
-          <h2 id="agendar-titulo" className="h2">Agende o seu <em>diagnóstico patrimonial</em>.</h2>
+          <h2 id="agendar-titulo" className="h2">Agende o seu diagnóstico patrimonial.</h2>
           <p className="lead">
             No diagnóstico você sai com o seu cenário claro, os números na mesa e o caminho que faz sentido para o seu patrimônio.
           </p>

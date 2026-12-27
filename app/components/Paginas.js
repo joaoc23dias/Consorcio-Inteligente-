@@ -1,6 +1,6 @@
 // Páginas do site, usadas no menu, no rodapé e no sitemap.
 export const PAGINAS = [
-  { href: '/#metodo', t: 'Como funciona' },
+  { href: '/#mes', t: 'Como funciona' },
   { href: '/simulador', t: 'Simulador' },
   { href: '/cartas-contempladas', t: 'Cartas contempladas' },
   { href: '/sobre', t: 'Sobre' },

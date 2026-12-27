@@ -142,7 +142,7 @@ export function SimFim() {
           <p className="cartas-fim-texto">Aporte que cabe no seu fluxo, prazo, estratégia de contemplação e o comparativo com o financiamento, com os seus números.</p>
           <div className="mesa-ctas">
             <a href="/#diagnostico" className="btn btn-pri" onClick={() => track('simulacao_fim', {})}>Agendar meu diagnóstico</a>
-            <a href="/#metodo" className="mesa-link">Ver como funciona</a>
+            <a href="/#mes" className="mesa-link">Ver como funciona</a>
           </div>
         </div>
       </div>

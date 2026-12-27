@@ -1,10 +1,12 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { track } from '@vercel/analytics';
 import { WHATSAPP } from '../content';
 import { IconeWhats } from './WhatsFlutuante';
 
 export default function BarraMobile() {
+  const caminho = usePathname();
   const [visivel, setVisivel] = useState(false);
   useEffect(() => {
     const hero = document.querySelector('.mesa-ctas');
@@ -19,6 +21,8 @@ export default function BarraMobile() {
   }, []);
 
   const msg = 'Olá, João! Vi o seu site e quero conversar sobre um diagnóstico patrimonial.';
+  // Na home, o simulador tem a própria barra de WhatsApp com o plano montado.
+  if (caminho === '/') return null;
   return (
     <div className={`barra-mobile${visivel ? ' on' : ''}`} aria-hidden={!visivel}>
       <a href="/#diagnostico" className="btn btn-pri" tabIndex={visivel ? 0 : -1} onClick={() => track('barra_mobile', { acao: 'diagnostico' })}>Agendar diagnóstico</a>
