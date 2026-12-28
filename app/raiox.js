@@ -79,7 +79,7 @@ export function calcula(r) {
   const pmt = (valor * i) / (1 - Math.pow(1 + i, -f.meses));
   const fin = { entrada: c[0] * f.entrada, pmt, meses: f.meses, total: pmt * f.meses + c[0] * f.entrada, fonte: f.fonte };
   const total = totalConsorcio(c[1], c[3], tipo);
-  const cons = { total, pct: total / c[0] - 1 };
+  const cons = { total, pct: (c[1] * c[3]) / c[0] - 1 }; // custo do grupo, sem o reajuste
   return { tipo, bem: tipo === 'veiculo' ? 'veículo' : 'imóvel', folga, c, meia, jogada, fin, cons };
 }
 
