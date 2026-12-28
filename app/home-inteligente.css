@@ -236,3 +236,13 @@
 /* retrato inteiro, sem corte */
 .hi .retrato{max-width:400px}
 .hi .retrato img{aspect-ratio:auto;max-height:none;object-fit:contain}
+
+/* etapas em grade, sem desenho decorativo e sem texto apagado */
+.hi .mes .mes-grade{display:block}
+.hi .mes .mes-grade .palco{display:none}
+.hi .mes .mes-grade .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 clamp(24px,4vw,64px);margin-top:clamp(32px,4vw,56px)}
+.hi .mes .mes-grade .passos .passo{min-height:0;justify-content:flex-start;padding:28px 0;border-top:1px solid var(--fio-escuro)}
+.hi .mes .mes-grade .passo:not(.hi-on) h3{color:inherit}
+.hi .mes .mes-grade .passo:not(.hi-on) p{color:var(--tx-escuro)}
+.hi .mes .mes-grade .passo:not(.hi-on) small{color:var(--ouro-tx)}
+.hi .mes{padding-bottom:clamp(56px,7vw,96px)}

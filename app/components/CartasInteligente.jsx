@@ -200,7 +200,7 @@ export default function CartasInteligente() {
   return (
     <div className="hi ci">
       <section className="ci-topo" id="triagem" aria-labelledby="ci-t1">
-        <img className="ci-cena" src="/cartas-cena.webp" alt="" width="1376" height="676" />
+        
         <div className="ci-grade">
           <div className="ci-esq">
             <nav className="ci-migalha" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">Cartas contempladas</span></nav>
