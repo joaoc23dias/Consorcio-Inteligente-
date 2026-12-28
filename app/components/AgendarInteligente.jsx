@@ -66,7 +66,7 @@ export default function AgendarInteligente() {
   return (
     <section className="hi ag" id="diagnostico" aria-labelledby="ag-t">
       <div className="ag-grade">
-        <div>
+        <div className="ag-texto">
           <h2 id="ag-t" className="hi-h2">{C.h2}</h2>
           <p className="ag-lead">{C.lead}</p>
           <p className="ag-leva-t">{C.levaT}</p>

@@ -219,3 +219,14 @@
 .hi .rxh-res dl{grid-template-columns:1fr;max-width:460px}
 
 .hi .ag-so-faq .ag-faq{margin-top:0;padding-top:0;border-top:0}
+/* No celular, os campos vêm logo depois do título; o que se leva do diagnóstico fica abaixo. */
+@media (max-width:860px){
+  .hi.ag .ag-grade{gap:0}
+  .hi .ag-texto{display:contents}
+  .hi .ag-texto h2{order:1}
+  .hi .ag-form{order:2;margin-top:28px}
+  .hi .ag-texto .ag-lead{order:3;margin-top:28px}
+  .hi .ag-texto .ag-leva-t{order:4}
+  .hi .ag-texto .ag-leva{order:5}
+  .hi .ag-texto .ag-agenda{order:6}
+}

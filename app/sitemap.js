@@ -1,4 +1,4 @@
-const SITE_URL = 'https://www.consorciointeligente.com.br';
+const SITE_URL = 'https://consorcio-inteligente.vercel.app';
 
 export default function sitemap() {
   const p = (path, priority, changeFrequency = 'monthly') => ({ url: `${SITE_URL}${path}`, lastModified: new Date(), changeFrequency, priority });
