@@ -1,6 +1,6 @@
 // Envia o lead para /api/lead de um jeito que sobrevive à troca de aba:
-// fetch com keepalive. Não espera resposta,
-// para o WhatsApp abrir no mesmo clique.
+// fetch com keepalive. Quem chama não precisa esperar (o WhatsApp abre no mesmo
+// clique), mas recebe true só se o servidor confirmar que entregou o lead.
 const CHAVE_UTM = 'ci_utm';
 
 export function guardaUtm() {
@@ -19,7 +19,9 @@ function utmSalva() {
 export function enviaLead(dados) {
   const corpo = JSON.stringify({ ...dados, pagina: window.location.pathname, utm: utmSalva() });
   // Só o fetch leva a verificação anti-robô (sendBeacon não leva); keepalive mantém o envio se a aba mudar.
-  fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: corpo, keepalive: true }).catch(() => {});
+  return fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: corpo, keepalive: true })
+    .then(async (r) => r.ok && (await r.json()).ok === true)
+    .catch(() => false);
 }
 
 export const soDigitos = (v) => String(v || '').replace(/\D/g, '');

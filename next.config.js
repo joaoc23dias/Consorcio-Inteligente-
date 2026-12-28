@@ -2,7 +2,9 @@
 // 'unsafe-eval' só no modo de desenvolvimento.
 const scripts = `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}; connect-src 'self'`;
 
-module.exports = {
+const { withBotId } = require('botid/next/config');
+
+module.exports = withBotId({
   reactStrictMode: true,
   poweredByHeader: false,
   async headers() {
@@ -14,4 +16,4 @@ module.exports = {
       { key: 'Content-Security-Policy', value: `default-src 'self'; img-src 'self' data: blob:; media-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; ${scripts}` },
     ] }];
   },
-};
+});

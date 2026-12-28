@@ -177,6 +177,9 @@
 .hi .ag-erro{margin:6px 0 0;font-size:13px;color:#F2B8A6}
 .hi .ag-isca{position:absolute;left:-9999px;width:1px;height:1px}
 .hi .ag-enviar{width:100%}
+.hi .ag-falhou{display:grid;gap:8px;justify-items:start;padding:14px 16px;border:1px solid #F2B8A6;border-radius:12px;font-size:14px;line-height:1.5;color:var(--tx-claro)}
+.hi .ag-falhou p{margin:0}
+.hi .ag-falhou a,.hi .ag-falhou button{min-height:44px;display:inline-flex;align-items:center;font:inherit;font-weight:600;color:var(--ouro-claro);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .hi .ag-calma{margin:0;font-size:12.5px;text-align:center;color:var(--tx-claro2)}
 .hi .ag-plano{color:var(--marfim);border-color:var(--fio-claro)}
 .hi .ag-faq{margin-top:clamp(64px,8vw,104px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--fio-claro)}

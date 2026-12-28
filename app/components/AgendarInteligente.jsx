@@ -65,6 +65,19 @@ export default function AgendarInteligente() {
   // Se a pessoa troca o objetivo no formulário, a conta de outro bem não vai junto.
   const planoValido = plano && plano.objetivo === objetivo ? plano.texto : null;
   const ultimoEnvio = useRef({ t: 0, texto: '' });
+  const tentativa = useRef(0);
+
+  // Acompanha o registro: avisa se não confirmar. Uma resposta atrasada ainda corrige o aviso.
+  function registra(dados) {
+    const n = ++tentativa.current;
+    const marca = (estado) => setEnviado((x) => (x && n === tentativa.current ? { ...x, estado } : x));
+    const prazo = setTimeout(() => setEnviado((x) => (x && n === tentativa.current && x.estado === 'enviando' ? { ...x, estado: 'falhou' } : x)), 12000);
+    enviaLead(dados).then((ok) => {
+      clearTimeout(prazo);
+      marca(ok ? 'ok' : 'falhou');
+      if (!ok) track('formulario_falhou');
+    });
+  }
 
   function enviar(e) {
     e.preventDefault();
@@ -84,10 +97,11 @@ export default function AgendarInteligente() {
     // Só barra o envio repetido; uma correção vai na hora.
     if (texto === ultimoEnvio.current.texto && Date.now() - ultimoEnvio.current.t < 4000) return;
     ultimoEnvio.current = { t: Date.now(), texto };
-    enviaLead({ origem: 'agendamento', nome, whatsapp, cidade, respostas: { Objetivo: objetivo, Horário: h, ...(planoValido ? { Simulação: planoValido } : {}) }, consentimento: true, site: form.site.value });
+    const dados = { origem: 'agendamento', nome, whatsapp, cidade, respostas: { Objetivo: objetivo, Horário: h, ...(planoValido ? { Simulação: planoValido } : {}) }, consentimento: true, site: form.site.value };
     track('formulario_enviado', { objetivo });
     const link = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
-    setEnviado({ link, horario: h });
+    setEnviado({ link, horario: h, dados, estado: 'enviando' });
+    registra(dados);
     window.open(link, '_blank', 'noopener');
   }
 
@@ -123,7 +137,14 @@ export default function AgendarInteligente() {
           <input type="text" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" className="ag-isca" />
           <button type="submit" className="bt bt-ouro ag-enviar">{C.enviar}</button>
           <p className="ag-calma">{C.calma}</p>
-          {enviado && <p className="ag-calma" role="status">Horário escolhido: {enviado.horario}. Se o WhatsApp não abriu, <a href={enviado.link} target="_blank" rel="noopener noreferrer">toque aqui para enviar a mensagem</a>.</p>}
+          <div role="status">
+            {enviado && enviado.estado !== 'falhou' && <p className="ag-calma">{enviado.estado === 'ok' ? `Pedido registrado: ${enviado.horario}.` : 'Registrando o seu pedido...'} Se o WhatsApp não abriu, <a href={enviado.link} target="_blank" rel="noopener noreferrer">toque aqui para enviar a mensagem</a>.</p>}
+            {enviado?.estado === 'falhou' && <div className="ag-falhou">
+              <p>Não consegui confirmar o registro do seu pedido. Para garantir o horário, envie a mensagem pelo WhatsApp.</p>
+              <a href={enviado.link} target="_blank" rel="noopener noreferrer">Enviar pelo WhatsApp</a>
+              <button type="button" onClick={() => { setEnviado((x) => ({ ...x, estado: 'enviando' })); registra(enviado.dados); }}>Tentar registrar de novo</button>
+            </div>}
+          </div>
         </form>
       </div>
     </section>

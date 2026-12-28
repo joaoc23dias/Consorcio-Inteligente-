@@ -130,7 +130,7 @@ export async function POST(req) {
   resultados.filter((r) => r.status === 'rejected').forEach((r) => console.error('LEAD_FALHA', r.reason?.message, JSON.stringify(lead)));
 
   if (!entregues.length) console.error('LEAD_SEM_ENTREGA', JSON.stringify(lead));
-  const configurado = resultados.some((r) => r.status === 'rejected' || r.value);
-  if (configurado && !entregues.length) return Response.json({ ok: false, erro: 'destino' }, { status: 502 });
+  // Sem destino configurado também é falha: o visitante precisa saber que nada foi registrado.
+  if (!entregues.length) return Response.json({ ok: false, erro: 'destino' }, { status: 502 });
   return Response.json({ ok: true, entregues });
 }
