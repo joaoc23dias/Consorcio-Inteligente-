@@ -1,3 +1,7 @@
+// Só roda script e faz chamada do próprio domínio. 'unsafe-inline' é exigido pelas páginas estáticas do Next;
+// 'unsafe-eval' só no modo de desenvolvimento.
+const scripts = `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}; connect-src 'self'`;
+
 module.exports = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -7,7 +11,7 @@ module.exports = {
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
       { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
       { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
-      { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'" },
+      { key: 'Content-Security-Policy', value: `frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; ${scripts}` },
     ] }];
   },
 };

@@ -10,16 +10,17 @@ export const dynamic = 'force-dynamic';
 const LIMITE = 5;              // envios por endereço
 const JANELA = 10 * 60 * 1000; // a cada 10 minutos
 const envios = new Map();
+const LIMITE_NUMERO = 3;       // envios com o mesmo WhatsApp ou e-mail, na mesma janela
 
 const limpa = (v, max = 200) => (typeof v === 'string' || typeof v === 'number' ? String(v) : '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, max);
 
-function excedeu(ip) {
+function excedeu(chave, limite = LIMITE) {
   const agora = Date.now();
-  const lista = (envios.get(ip) || []).filter((t) => agora - t < JANELA);
+  const lista = (envios.get(chave) || []).filter((t) => agora - t < JANELA);
   lista.push(agora);
-  envios.set(ip, lista);
+  envios.set(chave, lista);
   if (envios.size > 5000) envios.clear();
-  return lista.length > LIMITE;
+  return lista.length > limite;
 }
 
 function textoAviso(l) {
@@ -60,7 +61,8 @@ async function enviaWebhook(l) {
 export async function POST(req) {
   // Só aceita envio do próprio site e corpo pequeno.
   const origemReq = req.headers.get('origin');
-  let mesmaOrigem = true;
+  // O navegador sempre manda a origem num POST; sem ela, é robô ou script.
+  let mesmaOrigem = false;
   try { if (origemReq) mesmaOrigem = new URL(origemReq).host === req.headers.get('host'); } catch { mesmaOrigem = false; }
   if (!mesmaOrigem) return Response.json({ ok: false, erro: 'origem' }, { status: 403 });
 
@@ -99,6 +101,11 @@ export async function POST(req) {
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email);
   if (!lead.nome || /https?:|www\./i.test(lead.nome) || !(zapOk || emailOk) || !lead.consentimento) {
     return Response.json({ ok: false, erro: 'dados' }, { status: 422 });
+  }
+
+  if (excedeu(`contato:${zapOk ? lead.whatsapp : lead.email}`, LIMITE_NUMERO)) {
+    console.warn('LEAD_REPETIDO', JSON.stringify(lead));
+    return Response.json({ ok: false, erro: 'limite' }, { status: 429 });
   }
 
   console.log('LEAD', JSON.stringify(lead));
