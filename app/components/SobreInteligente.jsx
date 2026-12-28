@@ -80,7 +80,7 @@ export default function SobreInteligente() {
             </div>
           </div>
           <figure className="ps-retrato">
-            <Image src="/hi/joao-retrato-v2.webp" alt="João Dias, especialista em consórcio estratégico" width={1040} height={1299} priority sizes="(max-width: 980px) 90vw, 520px" />
+            <Image src="/hi/joao-sobre-real.webp" alt="João Dias, especialista em consórcio estratégico, no escritório" width={941} height={1176} priority sizes="(max-width: 980px) 90vw, 520px" />
           </figure>
         </div>
       </section>
