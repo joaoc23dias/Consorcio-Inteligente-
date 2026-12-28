@@ -18,6 +18,7 @@ export const metadata = {
     'Consórcio de imóvel e veículo pela HS Consórcios com João Dias, especialista em consórcio estratégico. Diagnóstico patrimonial em Mococa e região.',
   alternates: { canonical: '/' },
   robots: { index: true, follow: true },
+  verification: { google: 'SKLiPfIjHc9dq9-4dD9QMCrA7dGPbsfEgWC0KGMPpb4' },
   openGraph: {
     ...OG_BASE,
     title: 'João Dias · Consórcio estratégico em Mococa e região',
