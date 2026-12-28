@@ -7,7 +7,6 @@ export const metadata = {
   openGraph: { ...OG_BASE, title: 'Política de Privacidade | João Dias', description: 'Como tratamos os dados pessoais enviados pelo site, conforme a LGPD.', url: '/privacidade' },
 };
 
-// Rascunho: revisar com o jurídico da Gaia Group antes de publicar.
 export default function Privacidade() {
   const whats = `+${WHATSAPP.slice(0, 2)} (${WHATSAPP.slice(2, 4)}) ${WHATSAPP.slice(4, 9)}-${WHATSAPP.slice(9)}`;
   const temDados = !GAIA.cnpj.startsWith('[');
@@ -44,10 +43,10 @@ export default function Privacidade() {
 
             <h2>Com quem compartilhamos</h2>
             <p>
-              Com a HS Consórcios, apenas quando você decide seguir com uma proposta, e com fornecedores que operam o site e o atendimento (hospedagem e mensagens), sempre limitados ao necessário. Não vendemos seus dados.
+              Com a HS Consórcios, apenas quando você decide seguir com uma proposta, e com fornecedores que operam o site e o atendimento (hospedagem, planilha, e-mail e mensagens), sempre limitados ao necessário. Não vendemos seus dados.
             </p>
             <p>
-              Quando você envia um formulário, o contato é registrado no servidor do site (Vercel) e encaminhado ao WhatsApp de atendimento do João Dias por um serviço de envio de mensagens, e pode ser registrado no sistema de gestão de clientes usado pela Gaia Group. O envio só acontece depois que você marca a autorização no formulário.
+              Quando você envia um formulário, o contato passa pelo servidor do site (Vercel), é registrado em uma planilha do Google e gera um aviso por e-mail para o nosso atendimento. A mensagem de WhatsApp que se abre em seguida só é enviada se você confirmar. O envio do formulário só acontece depois que você marca a autorização.
             </p>
 
             <h2>Por quanto tempo guardamos</h2>
@@ -58,7 +57,7 @@ export default function Privacidade() {
               Você pode pedir, a qualquer momento, confirmação do tratamento, acesso, correção, eliminação dos dados, informação sobre compartilhamento e revogação do consentimento. Basta {temEmail ? `escrever para ${GAIA.email} ou ` : ''}chamar no WhatsApp {whats}.
             </p>
 
-            <p style={{ marginTop: 40, fontSize: 13 }}>Última atualização: 27/12/2026.</p>
+            <p style={{ marginTop: 40, fontSize: 13 }}>Última atualização: 28/12/2026.</p>
           </div>
         </section>
   );

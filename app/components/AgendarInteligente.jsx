@@ -72,6 +72,7 @@ export default function AgendarInteligente() {
     const cidade = form.cidade.value.trim();
     const novos = {};
     if (!nome) novos.nome = C.eNome;
+    else if (/https?:|www\./i.test(nome)) novos.nome = C.eNomeLink;
     if (!whatsValido(whatsapp)) novos.whatsapp = C.eWhats;
     if (!form.ok.checked) novos.ok = C.eOk;
     setErros(novos);
