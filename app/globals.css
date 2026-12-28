@@ -1945,3 +1945,5 @@ html { scroll-padding-top: 84px; scroll-padding-bottom: 100px; }
 .hi .selos-quem { margin-top: 28px; }
 .hi .confia-selos { max-width: 1320px; margin: 0 auto; }
 .hi .selos-t { color: #33463F; }
+/* iPhone: impede que telefones, datas e endereços virem links azuis */
+a[x-apple-data-detectors], a[href^="tel:"]:not([class]) { color: inherit !important; text-decoration: none !important; font: inherit !important; }

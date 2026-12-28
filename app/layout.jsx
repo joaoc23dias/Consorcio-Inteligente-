@@ -10,6 +10,8 @@ import { ESCRITORIOS, WHATSAPP, GAIA, OG_BASE } from './content';
 const SITE_URL = 'https://www.consorciointeligente.com.br';
 
 export const metadata = {
+  formatDetection: { telephone: false, date: false, address: false, email: false },
+  other: { 'x-apple-disable-message-reformatting': 'yes' },
   metadataBase: new URL(SITE_URL),
   title: 'Consórcio estratégico em Mococa e região | João Dias · HS',
   description:
