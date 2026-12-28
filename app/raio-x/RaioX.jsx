@@ -9,7 +9,7 @@ export default function RaioX() {
   const sp = useSearchParams();
   let d = null;
   try { d = decodifica(sp.get('d') || ''); } catch { d = null; }
-  if (!d || !d.r) return <main className="rx-vazio"><p>Este Raio-X não foi encontrado. <a href="/#estrategia">Faça o seu Raio-X na página inicial.</a></p></main>;
+  if (!d || !d.r) return <main className="rx-vazio"><p><b>João Dias · Consórcio Inteligente</b></p><p>Este Raio-X não foi encontrado. <a href="/#estrategia">Faça o seu Raio-X na página inicial.</a></p></main>;
 
   const { r, serie } = d;
   const nome = d.nome && d.nome !== 'você' ? String(d.nome).slice(0, 18) : '';
@@ -34,9 +34,9 @@ export default function RaioX() {
           <p className="rx-sub">Perfil patrimonial: <b>{pNome}</b>. {pTxt}</p>
         </div>
         <div className="rx-valor">
-          <p className="rx-k">O crédito que o seu mês sustenta hoje</p>
+          <p className="rx-k">A carta que combina com a sua parcela mensal</p>
           <p className="rx-numero">{brl(c[0])}</p>
-          <p className="rx-expl">é o crédito para {bem} que o que cabe no seu mês ({FAIXA[r.mes]}) já sustenta hoje, com folga, pela tabela da HS Consórcios.</p>
+          <p className="rx-expl">é a carta para {bem} que a sua faixa mensal ({FAIXA[r.mes]}) comporta pela tabela da HS Consórcios. O crédito sai na contemplação, sem data garantida.</p>
           <div className="rx-trio">
             <div><span>Parcela mensal</span><b>{brl(c[1], true)}</b></div>
             <div><span>Prazo</span><b>{c[3]} meses</b></div>
@@ -51,7 +51,7 @@ export default function RaioX() {
       <section className="rx-pag">
         <div className="rx-cab"><span>{titulo}</span><span>Peça nº {serie}</span></div>
         <p className="rx-cap">Financiamento e consórcio, lado a lado</p>
-        <h2>Para os mesmos {brl(c[0])}, o financiamento soma {brl(fin.total - cons.total)} a mais em valores nominais, antes do reajuste anual do consórcio.</h2>
+        <h2>Carta de {brl(c[0])}: consórcio e financiamento lado a lado.</h2>
         <div className="rx-faixa">
           <div><h3>Financiamento bancário</h3><p><span>Entrada</span><b>{brl(fin.entrada)}</b></p><p><span>Por mês, {fin.meses} meses</span><b>{brl(fin.pmt, true)}</b></p><p><span>Total desembolsado</span><b>{brl(fin.total)}</b></p></div>
           <div className="nos"><h3>Consórcio estratégico</h3><p><span>Entrada</span><b>Nenhuma</b></p><p><span>Por mês, {c[3]} meses</span><b>{brl(c[1], true)}</b></p><p><span>Total desembolsado</span><b>{brl(cons.total)}</b></p></div>

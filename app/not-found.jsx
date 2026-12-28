@@ -1,6 +1,6 @@
 import { WHATSAPP } from './content';
 
-export const metadata = { title: 'Página não encontrada | João Dias · Consórcio Inteligente', robots: { index: false } };
+export const metadata = { title: 'Página não encontrada | João Dias · Consórcio Inteligente', robots: { index: false }, alternates: { canonical: null } };
 
 export default function NaoEncontrada() {
   return (

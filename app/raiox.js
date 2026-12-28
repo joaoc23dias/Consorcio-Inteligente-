@@ -59,9 +59,9 @@ export function calcula(r) {
   const folga = FOLGA[r.mes] || 1500;
   const cabe = tab.filter((l) => l[1] <= folga);
   const c = cabe.length ? cabe[cabe.length - 1] : tab[0];
-  const meiaL = tab.filter((l) => l[2] <= folga);
-  const meia = meiaL.length ? meiaL[meiaL.length - 1] : null;
-  const jogada = tab.find((l) => l[0] * 0.7 >= c[0] && l[2] <= folga) || meia;
+  // Só sugerimos carta cuja parcela cheia cabe na faixa informada, por isso não há oferta de ½ parcela aqui.
+  const meia = null;
+  const jogada = null;
   const f = FIN[tipo];
   const valor = c[0] * (1 - f.entrada);
   const i = Math.pow(1 + f.taxa, 1 / 12) - 1;

@@ -62,6 +62,7 @@ const jsonLd = {
       telephone: TELEFONE,
       email: GAIA.email,
       logo: `${SITE_URL}/logo-gaia-vermelho.png`,
+      address: ESCRITORIOS.filter((e) => e.cidade === 'Mococa').map((e) => ({ '@type': 'PostalAddress', streetAddress: e.endereco, addressLocality: e.cidade, addressRegion: 'SP', addressCountry: 'BR' }))[0],
       areaServed: REGIAO.map((c) => ({ '@type': 'City', name: c })),
       makesOffer: [
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Consórcio estratégico de imóvel e veículo (HS Consórcios)' } },

@@ -142,7 +142,7 @@
 .hi .rxh-res small{display:block;font-size:12.5px;line-height:1.45;color:#4F5F58}
 .hi .rxh-nome{display:block;margin-top:24px;max-width:340px}
 .hi .rxh-nome .rotulo{color:var(--tx-escuro)}
-.hi .rxh-nome input,.hi .ag-campo input{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--fio-escuro);background:var(--marfim);color:var(--escuro);font:500 15px var(--sans)}
+.hi .rxh-nome input,.hi .ag-campo input{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--fio-escuro);background:var(--marfim);color:var(--escuro);font:500 16px var(--sans)}
 .hi .rxh-nome input:focus,.hi .ag-campo input:focus{outline:none;border-color:var(--ouro);box-shadow:0 0 0 3px rgba(205,166,98,.22)}
 .hi .rxh-nota{color:#4F5F58!important}
 .hi .rxh-ficha{position:sticky;top:100px;background:var(--escuro);color:var(--marfim);border-radius:20px;padding:26px 26px 22px;box-shadow:0 30px 60px -30px rgba(15,44,36,.5)}
@@ -230,3 +230,8 @@
   .hi .ag-texto .ag-leva{order:5}
   .hi .ag-texto .ag-agenda{order:6}
 }
+.hi .ci-perg .seg button,.hi .pi-ctrl .seg button{box-shadow:inset 0 0 0 1px rgba(243,239,230,.28)}
+.hi .ag-form [role=status] a{color:inherit;text-decoration:underline}
+.hi .pi-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hi .pi-mini{display:none}
+@media (max-width:860px){.hi .pi-mini{display:block;margin-top:12px;font-size:15px}.hi .pi-mini b{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--ouro-claro)}}

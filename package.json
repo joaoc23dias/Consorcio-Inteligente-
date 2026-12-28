@@ -15,9 +15,9 @@
     "@fontsource/instrument-serif": "^6.0.0",
     "@fontsource/montserrat": "^5.3.0",
     "@vercel/analytics": "^2.0.1",
-    "next": "^14.0.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.16",

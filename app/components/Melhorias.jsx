@@ -36,6 +36,11 @@ export default function Melhorias() {
         const secao = link.closest('section, header');
         track('agendar_clique', { origem: secao?.id || secao?.tagName.toLowerCase() || 'pagina' });
       }
+      const zap = ev.target.closest('a[href*="wa.me"]');
+      if (zap) {
+        const secao = zap.closest('section, header, footer');
+        track('whatsapp_clique', { origem: zap.id || secao?.id || secao?.tagName.toLowerCase() || 'pagina', pagina: window.location.pathname });
+      }
     };
     document.addEventListener('click', clique);
     return () => {

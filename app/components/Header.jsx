@@ -22,10 +22,13 @@ export default function Header() {
   useEffect(() => {
     if (!aberto) return;
     document.documentElement.classList.add('menu-aberto');
+    const fundo = document.querySelectorAll('main, footer');
+    fundo.forEach((el) => el.setAttribute('inert', ''));
     const esc = (e) => { if (e.key === 'Escape') setAberto(false); };
     window.addEventListener('keydown', esc);
     return () => {
       document.documentElement.classList.remove('menu-aberto');
+      fundo.forEach((el) => el.removeAttribute('inert'));
       window.removeEventListener('keydown', esc);
     };
   }, [aberto]);

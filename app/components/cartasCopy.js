@@ -4,7 +4,7 @@ const RA = 'https://www.reclameaqui.com.br/empresa/hs-consorcios/';
 
 export const META = {
   title: 'Carta contemplada HS | João Dias, Mococa e região',
-  description: 'Compre ou venda carta contemplada da HS Consórcios em Ribeirão Preto e região. Cotação individual, contrato revisado por advogada e aprovação da HS.',
+  description: 'Compre ou venda carta contemplada da HS Consórcios em Mococa e região. Cotação individual, contrato revisado por advogada e aprovação da HS.',
 };
 
 export const COPY = {

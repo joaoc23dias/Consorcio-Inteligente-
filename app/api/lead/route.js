@@ -60,12 +60,16 @@ async function enviaWebhook(l) {
 export async function POST(req) {
   let d;
   try { d = await req.json(); } catch { return Response.json({ ok: false, erro: 'formato' }, { status: 400 }); }
+  if (!d || typeof d !== 'object') return Response.json({ ok: false, erro: 'formato' }, { status: 400 });
 
   // Robôs preenchem o campo invisível: respondemos como sucesso e descartamos.
   if (limpa(d.site)) return Response.json({ ok: true });
 
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'desconhecido';
-  if (excedeu(ip)) return Response.json({ ok: false, erro: 'limite' }, { status: 429 });
+  if (excedeu(ip)) {
+    console.warn('LEAD_LIMITE', JSON.stringify(d).slice(0, 600));
+    return Response.json({ ok: false, erro: 'limite' }, { status: 429 });
+  }
 
   const whatsapp = limpa(d.whatsapp, 20).replace(/\D/g, '');
   const lead = {

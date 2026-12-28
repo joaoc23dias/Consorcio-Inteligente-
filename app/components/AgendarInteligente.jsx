@@ -11,7 +11,11 @@ import { AG as C } from './paginasCopy';
 const OBJETIVOS = ['Imóvel', 'Veículo', 'Patrimônio'];
 function proximoDiaUtil() {
   const hoje = new Date(); const d = new Date(hoje);
-  do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0 || d.getDay() === 6);
+  // Feriados nacionais (mês-dia). Os móveis precisam ser atualizados a cada ano.
+  const FIXOS = ['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-25'];
+  const MOVEIS = ['2027-02-08', '2027-02-09', '2027-03-26', '2027-05-27'];
+  const feriado = (x) => { const md = `${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; return FIXOS.includes(md) || MOVEIS.includes(`${x.getFullYear()}-${md}`); };
+  do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0 || d.getDay() === 6 || feriado(d));
   const amanha = new Date(hoje); amanha.setDate(hoje.getDate() + 1);
   return d.toDateString() === amanha.toDateString() ? 'Amanhã' : d.toLocaleDateString('pt-BR', { weekday: 'long' }).replace(/^./, (c) => c.toUpperCase());
 }
@@ -22,6 +26,7 @@ export default function AgendarInteligente() {
   const [horario, setHorario] = useState(0);
   const [erros, setErros] = useState({});
   const [plano, setPlano] = useState(null);
+  const [enviado, setEnviado] = useState(null);
 
   useEffect(() => {
     const dia = proximoDiaUtil(); setHorarios([`${dia} às 9h`, `${dia} às 14h`]);
@@ -34,6 +39,18 @@ export default function AgendarInteligente() {
     const f2 = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 });
     setObjetivo(bem === 'imovel' ? 'Imóvel' : 'Veículo');
     setPlano(`carta de ${f0(credito)} para ${bem === 'imovel' ? 'imóvel' : 'veículo'}${prazo ? `, ${prazo} meses` : ''}${meia ? `, ½ parcela de ${f2(meia)}` : ''}`);
+  }, []);
+
+  // Os botões do simulador da home descem até aqui já com o plano montado.
+  useEffect(() => {
+    const leva = (e) => {
+      const a = e.target.closest('a[data-plano]');
+      if (!a) return;
+      const p = JSON.parse(a.dataset.plano);
+      setObjetivo(p.objetivo); setPlano(p.texto); track('simulacao_diagnostico', { origem: 'home' });
+    };
+    document.addEventListener('click', leva);
+    return () => document.removeEventListener('click', leva);
   }, []);
 
   function enviar(e) {
@@ -52,7 +69,9 @@ export default function AgendarInteligente() {
     const texto = `Olá, João! Sou ${nome}${cidade ? `, de ${cidade}` : ''}. Quero conquistar: ${objetivo}.${plano ? ` Fiz a conta no simulador: ${plano}.` : ''} Melhor horário para a ligação: ${h.toLowerCase()}. Meu WhatsApp: ${whatsapp}.`;
     enviaLead({ origem: 'agendamento', nome, whatsapp, cidade, respostas: { Objetivo: objetivo, Horário: h, ...(plano ? { Simulação: plano } : {}) }, consentimento: true, site: form.site.value });
     track('formulario_enviado', { objetivo });
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+    const link = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+    setEnviado({ link, horario: h });
+    window.open(link, '_blank', 'noopener');
   }
 
   const campo = (id, rot, props) => (
@@ -87,6 +106,7 @@ export default function AgendarInteligente() {
           <input type="text" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" className="ag-isca" />
           <button type="submit" className="bt bt-ouro ag-enviar">{C.enviar}</button>
           <p className="ag-calma">{C.calma}</p>
+          {enviado && <p className="ag-calma" role="status">Horário escolhido: {enviado.horario}. Se o WhatsApp não abriu, <a href={enviado.link} target="_blank" rel="noopener noreferrer">toque aqui para enviar a mensagem</a>.</p>}
         </form>
       </div>
     </section>

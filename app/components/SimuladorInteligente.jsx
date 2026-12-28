@@ -32,7 +32,7 @@ export default function SimuladorInteligente() {
     const pf = price(credito - entrada, f.taxa, f.meses);
     const finTotal = pf * f.meses + entrada;
     const consTotal = integral * prazo;
-    return { pf, finTotal, consTotal, entrada, meses: f.meses, dif: finTotal - consTotal };
+    return { pf, finTotal, consTotal, entrada, meses: f.meses };
   }, [tipo, credito, integral, prazo]);
 
   const max = Math.max(conta.finTotal, conta.consTotal);
@@ -55,13 +55,15 @@ export default function SimuladorInteligente() {
               <div><label className="rotulo" htmlFor="pi-valor">{C.lValor}</label>
                 <div className="pi-valor"><input id="pi-valor" type="range" min="0" max={tab.length - 1} step="1" value={i} onChange={(e) => setIdx(Number(e.target.value))} aria-valuetext={brl0(credito)} />
                   <output htmlFor="pi-valor" className="hi-num">{mil(credito)}</output></div>
-                <div className="pi-marcas" aria-hidden="true"><span>{mil(tab[0][0])}</span><span>{mil(tab[tab.length - 1][0])}</span></div></div>
+                <div className="pi-marcas" aria-hidden="true"><span>{mil(tab[0][0])}</span><span>{mil(tab[tab.length - 1][0])}</span></div>
+                <p className="pi-mini" aria-hidden="true">{meia ? C.meia : C.cheia}: <b>{brl2(antes)}</b> por mês</p></div>
               <div role="group" aria-labelledby="pi-r-pag"><span className="rotulo" id="pi-r-pag">{C.lPag}</span>
                 <div className="seg">{[[true, C.meia], [false, C.cheia]].map(([v, t]) => <button key={String(v)} type="button" aria-pressed={meia === v} onClick={() => setMeia(v)}>{t}</button>)}</div><p className="ci-hint">{meia ? C.hintMeia : C.hintCheia}</p></div>
             </div>
           </div>
 
-          <div className="pi-painel" aria-live="polite">
+          <div className="pi-painel">
+            <p className="pi-sr" role="status">{tipo === 'imovel' ? 'Imóvel' : 'Veículo'} de {mil(credito)}: {brl2(antes)} por mês até a contemplação.</p>
             <div className="pi-bem"><LinhaBem nome={tipo === 'imovel' ? 'casa' : 'carro'} className="pi-ico" /><div><h2 className="hi-num">{tipo === 'imovel' ? 'Imóvel' : 'Veículo'} de {mil(credito)}</h2><p>{C.tabela} · {prazo} meses</p></div></div>
             <dl className="pi-leituras">
               <div className="pi-l-ouro"><dt>{C.rAntes}</dt><dd className="hi-num">{brl2(antes)}</dd><small>{meia ? C.rAntesMeia : C.rAntesCheia}</small></div>
@@ -69,7 +71,8 @@ export default function SimuladorInteligente() {
               <div><dt>{C.rRenda}</dt><dd className="hi-num">{brl0(integral * 3)}</dd><small>{C.rRendaNota}</small></div>
             </dl>
             <div className="pi-comp">
-              <h3>{fill(tipo === 'veiculo' || conta.dif < credito * 0.05 ? C.compNeutro : C.compTitulo, { credito: mil(credito), diferenca: brl0(conta.dif) })}</h3>
+              <h3>{fill(C.compTitulo, { credito: mil(credito) })}</h3>
+              <p className="pi-comp-nota">{C.compAviso}</p>
               <div className="pi-barra"><span className="pi-b-nome">{C.compCons}</span><i style={{ '--w': `${(conta.consTotal / max) * 100}%` }} className="pi-b-cons" /><b className="hi-num">{brl0(conta.consTotal)}</b></div>
               <div className="pi-barra"><span className="pi-b-nome">{C.compFin}</span><i style={{ '--w': `${(conta.finTotal / max) * 100}%` }} className="pi-b-fin" /><b className="hi-num">{brl0(conta.finTotal)}</b></div>
               <p className="pi-comp-nota">{fill(tipo === 'imovel' ? C.compNotaImovel : C.compNotaVeiculo, { entrada: brl0(conta.entrada), pf: brl2(conta.pf), meses: conta.meses })}</p>
