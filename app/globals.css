@@ -765,3 +765,5 @@ html { scroll-padding-top: 84px; scroll-padding-bottom: 100px; }
 @font-face { font-family: 'Serif reserva'; src: local('Times New Roman'), local('Liberation Serif'); size-adjust: 82.6%; ascent-override: 120%; descent-override: 38%; line-gap-override: 0%; }
 @font-face { font-family: 'Sans reserva'; font-weight: 100 500; src: local('Arial'), local('Liberation Sans'); size-adjust: 111.5%; ascent-override: 87%; descent-override: 22.5%; line-gap-override: 0%; }
 @font-face { font-family: 'Sans reserva'; font-weight: 501 900; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 108.4%; ascent-override: 89%; descent-override: 23%; line-gap-override: 0%; }
+/* Rodada 3: nada de texto de apoio abaixo de 13px */
+.selos-t, footer p, footer p a, footer p strong, footer .nota, footer .nota a { font-size: 13px !important; }

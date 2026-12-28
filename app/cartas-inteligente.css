@@ -135,5 +135,5 @@
 @media (min-width:981px){.hi .hi-plano{display:flex;flex-direction:column}
 .hi .hi-plano>*{order:2}
 .hi .hi-plano>.hi-plano-titulo,.hi .hi-plano>.plano-sub{order:0}
-.hi .hi-plano>.leituras{order:1;margin-top:18px;min-height:136px}
+.hi .hi-plano>.leituras{order:1;margin-top:18px;min-height:160px}
 .hi .hi-plano>.mais,.hi .hi-plano>.acao{align-self:flex-start}}

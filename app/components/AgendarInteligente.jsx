@@ -9,7 +9,7 @@ import { enviaLead, whatsValido } from './lead';
 import { AG as C } from './paginasCopy';
 
 const OBJETIVOS = ['Imóvel', 'Veículo', 'Patrimônio'];
-function proximoDiaUtil() {
+function diasUteis() {
   const hoje = new Date(); const d = new Date(hoje);
   // Feriados nacionais (mês-dia). Os móveis precisam ser atualizados a cada ano.
   const FIXOS = ['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-25'];
@@ -23,13 +23,16 @@ function proximoDiaUtil() {
     return [-48, -47, -2, 60].map((n) => new Date(ano, pascoa.getMonth(), pascoa.getDate() + n).toDateString());
   };
   const feriado = (x) => { const md = `${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; return FIXOS.includes(md) || moveis(x.getFullYear()).includes(x.toDateString()); };
-  do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0 || d.getDay() === 6 || feriado(d));
   const amanha = new Date(hoje); amanha.setDate(hoje.getDate() + 1);
-  return d.toDateString() === amanha.toDateString() ? 'Amanhã' : d.toLocaleDateString('pt-BR', { weekday: 'long' }).replace(/^./, (c) => c.toUpperCase());
+  const proximo = () => {
+    do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0 || d.getDay() === 6 || feriado(d));
+    return d.toDateString() === amanha.toDateString() ? 'Amanhã' : d.toLocaleDateString('pt-BR', { weekday: 'long' }).replace(/^./, (c) => c.toUpperCase());
+  };
+  return [`${proximo()} às 9h`, `${proximo()} às 14h`];
 }
 
 export default function AgendarInteligente() {
-  const [horarios, setHorarios] = useState(['Amanhã às 9h', 'Amanhã às 14h']);
+  const [horarios, setHorarios] = useState(['Próximo dia útil às 9h', 'Dia útil seguinte às 14h']);
   const [objetivo, setObjetivo] = useState(OBJETIVOS[0]);
   const [horario, setHorario] = useState(0);
   const [erros, setErros] = useState({});
@@ -37,7 +40,7 @@ export default function AgendarInteligente() {
   const [enviado, setEnviado] = useState(null);
 
   useEffect(() => {
-    const dia = proximoDiaUtil(); setHorarios([`${dia} às 9h`, `${dia} às 14h`]);
+    setHorarios(diasUteis());
     if (window.location.hash === '#diagnostico') { const ir = () => document.querySelector(new URLSearchParams(window.location.search).get('credito') ? '.ag-form' : '#diagnostico')?.scrollIntoView(); setTimeout(ir, 60); setTimeout(ir, 600); }
     // Só aceitamos carta que existe na tabela; prazo e parcela saem dela, nunca do link.
     const q = new URLSearchParams(window.location.search);
@@ -130,6 +133,10 @@ export default function AgendarInteligente() {
           <p className="ag-leva-t">{C.levaT}</p>
           <ul className="ag-leva">{C.leva.map((x) => <li key={x}>{x}</li>)}</ul>
           <p className="ag-agenda">{C.agenda}</p>
+          <figure className="ag-prova">
+            <blockquote>“Assim que eu vi que deu certo, que funcionava, eu fiz mais três cartas”</blockquote>
+            <figcaption>Paulo, corretor de seguros e investidor. Relato individual: contemplação por sorteio ou lance, sem data garantida.</figcaption>
+          </figure>
         </div>
         <form className="ag-form" onChange={(e) => { setEnviado(null); const c = e.target.name; setErros((x) => (x[c] ? { ...x, [c]: undefined } : x)); }} onClickCapture={(e) => { if (e.target.closest('.seg button')) setEnviado(null); }} noValidate onSubmit={enviar}>
           {planoValido && <p className="plano-vindo ag-plano" role="status">{C.plano.replace('{plano}', planoValido)}</p>}
