@@ -1,6 +1,5 @@
 'use client';
 import { useState } from 'react';
-import Image from 'next/image';
 import { track } from '@vercel/analytics';
 import './../home-inteligente.css';
 import './../cartas-inteligente.css';
@@ -79,9 +78,6 @@ export default function SobreInteligente() {
               <a className="ci-link claro" href={wa(C.msg)} target="_blank" rel="noopener noreferrer" onClick={() => track('sobre_whatsapp', { onde: 'topo' })}>{C.cta2}</a>
             </div>
           </div>
-          <figure className="ps-retrato">
-            <Image src="/hi/joao-retrato-v2.webp" alt="João Dias, especialista em consórcio estratégico" width={1040} height={1299} priority sizes="(max-width: 980px) 90vw, 520px" />
-          </figure>
         </div>
       </section>
 

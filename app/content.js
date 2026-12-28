@@ -199,4 +199,4 @@ const MOVIDAS = new Set(['Preciso ter entrada para comprar uma carta contemplada
 export const CARTAS_FAQ = CARTAS_FAQ_COMPLETA.filter((f) => !MOVIDAS.has(f.q));
 
 // Base de Open Graph compartilhada (cada página repete, porque o openGraph da página substitui o da raiz).
-export const OG_BASE = { siteName: 'João Dias | Consórcio Inteligente', locale: 'pt_BR', type: 'website', images: [{ url: '/og-joao-dias.jpg', width: 1200, height: 630, alt: 'João Dias, especialista em consórcio estratégico na Gaia Group, pela HS Consórcios' }] };
+export const OG_BASE = { siteName: 'João Dias | Consórcio Inteligente', locale: 'pt_BR', type: 'website', images: [{ url: '/og-consorcio-inteligente.jpg', width: 1200, height: 630, alt: 'João Dias, especialista em consórcio estratégico na Gaia Group, pela HS Consórcios' }] };

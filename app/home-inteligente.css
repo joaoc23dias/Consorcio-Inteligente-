@@ -232,3 +232,6 @@
 @media (max-width:860px){.hi .videos{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * clamp(20px,4vw,56px));padding:0 clamp(20px,4vw,56px) 8px;scroll-padding-inline:clamp(20px,4vw,56px);scrollbar-width:none}
 .hi .videos::-webkit-scrollbar{display:none}
 .hi .videos .video{flex:0 0 72%;scroll-snap-align:start}}
+
+/* sem foto, por enquanto */
+.hi .conduz-grade{grid-template-columns:minmax(0,1fr);max-width:820px}

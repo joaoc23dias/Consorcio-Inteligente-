@@ -236,3 +236,7 @@
 .hi .pi-mini{display:none}
 @media (max-width:860px){.hi .pi-mini{display:block;margin-top:12px;font-size:15px}.hi .pi-mini b{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--ouro-claro)}}
 .hi .pi-leituras dd small,.hi .rxh-res dd small{font-family:var(--sans);margin-top:4px}
+
+/* sem foto, por enquanto */
+.hi .ps-topo-grade{grid-template-columns:minmax(0,1fr)}
+.hi .ps-topo-grade>div{max-width:760px}
