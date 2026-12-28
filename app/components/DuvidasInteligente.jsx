@@ -23,7 +23,7 @@ export default function DuvidasInteligente() {
     <div className="hi pi">
       <section className="pi-topo pd-topo" aria-labelledby="pd-t1">
         <div className="pd-wrap">
-          <nav className="ci-migalha" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span>Dúvidas</span></nav>
+          <nav className="ci-migalha" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">Dúvidas</span></nav>
           <h1 id="pd-t1" className="hi-h1 pd-h1">{C.h1}</h1>
           <p className="ci-lead">{C.lead}</p>
           <label className="pd-busca">
@@ -52,7 +52,7 @@ export default function DuvidasInteligente() {
           ) : (
             <div className="pd-vazio">
               <h2>{C.vazioH}</h2><p>{C.vazioP}</p>
-              <a className="bt bt-ouro" href={wa(C.msg.replace('{pergunta}', busca.trim() || '...'))} target="_blank" rel="noopener noreferrer" onClick={() => track('duvidas_vazia', { busca })}>{C.vazioCta}</a>
+              <a className="bt bt-ouro" href={wa(C.msg.replace('{pergunta}', busca.trim() || '...'))} target="_blank" rel="noopener noreferrer" onClick={() => track('duvidas_vazia', {})}>{C.vazioCta}</a>
             </div>
           )}
         </div>

@@ -28,6 +28,8 @@ export default function Footer() {
             <a href={BC_URL} target="_blank" rel="noopener noreferrer">Consulte a HS Consórcios no Banco Central</a>
             {' · '}
             <a href="/privacidade">Política de Privacidade</a>
+            {' · '}
+            <a href="https://www.instagram.com/joaodias.consorcio" target="_blank" rel="noopener noreferrer">Instagram @joaodias.consorcio</a>
           </p>
           <p style={{ margin: '10px 0 0' }}>
             Documentos oficiais da HS:{' '}

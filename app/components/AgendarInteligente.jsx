@@ -62,7 +62,7 @@ export default function AgendarInteligente() {
 
   // Se a pessoa troca o objetivo no formulário, a conta de outro bem não vai junto.
   const planoValido = plano && plano.objetivo === objetivo ? plano.texto : null;
-  const ultimoEnvio = useRef(0);
+  const ultimoEnvio = useRef({ t: 0, texto: '' });
 
   function enviar(e) {
     e.preventDefault();
@@ -78,8 +78,9 @@ export default function AgendarInteligente() {
     if (Object.keys(novos).length) { form[Object.keys(novos)[0]].focus(); return; }
     const h = horarios[horario];
     const texto = `Olá, João! Sou ${nome}${cidade ? `, de ${cidade}` : ''}. Quero conquistar: ${objetivo}.${planoValido ? ` Fiz a conta no simulador: ${planoValido}.` : ''} Melhor horário para a ligação: ${h.toLowerCase()}. Meu WhatsApp: ${whatsapp}.`;
-    if (Date.now() - ultimoEnvio.current < 4000) return;
-    ultimoEnvio.current = Date.now();
+    // Só barra o envio repetido; uma correção vai na hora.
+    if (texto === ultimoEnvio.current.texto && Date.now() - ultimoEnvio.current.t < 4000) return;
+    ultimoEnvio.current = { t: Date.now(), texto };
     enviaLead({ origem: 'agendamento', nome, whatsapp, cidade, respostas: { Objetivo: objetivo, Horário: h, ...(planoValido ? { Simulação: planoValido } : {}) }, consentimento: true, site: form.site.value });
     track('formulario_enviado', { objetivo });
     const link = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
@@ -114,8 +115,8 @@ export default function AgendarInteligente() {
             <div className="seg">{OBJETIVOS.map((o) => <button key={o} type="button" aria-pressed={objetivo === o} onClick={() => setObjetivo(o)}>{o}</button>)}</div></div>
           <div role="group" aria-labelledby="ag-r-h"><span className="rotulo" id="ag-r-h">{C.lHora}</span>
             <div className="seg">{horarios.map((h, i) => <button key={h} type="button" aria-pressed={horario === i} onClick={() => setHorario(i)}>{h}</button>)}</div></div>
-          <label className="ag-ok"><input type="checkbox" name="ok" aria-invalid={!!erros.ok} /><span>{C.ok} <a href="/privacidade">{C.okLink}</a></span></label>
-          {erros.ok && <p className="ag-erro" role="alert">{erros.ok}</p>}
+          <label className="ag-ok"><input type="checkbox" name="ok" aria-invalid={!!erros.ok} aria-describedby={erros.ok ? 'ag-e-ok' : undefined} /><span>{C.ok} <a href="/privacidade" target="_blank" rel="noopener">{C.okLink}</a></span></label>
+          {erros.ok && <p id="ag-e-ok" className="ag-erro" role="alert">{erros.ok}</p>}
           <input type="text" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" className="ag-isca" />
           <button type="submit" className="bt bt-ouro ag-enviar">{C.enviar}</button>
           <p className="ag-calma">{C.calma}</p>

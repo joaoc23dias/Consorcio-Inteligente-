@@ -53,6 +53,15 @@ function Comprar() {
   );
 }
 
+// Reais com centavos opcionais: o que vem depois da vírgula não entra no valor inteiro.
+const moeda = (v) => {
+  const [inteiro, ...resto] = v.split(',');
+  const d = inteiro.replace(/\D/g, '');
+  if (!d) return '';
+  const reais = Number(d).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  return resto.length ? `${reais},${resto.join('').replace(/\D/g, '').slice(0, 2)}` : reais;
+};
+
 function Vender() {
   const [r, setR] = useState({ cont: '', bem: '', credito: '', pagas: '' });
   const set = (k) => (v) => setR((x) => ({ ...x, [k]: v }));
@@ -68,7 +77,7 @@ function Vender() {
       <Seg id="cv-bem" rotulo={q.bem.label} opcoes={q.bem.op} valor={r.bem} onChange={set('bem')} />
       <div className="ci-campos">
         <label><span className="rotulo">{q.credito.label}</span>
-          <input inputMode="numeric" placeholder={q.credito.ph} value={r.credito} onChange={(e) => { const d = e.target.value.replace(/\D/g, ''); set('credito')(d ? Number(d).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }) : ''); }} /></label>
+          <input inputMode="numeric" placeholder={q.credito.ph} value={r.credito} onChange={(e) => set('credito')(moeda(e.target.value))} /></label>
         <label><span className="rotulo">{q.pagas.label}</span>
           <input inputMode="numeric" placeholder={q.pagas.ph} value={r.pagas} onChange={(e) => set('pagas')(e.target.value.replace(/\D/g, ''))} /></label>
       </div>
@@ -90,7 +99,7 @@ function Veredito({ v, faltam }) {
     <div ref={ref} className={`ci-veredito${v ? ' hi-on' : ''}`} role="status" aria-live="polite">
       {v ? (
         <div key={chave}>
-          <h3>{v.title}</h3>
+          <h2>{v.title}</h2>
           <p>{v.body}</p>
           <div className="ci-acoes">
             <a className="bt bt-ouro" href={v.href} {...(v.interno ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
@@ -195,7 +204,7 @@ export default function CartasInteligente() {
         <img className="ci-cena" src="/cartas-cena.webp" alt="" width="1376" height="676" />
         <div className="ci-grade">
           <div className="ci-esq">
-            <nav className="ci-migalha" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span>Cartas contempladas</span></nav>
+            <nav className="ci-migalha" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">Cartas contempladas</span></nav>
             <h1 id="ci-t1" className="hi-h1">{C.hero.h1}</h1>
             <p className="ci-lead">{C.hero.lead}</p>
             <div className="hi-prova ci-prova"><img src="/hi/joao-avatar.webp" alt="" width="64" height="64" /><p><b className="hi-num">+R$ 50 mi</b><span>em crédito contratado por João Dias, especialista em consórcio estratégico na Gaia Group, pela HS Consórcios.</span></p></div>

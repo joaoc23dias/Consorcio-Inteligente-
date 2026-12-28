@@ -47,7 +47,7 @@ export default function SimuladorInteligente() {
       <section className="pi-topo" aria-labelledby="pi-t1">
         <div className="pi-grade">
           <div>
-            <nav className="ci-migalha" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span>Simulador</span></nav>
+            <nav className="ci-migalha" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">Simulador</span></nav>
             <h1 id="pi-t1" className="hi-h1">{C.h1}</h1>
             <p className="ci-lead">{C.lead}</p>
             <div className="pi-ctrl">

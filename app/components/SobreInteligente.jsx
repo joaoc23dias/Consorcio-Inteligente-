@@ -70,7 +70,7 @@ export default function SobreInteligente() {
       <section className="pi-topo ps-topo" aria-labelledby="ps-t1">
         <div className="pi-grade ps-topo-grade">
           <div>
-            <nav className="ci-migalha" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span>Sobre</span></nav>
+            <nav className="ci-migalha" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">Sobre</span></nav>
             <h1 id="ps-t1" className="hi-h1 ps-h1">{C.h1}</h1>
             <p className="ci-lead">{C.lead}</p>
             <p className="ps-agenda">{C.agenda}</p>

@@ -1064,7 +1064,7 @@ summary::after { color: var(--green); }
 .rx-rod { position: absolute; bottom: 9mm; left: 20mm; right: 20mm; display: flex; justify-content: space-between; font-size: 7.6pt; color: var(--rx-mut); }
 .rx-cap { font-size: 8.6pt; font-weight: 650; color: var(--rx-gold); }
 .rx-capa { background: radial-gradient(130% 90% at 70% 35%, #1B4334 0%, #0B231D 55%, #0B1B15 100%); color: #F2EEE6; }
-.rx-capa .rx-cab, .rx-capa .rx-rod { color: #8FA39A; }
+.rx-capa .rx-cab, .rx-capa .rx-rod { color: #9BAFA6; }
 .rx-selo { position: absolute; right: 20mm; top: 20mm; width: 44mm; height: 44mm; }
 .rx-topo { position: absolute; left: 20mm; right: 70mm; top: 30mm; }
 .rx-k { margin: 0 0 3mm; font-size: 9pt; font-weight: 600; color: var(--rx-goldl); }
@@ -1076,7 +1076,7 @@ summary::after { color: var(--green); }
 .rx-expl { font-size: 11pt; color: #C3D7D0; max-width: 140mm; }
 .rx-trio { display: grid; grid-template-columns: repeat(3, 1fr); margin: 7mm 0 6mm; border-top: 1px solid #2E5A4C; border-bottom: 1px solid #2E5A4C; }
 .rx-trio div { padding: 4mm 0; }
-.rx-trio span { display: block; font-size: 8.4pt; color: #8FA39A; }
+.rx-trio span { display: block; font-size: 8.4pt; color: #9BAFA6; }
 .rx-trio b { font-size: 14pt; font-weight: 650; color: #F2EEE6; }
 .rx .rx-segredo { max-width: none; padding: 4.5mm 5mm; font-size: 9.6pt; color: #C9E6DB; background: rgba(205,166,98,.08); border: 1px solid rgba(205,166,98,.22); border-radius: 2.5mm; }
 .rx-segredo b { color: #F2EEE6; }
@@ -1094,7 +1094,7 @@ summary::after { color: var(--green); }
 .rx-bloco p { margin: 0; }
 .rx-fonte { font-size: 7.8pt; color: var(--rx-mut); }
 .rx-conversa { background: var(--rx-navy); color: #E8E3D8; }
-.rx-conversa .rx-cab, .rx-conversa .rx-rod { color: #8FA39A; }
+.rx-conversa .rx-cab, .rx-conversa .rx-rod { color: #9BAFA6; }
 .rx-conversa h2 { color: #F7F3EA; }
 .rx-lead { font-size: 11.6pt; color: #B9D0C8; }
 .rx-qs { margin-top: 6mm; }
@@ -1968,3 +1968,5 @@ html { scroll-padding-top: 84px; scroll-padding-bottom: 100px; }
   .rx .rx-linha { flex-direction: column; gap: 10px; margin-top: 18px; }
   .rx .rx-legal { margin-top: 20px; }
 }
+/* Foco visível sobre verde e sobre os botões do Raio-X. */
+.rx a:focus-visible,.rx button:focus-visible{outline-color:#CDA662}

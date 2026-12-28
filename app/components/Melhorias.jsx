@@ -54,5 +54,5 @@ export default function Melhorias() {
     };
   }, []);
   // O link do Raio-X leva o primeiro nome e as respostas: não vai para a medição.
-  return <Analytics beforeSend={(e) => { const u = new URL(e.url); u.searchParams.delete('d'); return { ...e, url: u.toString() }; }} />;
+  return <Analytics beforeSend={(e) => { const u = new URL(e.url); u.searchParams.delete('d'); if (u.hash.startsWith('#d=')) u.hash = ''; return { ...e, url: u.toString() }; }} />;
 }

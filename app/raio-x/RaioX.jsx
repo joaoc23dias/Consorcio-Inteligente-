@@ -1,4 +1,5 @@
 'use client';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { calcula, perfil, jogadas, brl, decodifica, FAIXA, PERGUNTAS } from '../raiox';
 import { WHATSAPP } from '../content';
@@ -10,8 +11,17 @@ const nomeLimpo = (v) => (Array.from(v.trim().split(/\s+/)[0] || '').filter((ch)
 
 export default function RaioX() {
   const sp = useSearchParams();
+  // Os dados vêm depois do #, que não é enviado ao servidor; ?d= vale para links antigos.
+  const [codigo, setCodigo] = useState(null);
+  useEffect(() => {
+    const ler = () => setCodigo(new URLSearchParams(window.location.hash.slice(1)).get('d') || sp.get('d') || '');
+    ler();
+    window.addEventListener('hashchange', ler);
+    return () => window.removeEventListener('hashchange', ler);
+  }, [sp]);
+  if (codigo === null) return null;
   let d = null;
-  try { d = decodifica(sp.get('d') || ''); } catch { d = null; }
+  try { d = decodifica(codigo); } catch { d = null; }
   // O link é editável por qualquer pessoa: só aceitamos respostas que o questionário oferece.
   const valido = d && d.r && PERGUNTAS.every((p) => p.op.some(([v]) => v === d.r[p.id])) && typeof d.serie === 'string' && /^\d{5}$/.test(d.serie);
   if (!valido) return <main className="rx-vazio"><p><b>João Dias · Consórcio Inteligente</b></p><p>Este Raio-X não foi encontrado. <a href="/#estrategia">Faça o seu Raio-X na página inicial.</a></p></main>;

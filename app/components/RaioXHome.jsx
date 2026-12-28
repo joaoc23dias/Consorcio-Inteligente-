@@ -21,7 +21,11 @@ export default function RaioXHome() {
   const q = PERGUNTAS[passo];
   const rot = (id) => { const p = PERGUNTAS.find((x) => x.id === id); return (p.op.find(([v]) => v === r[id]) || [, ''])[1]; };
 
+  const ultimaResposta = useRef(0);
   const escolhe = (v) => {
+    // Toque duplo não responde duas perguntas de uma vez.
+    if (Date.now() - ultimaResposta.current < 400) return;
+    ultimaResposta.current = Date.now();
     const novo = { ...r, [q.id]: v };
     setR(novo); setPasso(passo + 1); track('raiox_resposta', { p: q.id, v });
     if (passo + 1 >= PERGUNTAS.length) track('raiox_fim', {});
@@ -31,7 +35,7 @@ export default function RaioXHome() {
   if (fim) {
     const k = calcula(r); const [pNome, pTxt] = perfil(r);
     const serie = serieRef.current;
-    const link = `/raio-x?d=${codifica({ r, nome: nome.trim() || 'você', serie })}`;
+    const link = `/raio-x#d=${codifica({ r, nome: nome.trim() || 'você', serie })}`;
     res = { k, pNome, pTxt, link };
   }
 
@@ -55,7 +59,7 @@ export default function RaioXHome() {
             </fieldset>
           )}
           {res && (
-            <div className="rxh-res" role="status">
+            <div className="rxh-res">
               <h3 ref={foco} tabIndex={-1}>{res.pNome}</h3>
               <p>{res.pTxt} {C.pronto}</p>
               <dl>

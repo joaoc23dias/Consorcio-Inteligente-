@@ -95,9 +95,9 @@ export async function POST(req) {
     recebidoEm: new Date().toISOString(),
   };
 
-  const zapOk = lead.whatsapp.length >= 12 && lead.whatsapp.length <= 13;
+  const zapOk = /^55[1-9][1-9](9\d{8}|[2-8]\d{7})$/.test(lead.whatsapp);
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email);
-  if (!lead.nome || !(zapOk || emailOk) || !lead.consentimento) {
+  if (!lead.nome || /https?:|www\./i.test(lead.nome) || !(zapOk || emailOk) || !lead.consentimento) {
     return Response.json({ ok: false, erro: 'dados' }, { status: 422 });
   }
 

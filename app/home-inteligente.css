@@ -215,3 +215,7 @@
 .hi .controles .grupo{align-content:flex-start;align-items:flex-start}
 @media (max-width:860px){.hi .fixo:not(.hi-on){visibility:hidden}}
 @media (max-width:980px){.hi .palco{height:28vh}.hi .disco{width:min(58vw,23vh)}.hi .passo{min-height:36vh}}
+/* Reserva o espaço do que o JavaScript preenche. */
+.hi #pagamentos,.hi #cenarios{min-height:52px}
+.hi #v-credito-n{display:block;min-height:20px}
+@media (max-width:980px){.hi #previa{min-height:66px}}

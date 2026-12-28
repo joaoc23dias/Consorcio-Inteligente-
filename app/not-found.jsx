@@ -4,7 +4,7 @@ export const metadata = { title: 'Página não encontrada | João Dias · Consó
 
 export default function NaoEncontrada() {
   return (
-    <main id="conteudo" style={{ background: '#0F2C24', color: '#F3EFE6', padding: 'clamp(72px,10vw,140px) clamp(20px,4vw,56px)', minHeight: '60vh' }}>
+    <main id="conteudo" className="on-green" style={{ background: '#0F2C24', color: '#F3EFE6', padding: 'clamp(72px,10vw,140px) clamp(20px,4vw,56px)', minHeight: '60vh' }}>
       <div style={{ maxWidth: 760, margin: '0 auto' }}>
         <h1 style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontWeight: 400, fontSize: 'clamp(40px,5vw,64px)', lineHeight: 1.02, margin: 0 }}>Esta página não existe mais.</h1>
         <p style={{ fontSize: 17, lineHeight: 1.65, color: '#C9D3CE', margin: '20px 0 32px', maxWidth: '46ch' }}>O endereço pode ter mudado. Comece pelo simulador ou fale direto comigo no WhatsApp.</p>
