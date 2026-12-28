@@ -111,3 +111,16 @@
 }
 @media (prefers-reduced-motion:reduce){.hi .ci-veredito.hi-on>div>*{animation:none}}
 @media (max-width:420px){.hi .ci-perg .seg button{font-size:12.5px;padding:4px 3px}}
+.hi .rr{margin-top:16px;border:1px solid color-mix(in srgb,currentColor 24%,transparent);border-radius:12px;padding:0 16px;text-align:left}
+.hi .rr summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:14px}
+.hi .rr summary::after{content:"+";margin-left:auto;padding-left:12px;font-size:20px}
+.hi .rr[open] summary::after{content:"\2212"}
+.hi .rr form{display:grid;gap:8px;padding-bottom:16px;font-size:14px}
+.hi .rr input[type=text],.hi .rr input[type=tel]{min-height:48px;width:100%;box-sizing:border-box;border-radius:10px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:transparent;color:inherit;font:inherit;font-size:16px;padding:0 12px}
+.hi .rr .rr-ok{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5}
+.hi .rr .rr-ok input{width:20px;height:20px;flex:none}
+.hi .rr a{color:inherit;text-decoration:underline}
+.hi .rr button{min-height:48px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.hi .rr p{margin:0;font-size:14px;line-height:1.5}
+.hi .rr .rr-erro{font-weight:600}
+.hi .rr .rr-isca{position:absolute;left:-9999px}

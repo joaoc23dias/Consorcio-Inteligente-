@@ -8,6 +8,7 @@ import { WHATSAPP, TABELA_HS, PRAZO_ALT, NOTA_PRAZO } from '../content';
 import { totalConsorcio } from '../raiox';
 import { SIM as C } from './paginasCopy';
 import LinhaBem from './LinhaBem';
+import RegistroRapido from './RegistroRapido';
 
 const brl0 = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 const brl2 = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -90,6 +91,7 @@ export default function SimuladorInteligente() {
               <a className="ci-link claro" href={wa(msg)} target="_blank" rel="noopener noreferrer" onClick={() => track('simulacao_whatsapp', { tipo, credito })}>{C.cta2}</a>
             </div>
             <p className="ci-micro">{C.nota}</p>
+            <RegistroRapido origem="simulador" objetivo={tipo === 'imovel' ? 'Imóvel' : 'Veículo'} resumo={`Simulador: carta de ${brl0(credito)}, ${prazo} meses, ${meia ? '½ parcela' : 'parcela cheia'} de ${brl2(antes)}.`} />
           </div>
         </div>
       </section>

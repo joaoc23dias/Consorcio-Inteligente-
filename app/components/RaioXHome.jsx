@@ -7,6 +7,7 @@ import './../paginas-inteligente.css';
 import { WHATSAPP } from '../content';
 import { PERGUNTAS, calcula, perfil, brl, codifica, FAIXA } from '../raiox';
 import { RX as C } from './paginasCopy';
+import RegistroRapido from './RegistroRapido';
 
 const wa = (t) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 
@@ -74,6 +75,7 @@ export default function RaioXHome() {
                 <a className="ci-link" href={res.link} target="_blank" rel="noopener" onClick={() => track('raiox_abrir', {})}>{C.abrir}</a>
               </div>
               <p className="ci-micro rxh-nota">{C.nota}{r.obj === 'renda' ? ' Renda do bem não garantida.' : ''}</p>
+              <RegistroRapido origem="raio-x" objetivo={rot('obj')} nomeInicial={nome} resumo={`Raio-X ${res.pNome}: carta de ${brl(res.k.c[0])}, parcela de ${brl(res.k.c[1], true)}, ${res.k.c[3]} meses.`} />
             </div>
           )}
         </div>

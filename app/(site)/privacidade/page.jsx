@@ -26,9 +26,9 @@ export default function Privacidade() {
             <h2>Quais dados coletamos</h2>
             <ul>
               <li>Os que você informa nos formulários: nome, WhatsApp, cidade, objetivo e horário preferido para contato.</li>
-              <li>As respostas do Raio-X Patrimonial, do simulador e das perguntas da página de cartas, quando você decide enviá-las pelo WhatsApp.</li>
+              <li>As respostas do Raio-X Patrimonial, do simulador e das perguntas da página de cartas, quando você decide enviá-las pelo WhatsApp ou deixar o seu contato.</li>
               <li>A página de onde o contato foi enviado e, se houver, a campanha de origem (parâmetros UTM).</li>
-              <li>Os valores que você escolhe no simulador, quando decide enviá-los pelo WhatsApp.</li>
+              <li>Os valores que você escolhe no simulador, quando decide enviá-los pelo WhatsApp ou deixar o seu contato.</li>
               <li>As opções em que você clica no Raio-X, no simulador e na página de cartas, registrados para medir o uso do site, sem o seu nome ou telefone.</li>
               <li>Dados de navegação anônimos e agregados, para medir o uso do site (páginas vistas e cliques), sem cookies de publicidade.</li>
             </ul>

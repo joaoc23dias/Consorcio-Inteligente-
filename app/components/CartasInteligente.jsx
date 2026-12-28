@@ -5,6 +5,7 @@ import './../home-inteligente.css';
 import './../cartas-inteligente.css';
 import { WHATSAPP } from '../content';
 import { COPY as C } from './cartasCopy';
+import RegistroRapido from './RegistroRapido';
 
 const wa = (t) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const fill = (t, v) => t.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
@@ -48,6 +49,7 @@ function Comprar() {
         </div>
       ))}
       <Veredito v={v} faltam={4 - n} />
+      {v && <RegistroRapido origem="cartas-compra" objetivo="Comprar carta contemplada" resumo={`Cartas, compra: ${['bem', 'entrada', 'renda', 'prazo'].filter((k) => r[k]).map((k) => `${k} ${rotulo(k)}`).join(', ')}.`} />}
     </div>
   );
 }
@@ -81,6 +83,7 @@ function Vender() {
           <input inputMode="numeric" placeholder={q.pagas.ph} value={r.pagas} onChange={(e) => set('pagas')(e.target.value.replace(/\D/g, ''))} /></label>
       </div>
       <Veredito v={v} faltam={r.cont ? 0 : 1} />
+      {v && <RegistroRapido origem="cartas-venda" objetivo="Vender carta contemplada" resumo={`Cartas, venda: ${dados.bem}, contemplada ${r.cont === 'sim' ? 'sim' : 'não'}, crédito ${dados.credito}, parcelas pagas ${dados.pagas}.`} />}
     </div>
   );
 }
