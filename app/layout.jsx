@@ -7,7 +7,7 @@ import { Analytics } from '@vercel/analytics/react';
 import Melhorias from './components/Melhorias';
 import { ESCRITORIOS, WHATSAPP, GAIA, OG_BASE } from './content';
 
-const SITE_URL = 'https://www.consorciointeligente.com.br';
+const SITE_URL = 'https://consorcio-inteligente.vercel.app';
 
 export const metadata = {
   formatDetection: { telephone: false, date: false, address: false, email: false },
