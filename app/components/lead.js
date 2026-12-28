@@ -1,5 +1,5 @@
 // Envia o lead para /api/lead de um jeito que sobrevive à troca de aba:
-// sendBeacon quando existe, senão fetch com keepalive. Não espera resposta,
+// fetch com keepalive. Não espera resposta,
 // para o WhatsApp abrir no mesmo clique.
 const CHAVE_UTM = 'ci_utm';
 
@@ -18,9 +18,7 @@ function utmSalva() {
 
 export function enviaLead(dados) {
   const corpo = JSON.stringify({ ...dados, pagina: window.location.pathname, utm: utmSalva() });
-  try {
-    if (navigator.sendBeacon && navigator.sendBeacon('/api/lead', new Blob([corpo], { type: 'application/json' }))) return;
-  } catch { /* segue para o fetch */ }
+  // Só o fetch leva a verificação anti-robô (sendBeacon não leva); keepalive mantém o envio se a aba mudar.
   fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: corpo, keepalive: true }).catch(() => {});
 }
 

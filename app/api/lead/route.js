@@ -4,6 +4,8 @@
 //   LEAD_WEBHOOK_URL (e LEAD_WEBHOOK_TOKEN, opcional) -> CRM, ex.: ConsórcioGo
 // Todo lead também fica registrado nos logs da Vercel, para reenvio manual.
 
+import { checkBotId } from 'botid/server';
+
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
@@ -113,6 +115,14 @@ export async function POST(req) {
   }
 
   // Sem dados pessoais no log de rotina; o lead completo só é registrado se a entrega falhar.
+  // Robô não vira lead. Se a própria verificação falhar, o lead passa. O barrado fica no log para conferência.
+  let robo = false;
+  try { robo = (await checkBotId()).isBot; } catch (e) { console.error('BOTID_FALHA', e?.message); }
+  if (robo) {
+    console.warn('LEAD_ROBO', JSON.stringify(lead));
+    return Response.json({ ok: false, erro: 'robo' }, { status: 403 });
+  }
+
   console.log('LEAD', lead.origem, lead.recebidoEm);
 
   const resultados = await Promise.allSettled([avisaWhatsApp(lead), enviaWebhook(lead)]);
