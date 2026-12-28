@@ -83,6 +83,10 @@ export const TABELA_HS = {
   ],
 };
 
+// Segundo prazo do imóvel a partir de R$ 1 milhão (simulador público da HS, 28/12/2026).
+// crédito: [aporte integral, meio aporte] em 240 meses; taxa de administração + fundo de reserva = 24%.
+export const PRAZO_240 = { 1000000: [5166, 2583], 1200000: [6199.2, 3099.6], 1500000: [7749, 3874.5] };
+
 // Dados institucionais (preencher antes de publicar)
 export const GAIA = {
   razaoSocial: 'GAIAGROUP LTDA',

@@ -4,7 +4,7 @@ import { track } from '@vercel/analytics';
 import './../home-inteligente.css';
 import './../cartas-inteligente.css';
 import './../paginas-inteligente.css';
-import { WHATSAPP, TABELA_HS } from '../content';
+import { WHATSAPP, TABELA_HS, PRAZO_240 } from '../content';
 import { totalConsorcio } from '../raiox';
 import { SIM as C } from './paginasCopy';
 import LinhaBem from './LinhaBem';
@@ -23,9 +23,13 @@ export default function SimuladorInteligente() {
   const [tipo, setTipo] = useState('imovel');
   const [idx, setIdx] = useState(6);
   const [meia, setMeia] = useState(true);
+  const [longo, setLongo] = useState(false);
   const tab = TABELA_HS[tipo];
   const i = Math.min(idx, tab.length - 1);
-  const [credito, integral, metade, prazo] = tab[i];
+  const [credito, integral220, metade220, prazo220] = tab[i];
+  const alt = tipo === 'imovel' ? PRAZO_240[credito] : null;
+  const usa240 = Boolean(alt && longo);
+  const [integral, metade, prazo] = usa240 ? [alt[0], alt[1], 240] : [integral220, metade220, prazo220];
 
   const conta = useMemo(() => {
     const f = FIN[tipo];
@@ -38,7 +42,7 @@ export default function SimuladorInteligente() {
 
   const max = Math.max(conta.finTotal, conta.consTotal);
   const antes = meia ? metade : integral;
-  const linkDiag = `/?bem=${tipo}&credito=${credito}&${meia ? 'meia' : 'cheia'}=1#diagnostico`;
+  const linkDiag = `/?bem=${tipo}&credito=${credito}&${meia ? 'meia' : 'cheia'}=1${usa240 ? '&prazo=240' : ''}#diagnostico`;
   const msg = fill(C.msg, { bem: tipo === 'imovel' ? 'imóvel' : 'veículo', credito: brl0(credito), prazo, parcela: brl2(antes), forma: meia ? '½ parcela' : 'parcela cheia' });
   const escolher = (t) => { setTipo(t); setIdx(t === 'imovel' ? 6 : 6); track('sim_bem', { t }); };
 
@@ -58,6 +62,9 @@ export default function SimuladorInteligente() {
                   <output htmlFor="pi-valor" className="hi-num">{mil(credito)}</output></div>
                 <div className="pi-marcas" aria-hidden="true"><span>{mil(tab[0][0])}</span><span>{mil(tab[tab.length - 1][0])}</span></div>
                 <p className="pi-mini" aria-hidden="true">{meia ? C.meia : C.cheia}: <b>{brl2(antes)}</b> por mês</p></div>
+              {alt && <div role="group" aria-labelledby="pi-r-prazo"><span className="rotulo" id="pi-r-prazo">Prazo do plano</span>
+                <div className="seg">{[[false, `${prazo220} meses`], [true, '240 meses']].map(([v, t]) => <button key={t} type="button" aria-pressed={longo === v} onClick={() => setLongo(v)}>{t}</button>)}</div>
+                <p className="ci-hint">Em 240 meses a parcela é menor e o total é maior: taxa de administração e fundo de reserva somam 24%, contra 23% em {prazo220} meses.</p></div>}
               <div role="group" aria-labelledby="pi-r-pag"><span className="rotulo" id="pi-r-pag">{C.lPag}</span>
                 <div className="seg">{[[true, C.meia], [false, C.cheia]].map(([v, t]) => <button key={String(v)} type="button" aria-pressed={meia === v} onClick={() => setMeia(v)}>{t}</button>)}</div><p className="ci-hint">{meia ? C.hintMeia : C.hintCheia}</p></div>
             </div>
@@ -76,7 +83,7 @@ export default function SimuladorInteligente() {
               <p className="pi-comp-nota">{C.compAviso}</p>
               <div className="pi-barra"><span className="pi-b-nome">{C.compCons}</span><i style={{ '--w': `${(conta.consTotal / max) * 100}%` }} className="pi-b-cons" /><b className="hi-num">{brl0(conta.consTotal)}</b></div>
               <div className="pi-barra"><span className="pi-b-nome">{C.compFin}</span><i style={{ '--w': `${(conta.finTotal / max) * 100}%` }} className="pi-b-fin" /><b className="hi-num">{brl0(conta.finTotal)}</b></div>
-              <p className="pi-comp-nota">{fill(tipo === 'imovel' ? C.compNotaImovel : C.compNotaVeiculo, { entrada: brl0(conta.entrada), pf: brl2(conta.pf), meses: conta.meses })}</p>
+              <p className="pi-comp-nota">{fill(tipo === 'imovel' ? (usa240 ? C.compNotaImovel.replace('taxa de administração de 22% e fundo de reserva de 1%', 'taxa de administração e fundo de reserva somando 24%') : C.compNotaImovel) : C.compNotaVeiculo, { entrada: brl0(conta.entrada), pf: brl2(conta.pf), meses: conta.meses })}</p>
             </div>
             <div className="ci-acoes">
               <a className="bt bt-ouro" href={linkDiag} onClick={() => track('simulacao_diagnostico', { tipo, credito })}>{C.cta}</a>
