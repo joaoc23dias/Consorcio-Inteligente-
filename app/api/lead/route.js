@@ -54,13 +54,25 @@ async function avisaWhatsApp(l) {
   return 'whatsapp';
 }
 
+// Texto começando com = + - @ pode virar fórmula numa planilha: entra como texto.
+const semFormula = (v) => {
+  if (typeof v === 'string') return /^[=+\-@]/.test(v) ? `'${v}` : v;
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [semFormula(k), semFormula(x)]));
+  return v;
+};
+
 async function enviaWebhook(l) {
   const url = process.env.LEAD_WEBHOOK_URL;
   if (!url) return null;
   const headers = { 'Content-Type': 'application/json' };
   if (process.env.LEAD_WEBHOOK_TOKEN) headers.Authorization = `Bearer ${process.env.LEAD_WEBHOOK_TOKEN}`;
-  const r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(l), signal: AbortSignal.timeout(8000) });
-  if (!r.ok) throw new Error(`Webhook ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  const r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(semFormula(l)), signal: AbortSignal.timeout(8000) });
+  const corpo = await r.text();
+  // O Apps Script devolve página de erro com status 200: isso não é entrega.
+  const paginaDeErro = /text\/html/i.test(r.headers.get('content-type') || '') || /^\s*</.test(corpo);
+  let recusou = false;
+  try { recusou = JSON.parse(corpo)?.ok === false; } catch {}
+  if (!r.ok || paginaDeErro || recusou) throw new Error(`Webhook ${r.status}: ${corpo.slice(0, 200)}`);
   return 'webhook';
 }
 
