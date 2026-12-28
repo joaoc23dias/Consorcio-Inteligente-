@@ -27,7 +27,10 @@ export default function RaioX() {
   if (!valido) return <main className="rx-vazio"><p><b>João Dias · Consórcio Inteligente</b></p><p>Este Raio-X não foi encontrado. <a href="/#estrategia">Faça o seu Raio-X na página inicial.</a></p></main>;
 
   const { r, serie } = d;
-  const nome = typeof d.nome === 'string' && d.nome !== 'você' ? nomeLimpo(d.nome) : '';
+  // O nome nunca vem do link, só do navegador de quem fez o questionário.
+  let guardado = '';
+  try { guardado = window.localStorage.getItem(`rx-nome-${serie}`) || ''; } catch { guardado = ''; }
+  const nome = nomeLimpo(guardado);
   const titulo = nome ? `Raio-X Patrimonial de ${nome}` : 'Seu Raio-X Patrimonial';
   const k = calcula(r);
   const [pNome, pTxt] = perfil(r);

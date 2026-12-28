@@ -35,7 +35,9 @@ export default function RaioXHome() {
   if (fim) {
     const k = calcula(r); const [pNome, pTxt] = perfil(r);
     const serie = serieRef.current;
-    const link = `/raio-x#d=${codifica({ r, nome: nome.trim() || 'você', serie })}`;
+    // O nome fica só neste navegador: se fosse no link, qualquer pessoa poderia montar um com o nome de outra.
+    try { window.localStorage.setItem(`rx-nome-${serie}`, nome.trim()); } catch { /* sem armazenamento, o Raio-X sai sem nome */ }
+    const link = `/raio-x#d=${codifica({ r, serie })}`;
     res = { k, pNome, pTxt, link };
   }
 
