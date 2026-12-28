@@ -156,7 +156,7 @@ function Transferencia() {
         <ol className="passos" ref={lista}>
           {C.trans.steps.map((s, i) => (
             <li key={s.h3} className={`passo${etapa === i ? ' hi-on' : ''}`} data-i={i}>
-              <small>{s.label}</small><h3>{s.h3}</h3><p>{s.p}</p>
+              <h3>{s.h3}</h3><p>{s.p}</p>
             </li>
           ))}
         </ol>
@@ -172,13 +172,13 @@ function Video() {
   const box = useRef(null);
   const tocar = () => {
     const v = box.current.querySelector('video');
-    box.current.classList.add('tocando'); v.controls = true; v.play(); v.focus(); track('cartas_video', {});
+    box.current.classList.add('tocando'); v.controls = true; v.onended = () => { box.current.classList.remove('tocando'); v.controls = false; }; v.play(); v.focus(); track('cartas_video', {});
   };
   return (
     <div className="vbox" ref={box}>
       <video src="/casos/caso-paulo-investidor.mp4" poster="/casos/caso-paulo-investidor.jpg" playsInline preload="none" aria-label="Depoimento de Paulo, investidor" />
       <button type="button" className="vplay" onClick={tocar} aria-label="Assistir ao depoimento do Paulo, 37 segundos">
-        <span className="circ"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" /></svg></span><span>Assistir · 0:37</span>
+        <span className="circ"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" /></svg></span><span className="dur">0:37</span><span className="vtit" aria-hidden="true">Paulo começou com uma carta para entender. Hoje tem 15.</span>
       </button>
     </div>
   );

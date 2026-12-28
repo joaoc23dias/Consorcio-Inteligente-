@@ -21,7 +21,7 @@ export default function BarraMobile() {
   }, []);
 
   const cartas = caminho === '/cartas-contempladas';
-  const msg = cartas ? 'Olá, João. Vim pela página de cartas contempladas e quero uma cotação.' : 'Olá, João! Vi o seu site e quero conversar sobre um diagnóstico patrimonial.';
+  const msg = cartas ? 'Olá, João. Vim pela página de cartas contempladas e quero uma cotação.' : 'Olá, João. Vi o seu site e quero conversar sobre um diagnóstico patrimonial.';
   // Na home, o simulador tem a própria barra de WhatsApp com o plano montado.
   if (caminho === '/') return null;
   return (

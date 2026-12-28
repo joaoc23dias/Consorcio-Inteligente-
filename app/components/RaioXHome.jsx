@@ -16,7 +16,12 @@ export default function RaioXHome() {
   const [nome, setNome] = useState('');
   const foco = useRef(null);
   const serieRef = useRef(String(Date.now()).slice(-5));
-  useEffect(() => { if (passo >= 0) foco.current?.focus({ preventScroll: true }); }, [passo]);
+  useEffect(() => {
+    if (passo < 0 || !foco.current) return;
+    foco.current.focus({ preventScroll: true });
+    const bloco = foco.current.closest('fieldset,.rxh-res');
+    if (bloco && bloco.getBoundingClientRect().bottom > innerHeight - 24) bloco.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, [passo]);
   const fim = passo >= PERGUNTAS.length;
   const q = PERGUNTAS[passo];
   const rot = (id) => { const p = PERGUNTAS.find((x) => x.id === id); return (p.op.find(([v]) => v === r[id]) || [, ''])[1]; };

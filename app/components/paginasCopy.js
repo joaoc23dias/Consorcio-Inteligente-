@@ -4,21 +4,21 @@ const BC = 'https://olinda.bcb.gov.br/olinda/servico/Instituicoes_em_funcionamen
 const RA = 'https://www.reclameaqui.com.br/empresa/hs-consorcios/';
 
 export const SIM = {
-  h1: 'A conta completa da sua carta, do primeiro mês ao último.',
-  lead: 'Escolha o bem, o valor da carta e como quer pagar. A conta mostra a parcela antes e depois da contemplação, a renda que a HS pede e o custo ao lado do financiamento, tudo pela tabela HS.',
+  h1: 'A conta da sua carta, do primeiro mês ao último.',
+  lead: 'Escolha o bem, o valor da carta e a forma de pagar. Você vê a parcela antes e depois da contemplação, a renda que a HS pede para liberar o crédito e o custo total ao lado do financiamento. Os valores são da tabela HS.',
   lBem: 'O que você quer conquistar?', lValor: 'Valor da carta de crédito', lPag: 'Como você quer pagar até a contemplação?',
   meia: '½ parcela', cheia: 'Parcela cheia', tabela: 'Tabela HS',
   hintMeia: 'Metade da parcela até a contemplação. Depois, a diferença é diluída nas parcelas restantes ou abatida do crédito.',
   hintCheia: 'A mesma parcela do primeiro ao último mês, sem diferença para acertar depois.',
   rAntes: 'Até a contemplação', rAntesMeia: 'por mês, ½ parcela', rAntesCheia: 'por mês, parcela cheia',
-  rDepois: 'Depois da contemplação', rDepoisMeia: 'por mês, a partir da parcela cheia, com a diferença da ½ parcela diluída nas restantes', rDepoisCheia: 'por mês, a mesma parcela',
+  rDepois: 'Depois da contemplação', rDepoisMeia: 'a partir deste valor por mês: a parcela cheia mais a diferença da ½ parcela, diluída nos meses restantes', rDepoisCheia: 'por mês, a mesma parcela',
   rRenda: 'Renda mínima para liberar o crédito', rRendaNota: 'A HS libera o crédito com renda de pelo menos 3 vezes a parcela, e a do cônjuge pode somar.',
-  compTitulo: 'Na carta de {credito}, o financiamento custa {diferenca} a mais em valor nominal, antes do reajuste anual do consórcio.',
+  compTitulo: 'Carta de {credito}: {consTotal} no consórcio em {prazo} meses e {finTotal} no financiamento em {meses} meses, em valores nominais, antes do reajuste anual do consórcio.',
   compNeutro: 'Carta de {credito}: o custo total ao lado do financiamento.',
   compCons: 'Consórcio', compFin: 'Financiamento',
   compNotaImovel: 'Financiamento: Caixa, SBPE, 12,05% ao ano + TR, média de setembro de 2026 (Banco Central). Tabela Price, {meses} meses, entrada de 20% ({entrada}) e prestação de {pf}, num bem com o mesmo valor da carta. O total soma entrada, amortização e juros; TR, seguros e tarifas ficam de fora, então o custo real é maior. Consórcio: tabela HS, taxa de administração de 22% e fundo de reserva de 1%, sem o reajuste anual; com ele, o total do consórcio sobe.',
   compNotaVeiculo: 'Financiamento: média de mercado de 26,42% ao ano, agosto de 2026 (Banco Central, série 20749), Tabela Price, {meses} meses, entrada de 20% ({entrada}) e prestação de {pf}; seguros e tarifas ficam de fora. Consórcio: tabela HS, com taxa de administração e fundo de reserva já na parcela, sem o reajuste anual, que pesa mais em prazos de 100 a 140 meses.',
-  cta: 'Levar esta conta para o diagnóstico', cta2: 'Mandar esta conta no WhatsApp',
+  cta: 'Agendar meu diagnóstico com esta conta', cta2: 'Enviar esta conta pelo WhatsApp',
   nota: 'Consórcio estratégico pela HS Consórcios. Contemplação pela Loteria Federal ou por lance, sem data garantida. Valores da tabela HS, sujeitos a reajuste anual e à análise de crédito.',
   msg: 'Olá, João. Fiz a conta no simulador: carta de {credito} para {bem}, {prazo} meses, {forma} de {parcela} até a contemplação. Quero ver a estratégia de lance para o meu caso.',
   mostraH2: 'O que a conta não mostra.',
@@ -28,7 +28,7 @@ export const SIM = {
     { k: 'Seguro e fundo', t: 'O fundo de reserva já está na parcela da tabela, e o seguro obrigatório só começa depois da contemplação.' },
   ],
   fimH2: 'No diagnóstico, esta conta ganha a estratégia de lance do seu grupo.',
-  fimP: 'Eu refaço a conta com o seu objetivo, a sua renda e o que você tem para lance. Você sai com crédito, parcela, prazo e estratégia por escrito, sem custo. Cada mês fora do grupo é uma assembleia em que a sua cota não concorre.',
+  fimP: 'Eu refaço a conta com o seu objetivo, a sua renda e o que você tem para lance. Também mostro os lances recentes do grupo, para você ver onde a sua estratégia se encaixa. A conversa não tem custo.',
   fimCta: 'Agendar meu diagnóstico',
 };
 
@@ -36,7 +36,7 @@ export const SOBRE = {
   h1: 'Sou de Mococa e faço a conta do seu consórcio antes de você assinar qualquer coisa.',
   lead: 'Meu nome é João Dias. Há uma década trabalho nos mercados financeiro e imobiliário, somo mais de R$ 50 milhões em crédito contratado e hoje sou especialista em consórcio estratégico na Gaia Group, representante exclusiva da HS Consórcios.',
   agenda: 'Faço até 3 diagnósticos patrimoniais por dia, para que cada um tenha o tempo que precisa.',
-  cta: 'Agendar meu diagnóstico', cta2: 'Falar no WhatsApp',
+  cta: 'Agendar meu diagnóstico', cta2: 'Fale comigo no WhatsApp',
   msg: 'Olá, João. Vi a sua página no site e quero conversar sobre o meu planejamento.',
   comoH2: 'Como eu trabalho.',
   etapas: [
@@ -60,7 +60,7 @@ export const SOBRE = {
     { href: BC, t: 'HS Consórcios no Banco Central', d: 'A autorização de funcionamento, na consulta oficial.' },
   ],
   fimH2: 'Traga o seu objetivo. A conta eu faço com você.',
-  fimP: 'No diagnóstico patrimonial, sem custo, presencial ou por vídeo, você sai com crédito, parcela, prazo e estratégia de lance por escrito. Se o consórcio não fizer sentido no seu caso, você ouve isso de mim.',
+  fimP: 'Presencial ou por vídeo, sem custo. Você leva crédito, parcela e prazo por escrito e decide em casa, com calma.',
 };
 
 export const DUV = {
@@ -78,13 +78,13 @@ export const DUV = {
     { tema: 'Custos', k: 'sem juros taxa custo', q: 'Consórcio tem juros?', a: 'Não. Os custos são a taxa de administração, o fundo de reserva e o seguro, que entra depois da contemplação, todos escritos no contrato. No imóvel, a taxa de administração é de 22% e o fundo de reserva de 1%, diluídos no prazo do plano, de 180 a 220 meses conforme o crédito (tabela HS).' },
     { tema: 'Custos', k: 'meia parcela metade', q: 'O que é a ½ parcela?', a: 'É pagar metade da parcela, que vence todo dia 10, até a contemplação. Depois de contemplado, a diferença é diluída nas parcelas restantes ou abatida do crédito, e a gente define o caminho no diagnóstico.' },
     { tema: 'Custos', q: 'A parcela muda com o tempo?', a: 'Sim. Crédito e parcela são reajustados uma vez por ano, pela regra que está no contrato. Por isso os valores do simulador servem para comparar, e o contrato traz a conta completa.' },
-    { tema: 'Lance', q: 'Como funciona o lance?', a: 'Lance é um valor que você oferece na assembleia para disputar a contemplação, além da Loteria Federal. Além do sorteio, a HS tem o lance fixo de 30% e as Fidelidades de 6, 12, 18 e 24 meses, cada uma com regras próprias no regulamento. Eu escolho com você a que combina com o seu caixa e o seu prazo.' },
+    { tema: 'Lance', q: 'Como funciona o lance?', a: 'Lance é um valor que você oferece na assembleia para disputar a contemplação. Fora o sorteio pela Loteria Federal, a HS tem o lance fixo de 30% e as Fidelidades de 6, 12, 18 e 24 meses, cada uma com regras próprias no regulamento. Eu escolho com você a que combina com o seu caixa e o seu prazo.' },
     { tema: 'Lance', q: 'Preciso ter dinheiro guardado para dar lance?', a: 'Não necessariamente. No lance embutido, parte do lance sai da própria carta, e isso reduz o crédito que você recebe. Quando esse é o plano, eu dimensiono a carta para que o crédito restante ainda cubra o seu objetivo.' },
     { tema: 'Cartas contempladas', q: 'Preciso de entrada para comprar uma carta contemplada?', a: 'Sim. A entrada é paga a quem vende a cota, e o saldo você assume com a HS em parcelas até o fim do grupo, com reajuste anual. Sem esse valor, o consórcio estratégico costuma ser o caminho.' },
     { tema: 'Cartas contempladas', q: 'Posso vender a minha carta contemplada?', a: 'Pode. A Gaia Group procura o comprador e negocia por você, a advogada da Gaia revisa o contrato de cessão e a transferência só vale com aprovação da HS. A venda depende de existir comprador, sem garantia de preço ou prazo.' },
     { tema: 'Segurança', q: 'Quem administra o meu consórcio?', a: 'A HS Consórcios, do Grupo Herval, desde 1993, na relação de administradoras autorizadas pelo Banco Central (CNPJ 73.516.106). Eu atendo pela Gaia Group, representante exclusiva da HS, e a HS cuida dos grupos, das assembleias e da liberação do crédito. No Reclame Aqui, a HS tem selo "Ótimo", nota 8,8 no 1º semestre de 2026.', links: [['Ver no Banco Central', BC], ['Ver no Reclame Aqui', RA]] },
     { tema: 'Segurança', q: 'O meu dinheiro fica com a administradora?', a: 'Fica sob a gestão da HS, mas separado. Pela Lei 11.795/2008, cada grupo tem patrimônio próprio, que não se mistura com o de outros grupos nem com o da administradora.' },
-    { tema: 'Segurança', q: 'E se eu precisar parar de pagar?', a: 'Você pode sair do grupo. Pela Lei 11.795/2008, a cota cancelada continua concorrendo aos sorteios, e o valor pago volta quando ela for sorteada, com os descontos previstos no regulamento.' },
+    { tema: 'Segurança', q: 'E se eu precisar parar de pagar?', a: 'Você pode sair do grupo. Pela Lei 11.795/2008, a cota cancelada continua participando dos sorteios das assembleias, e você recebe o valor pago quando ela for sorteada, com os descontos previstos no regulamento.' },
     { tema: 'Diagnóstico', q: 'Quanto custa o diagnóstico patrimonial?', a: 'Nada. É presencial em Mococa, Ribeirão Preto ou São José do Rio Pardo, ou por vídeo, e você sai com crédito, parcela, prazo e estratégia de lance por escrito. A decisão fica para depois, com você.' },
     { tema: 'Diagnóstico', q: 'Quando o consórcio não faz sentido?', a: 'Quando você precisa do bem amanhã e não tem entrada para uma carta contemplada, quando a parcela aperta o seu mês ou quando o objetivo ainda não está claro. Nesses casos, eu digo isso no diagnóstico. E desconfie de quem promete data de contemplação.' },
   ],
@@ -102,17 +102,17 @@ export const DUV = {
 };
 
 export const RX = {
-  h2: 'Em 5 perguntas, o seu Raio-X Patrimonial aparece aqui na tela.',
+  h2: 'Quanto crédito o seu mês sustenta hoje?',
   lead: 'Você conta o que quer conquistar, quanto cabe no seu mês e o que tem para lance. O Raio-X mostra o crédito que esse mês sustenta pela tabela HS e o perfil de estratégia que combina com você.',
-  cta: 'Começar o meu Raio-X', meta: '5 perguntas · menos de 1 minuto · resultado na tela',
+  cta: 'Começar o meu Raio-X', meta: '5 perguntas em menos de 1 minuto, sem cadastro.',
   prog: 'Pergunta {n} de {t}', voltar: 'Voltar uma pergunta',
   pronto: 'Feito com as suas 5 respostas e a tabela HS.',
   rCheia: 'O crédito que o seu mês sustenta hoje', rCheiaNota: 'parcela cheia de {p}, {m} meses; renda mínima de {r} para liberar o crédito',
-  rMeiaLinha: 'Com ½ parcela, dá para chegar a uma carta de {c}: {p} por mês até a contemplação e, depois, a partir de {cheia} por mês, com renda mínima de {r}. Isso é desenhado no diagnóstico.',
+  rMeiaLinha: 'Com ½ parcela, a carta pode chegar a {c}, com {p} por mês até a contemplação. Depois, a parcela sobe para {cheia} ou mais, acima do que você disse que cabe hoje, e a renda mínima passa a {r}. Só vale se a sua renda acompanhar, e isso a gente confere no diagnóstico.',
   rMeia: 'Crédito com ½ parcela', rMeiaNota: '½ parcela de {p} até a contemplação',
   nomeL: 'Seu primeiro nome, para o Raio-X completo', nomePh: 'Opcional',
-  abrir: 'Abrir o Raio-X completo', levar: 'Levar meu Raio-X para o diagnóstico',
-  msg: 'Olá, João. Fiz o Raio-X Patrimonial no site: perfil {perfil}, crédito de {credito} com o mês {mes}. Quero levar para o diagnóstico.',
+  abrir: 'Abrir o Raio-X completo', levar: 'Enviar meu Raio-X pelo WhatsApp',
+  msg: 'Olá, João. Fiz o Raio-X Patrimonial no site ({perfil}): crédito de {credito} com o mês {mes}. Quero levar para o diagnóstico.',
   nota: 'Valores da tabela HS, sem o reajuste anual. Contemplação pela Loteria Federal ou por lance, sem data garantida.',
   ficha: 'Raio-X Patrimonial', fichaAria: 'As suas respostas', fichaN: '{n} de 5', fichaOk: 'pronto',
   campos: { obj: 'Objetivo', mes: 'No mês', tempo: 'Prazo', rec: 'Para lance', pri: 'Prioridade' },

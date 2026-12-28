@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { track } from '@vercel/analytics';
 import { WHATSAPP } from '../content';
 
-const MSG = 'Olá, João! Vi o seu site e quero conversar sobre um diagnóstico patrimonial.';
+const MSG = 'Olá, João. Vi o seu site e quero conversar sobre um diagnóstico patrimonial.';
 
 export const IconeWhats = ({ size = 26 }) => (
   <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
@@ -16,7 +16,7 @@ export default function WhatsFlutuante() {
   const caminho = usePathname();
   const [visivel, setVisivel] = useState(false);
   useEffect(() => {
-    const topo = document.querySelector('.mesa');
+    const topo = document.querySelector('.pi-painel, .ci-painel, .ps-topo, .pd-topo, .mesa');
     if (!topo) { setVisivel(true); return; }
     const io = new IntersectionObserver(([e]) => setVisivel(!e.isIntersecting));
     io.observe(topo);

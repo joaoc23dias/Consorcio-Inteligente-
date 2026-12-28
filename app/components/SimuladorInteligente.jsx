@@ -62,14 +62,14 @@ export default function SimuladorInteligente() {
           </div>
 
           <div className="pi-painel" aria-live="polite">
-            <div className="pi-bem"><LinhaBem nome={tipo === 'imovel' ? 'casa' : 'carro'} className="pi-ico" /><div><h2 className="hi-num">{tipo === 'imovel' ? 'Imóvel' : 'Veículo'} de {mil(credito)}</h2><p>{C.tabela} · {prazo} meses</p></div></div>
+            <div className="pi-bem"><LinhaBem nome={tipo === 'imovel' ? 'casa' : 'carro'} className="pi-ico" /><div><h2 className="hi-num">{tipo === 'imovel' ? 'Imóvel' : 'Veículo'} de {mil(credito)}</h2><p>{C.tabela}, {prazo} meses</p></div></div>
             <dl className="pi-leituras">
               <div className="pi-l-ouro"><dt>{C.rAntes}</dt><dd className="hi-num">{brl2(antes)}</dd><small>{meia ? C.rAntesMeia : C.rAntesCheia}</small></div>
-              <div><dt>{C.rDepois}</dt><dd className="hi-num">{meia && <span className="pi-apartir">a partir de</span>}{brl2(integral)}</dd><small>{meia ? C.rDepoisMeia : C.rDepoisCheia}</small></div>
+              <div><dt>{C.rDepois}</dt><dd className="hi-num">{brl2(integral)}</dd><small>{meia ? C.rDepoisMeia : C.rDepoisCheia}</small></div>
               <div><dt>{C.rRenda}</dt><dd className="hi-num">{brl0(integral * 3)}</dd><small>{C.rRendaNota}</small></div>
             </dl>
             <div className="pi-comp">
-              <h3>{fill(tipo === 'veiculo' || conta.dif < credito * 0.05 ? C.compNeutro : C.compTitulo, { credito: mil(credito), diferenca: brl0(conta.dif) })}</h3>
+              <h3>{fill(tipo === 'veiculo' || conta.dif < credito * 0.05 ? C.compNeutro : C.compTitulo, { credito: mil(credito), diferenca: brl0(conta.dif), consTotal: brl0(conta.consTotal), finTotal: brl0(conta.finTotal), prazo, meses: conta.meses })}</h3>
               <div className="pi-barra"><span className="pi-b-nome">{C.compCons}</span><i style={{ '--w': `${(conta.consTotal / max) * 100}%` }} className="pi-b-cons" /><b className="hi-num">{brl0(conta.consTotal)}</b></div>
               <div className="pi-barra"><span className="pi-b-nome">{C.compFin}</span><i style={{ '--w': `${(conta.finTotal / max) * 100}%` }} className="pi-b-fin" /><b className="hi-num">{brl0(conta.finTotal)}</b></div>
               <p className="pi-comp-nota">{fill(tipo === 'imovel' ? C.compNotaImovel : C.compNotaVeiculo, { entrada: brl0(conta.entrada), pf: brl2(conta.pf), meses: conta.meses })}</p>

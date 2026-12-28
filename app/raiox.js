@@ -28,7 +28,7 @@ export const VEICULO = [
   [700000, 5799.5, 2900.1, 140], [800000, 6628, 3314.4, 140],
 ];
 const FIN = {
-  imovel: { taxa: 0.1205, meses: 360, entrada: 0.2, fonte: 'Caixa, SBPE: 12,05% ao ano + TR, média de setembro de 2026 (Banco Central). TR não incluída.' },
+  imovel: { taxa: 0.1205, meses: 360, entrada: 0.2, fonte: 'Caixa, SBPE, 12,05% ao ano + TR, média de setembro de 2026 (Banco Central). TR não incluída.' },
   veiculo: { taxa: 0.2642, meses: 48, entrada: 0.2, fonte: 'Média de mercado: 26,42% ao ano, agosto de 2026 (Banco Central, série 20749).' },
 };
 // folga mensal: ponto médio de cada faixa respondida
@@ -47,10 +47,10 @@ export const brl = (v, cents = false) =>
   'R$ ' + Number(v).toLocaleString('pt-BR', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
 
 export function perfil(r) {
-  if ((r.tempo === 'ja' || r.tempo === '12m') && (r.rec === '30' || r.rec === '31' || r.pri === 'vel')) return ['O Acelerador', 'Você quer o crédito logo e tem como acelerar.'];
-  if (r.pri === 'cres' || r.obj === 'renda' || r.obj === 'empresa') return ['O Construtor de Patrimônio', 'Você pensa em patrimônio como algo que se soma, um bem depois do outro.'];
-  if (r.pri === 'custo' || r.tempo === 'plano') return ['O Estrategista', 'Você prefere decidir com calma e pagar menos no total.'];
-  return ['O Guardião', 'Para você, segurança vem antes de qualquer pressa.'];
+  if ((r.tempo === 'ja' || r.tempo === '12m') && (r.rec === '30' || r.rec === '31' || r.pri === 'vel')) return ['Prioridade: velocidade', 'Você quer o crédito logo. No consórcio, quem define a velocidade é o lance, e o seu plano começa por ele.'];
+  if (r.pri === 'cres' || r.obj === 'renda' || r.obj === 'empresa') return ['Prioridade: somar patrimônio', 'Você pensa em um bem depois do outro. O plano olha para a carta de hoje e para a próxima.'];
+  if (r.pri === 'custo' || r.tempo === 'plano') return ['Prioridade: menor custo total', 'Você prefere decidir com calma e pagar menos no total.'];
+  return ['Prioridade: orçamento seguro', 'Para você, a parcela precisa caber com folga antes de qualquer pressa.'];
 }
 
 export function calcula(r) {
@@ -83,10 +83,10 @@ export function jogadas(r, k) {
     b.push(['Alavancagem estratégica, sem capital próprio', 'Mesmo sem recursos guardados, dá para disputar o lance usando até 30% da própria carta. Por isso a carta é dimensionada para que os 70% que ficam cubram o que você quer conquistar.']);
   }
   if (j && j[0] !== c[0]) {
-    b.push(['A jogada para o seu caso', `Uma carta de ${brl(j[0])}, com ½ parcela de ${brl(j[2], true)} até a contemplação, cabe no seu mês. Com o lance de 30% saindo da própria carta, ficam cerca de ${brl(j[0] * 0.7)} para o seu objetivo. Depois da contemplação, a parcela passa a ser de pelo menos ${brl(j[1], true)}, e isso entra na conta do diagnóstico.`]);
+    b.push(['Uma opção para o seu caso', `Uma carta de ${brl(j[0])}, com ½ parcela de ${brl(j[2], true)} até a contemplação, cabe no seu mês. Com o lance de 30% saindo da própria carta, ficam cerca de ${brl(j[0] * 0.7)} para o seu objetivo. Depois da contemplação, a parcela passa a ser de pelo menos ${brl(j[1], true)}, acima do que cabe hoje no seu mês, e isso entra na conta do diagnóstico.`]);
   }
   if (r.tempo === 'ja' || r.tempo === '12m') {
-    b.push(['Se o prazo não pode esperar', 'Existe um atalho: comprar uma carta já contemplada, cujo crédito é liberado depois da aprovação da HS. Exige entrada, paga a quem vende a carta, e a transferência só acontece com a aprovação da HS. Para alguns perfis, é o caminho mais rápido até o bem.']);
+    b.push(['Se o prazo não pode esperar', 'Uma carta já contemplada pode ser mais rápida, porque o crédito sai depois da aprovação da HS, sem esperar assembleia. Ela exige entrada, paga a quem vende a carta.']);
   }
   return b;
 }

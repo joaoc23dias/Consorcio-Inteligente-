@@ -13,14 +13,14 @@ export const metadata = {
   formatDetection: { telephone: false, date: false, address: false, email: false },
   other: { 'x-apple-disable-message-reformatting': 'yes' },
   metadataBase: new URL(SITE_URL),
-  title: 'Consórcio estratégico em Mococa e região | João Dias · HS',
+  title: 'Consórcio estratégico em Mococa e região | João Dias, Consórcio Inteligente',
   description:
     'Consórcio de imóvel e veículo pela HS Consórcios com João Dias, especialista em consórcio estratégico. Diagnóstico patrimonial em Mococa e região.',
   alternates: { canonical: '/' },
   robots: { index: true, follow: true },
   openGraph: {
     ...OG_BASE,
-    title: 'João Dias · Consórcio estratégico em Mococa e região',
+    title: 'João Dias, Consórcio Inteligente: consórcio estratégico em Mococa e região',
     description: 'Consórcio de imóvel e veículo pela HS Consórcios, com a estratégia de contemplação desenhada no diagnóstico patrimonial.',
     url: SITE_URL,
   },
@@ -28,7 +28,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#F3EFE6',
+  themeColor: '#0F2C24',
 };
 
 const TELEFONE = `+${WHATSAPP}`;

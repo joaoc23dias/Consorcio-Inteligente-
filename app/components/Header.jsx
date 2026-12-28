@@ -49,6 +49,7 @@ export default function Header() {
         </a>
         <nav aria-label="Principal" className="nav">
           {PAGINAS.map((p) => <a key={p.href} href={p.href} aria-current={atual(p.href)}>{p.t}</a>)}
+          <a href="/duvidas" aria-current={atual('/duvidas')}>Dúvidas</a>
         </nav>
         <div className="row" style={{ alignItems: 'center', gap: 12 }}>
           <a href={diag} className="btn btn-pri btn-sm" style={{ whiteSpace: 'nowrap', padding: '0 16px' }}><span>Agendar</span><span className="so-desk">diagnóstico</span></a>

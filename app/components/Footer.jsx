@@ -1,12 +1,12 @@
 import Image from 'next/image';
 import { GAIA, BC_URL } from '../content';
 import { PAGINAS } from './Paginas';
-import Selos from './Selos';
+import SelosRodape from './SelosRodape';
 
 export default function Footer() {
   return (
     <footer style={{ padding: '56px 0 40px', background: 'var(--bg)', borderTop: '1px solid var(--rule)' }}>
-      <div className="wrap"><Selos className="selos-rodape" /></div>
+      <SelosRodape />
       <div className="wrap row" style={{ gap: 28, alignItems: 'flex-start', justifyContent: 'space-between' }}>
         <div className="row" style={{ alignItems: 'center', gap: 22 }}>
           <Image src="/logo-gaia-vermelho.png" alt="Gaia Group Investimentos & Consórcios" width={78} height={62} />
@@ -19,10 +19,10 @@ export default function Footer() {
             João Dias atende pela Gaia Group, representante exclusiva da HS Consórcios (Grupo Herval), autorizada pelo Banco Central. Consórcio não é investimento financeiro; a contemplação acontece pela Loteria Federal ou por lance, sem data garantida.
           </p>
           {!GAIA.cnpj.startsWith('[') && (
-            <p style={{ margin: '10px 0 0' }}>{GAIA.razaoSocial} · CNPJ {GAIA.cnpj}</p>
+            <p style={{ margin: '10px 0 0' }}>{GAIA.razaoSocial}, CNPJ {GAIA.cnpj}</p>
           )}
           <p style={{ margin: '10px 0 0' }}>
-            <a href={`mailto:${GAIA.email}`}>{GAIA.email}</a> · {GAIA.horario}
+            <a href={`mailto:${GAIA.email}`}>{GAIA.email}</a>, {GAIA.horario}
           </p>
           <p style={{ margin: '10px 0 0' }}>
             <a href={BC_URL} target="_blank" rel="noopener noreferrer">Consulte a HS Consórcios no Banco Central</a>
@@ -46,7 +46,7 @@ export default function Footer() {
           <span className="ac-fio" aria-hidden="true" />
           <img src="/hi/cerebro-ouro.svg" alt="" width="30" height="30" />
         </p>
-        <p style={{ fontSize: 12, color: 'var(--ink-muted)', margin: '6px 0 0' }}>© {new Date().getFullYear()} Todos os direitos reservados.</p>
+        <p style={{ fontSize: 12, color: 'var(--ink-muted)', margin: '6px 0 0' }}>© {new Date().getFullYear()} João Dias, Consórcio Inteligente. Todos os direitos reservados.</p>
       </div>
     </footer>
   );

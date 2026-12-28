@@ -4,7 +4,7 @@ const RA = 'https://www.reclameaqui.com.br/empresa/hs-consorcios/';
 
 export const META = {
   title: 'Carta contemplada HS | João Dias, Mococa e região',
-  description: 'Compre ou venda carta contemplada da HS Consórcios em Ribeirão Preto e região. Cotação individual, contrato revisado por advogada e aprovação da HS.',
+  description: 'Compre ou venda carta contemplada da HS Consórcios em Mococa, Ribeirão Preto e região. Cotação individual, contrato revisado por advogada e aprovação da HS.',
 };
 
 export const COPY = {
@@ -16,9 +16,9 @@ export const COPY = {
   panel: {
     aria: 'O que você quer fazer',
     buy: 'Quero comprar', sell: 'Quero vender',
-    wait: 'Responda as {n} perguntas para ver o caminho para o seu caso.',
-    wait1: 'Falta uma resposta para ver o caminho para o seu caso.',
-    micro: 'Toda transferência depende de aprovação da HS Consórcios, e a venda depende também de um comprador, sem garantia de preço, prazo ou contemplação.',
+    wait: 'Responda às {n} perguntas e veja o que faz sentido no seu caso.',
+    wait1: 'Falta uma resposta.',
+    micro: 'A transferência depende de aprovação da HS Consórcios. Na venda, depende também de existir comprador, e não há garantia de preço nem de prazo.',
   },
   buy: {
     q: {
@@ -27,10 +27,10 @@ export const COPY = {
       renda: { label: 'Sua renda é de pelo menos 3 vezes a parcela?', hint: 'É a regra da HS para liberar o crédito. Dá para somar a renda do cônjuge.', op: [['sim', 'Sim'], ['naosei', 'Não sei'], ['nao', 'Não']] },
       prazo: { label: 'Quando você precisa do bem?', hint: 'Se você pode esperar, o consórcio estratégico com lance entra na comparação.', op: [['agora', 'Agora'], ['ano', 'Até 1 ano'], ['planejar', 'Posso esperar']] },
     },
-    v1: { title: 'Sem a entrada, a carta contemplada trava.', body: 'Na carta contemplada, a entrada vai para quem vende a cota antes da transferência. Sem esse valor, o caminho coerente é o consórcio estratégico, com uma estratégia de contemplação planejada desde o primeiro mês.', cta: 'Ver cenários no simulador', cta2: 'Falar com o João' },
+    v1: { title: 'Sem a entrada, a carta contemplada trava.', body: 'Na carta contemplada, a entrada vai para quem vende a cota antes da transferência. Sem esse valor, faz mais sentido começar um consórcio estratégico e planejar o lance desde o primeiro mês.', cta: 'Ver cenários no simulador', cta2: 'Falar com o João' },
     v2: { title: 'O crédito precisa caber na sua renda primeiro.', body: 'A HS só libera o crédito com renda de pelo menos 3 vezes a parcela, e a renda do cônjuge pode entrar na conta. Ajustando o valor do crédito, a conta pode fechar, e esse ajuste a gente faz junto.', cta: 'Ajustar o crédito comigo', cta2: 'Abrir o simulador', msg: 'Olá, João. Vim pela página de cartas contempladas. Quero uma carta de {bem}, mas minha renda não chega a 3x a parcela. Dá para ajustar o crédito?' },
     v3: { title: 'Compare antes de entregar a sua entrada.', body: 'Com entrada e tempo, você tem dois caminhos: comprar a carta ou usar esse valor como lance num consórcio estratégico. No diagnóstico patrimonial eu coloco os dois lado a lado, com custo total e prazo.', cta: 'Agendar meu diagnóstico', cta2: 'Pedir cotação de carta mesmo assim' },
-    v4: { title: 'A carta contemplada pode fazer sentido para você.', body: 'Você tem a entrada e precisa do bem logo, que é o perfil de quem compra carta. Cada carta tem crédito, saldo e parcelas diferentes, então eu levanto as opções disponíveis e te mando a cotação.', parte: 'Com parte da entrada, a busca vai para cartas de crédito menor ou com entrada mais baixa, então me diga quanto você tem.', naosei: 'Antes da cotação, confira a renda: a HS pede pelo menos 3 vezes a parcela, e a do cônjuge pode somar.', cta: 'Pedir cotação no WhatsApp', cta2: 'Entender a transferência', msg: 'Olá, João. Vim pela página de cartas contempladas e quero comprar uma carta de {bem}. Entrada: {entrada}. Renda de 3x a parcela: {renda}. Prazo: {prazo}. Pode me mandar uma cotação?' },
+    v4: { title: 'Você tem o perfil de quem compra carta contemplada.', body: 'Você tem a entrada e precisa do bem logo. Cada carta tem crédito, saldo e parcelas diferentes, então eu levanto as opções disponíveis e te mando a cotação.', parte: 'Com parte da entrada, a busca vai para cartas de crédito menor ou com entrada mais baixa, então me diga quanto você tem.', naosei: 'Antes da cotação, confira a renda: a HS pede pelo menos 3 vezes a parcela, e a do cônjuge pode somar.', cta: 'Pedir cotação no WhatsApp', cta2: 'Entender a transferência', msg: 'Olá, João. Vim pela página de cartas contempladas e quero comprar uma carta de {bem}. Entrada: {entrada}. Renda de 3x a parcela: {renda}. Prazo: {prazo}. Pode me mandar uma cotação?' },
   },
   sell: {
     q: {
@@ -78,9 +78,9 @@ export const COPY = {
     ],
   },
   fim: {
-    h2: 'Me conte o seu caso e eu te mostro o caminho.',
+    h2: 'Me conte o seu caso. Eu respondo com os números.',
     p: 'Sou João Dias, especialista em consórcio estratégico na Gaia Group, representante exclusiva da HS Consórcios, e respondo com base nos números da sua carta ou do seu objetivo.',
-    cta: 'Falar com o João no WhatsApp', cta2: 'Agendar diagnóstico patrimonial',
+    cta: 'Fale comigo no WhatsApp', cta2: 'Agendar meu diagnóstico',
     msg: 'Olá, João. Vim pela página de cartas contempladas e quero conversar sobre o meu caso.',
   },
 };
