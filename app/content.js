@@ -30,7 +30,7 @@ export const PILARES = [
 ];
 
 export const DEPOIMENTOS = [
-  { nome: 'Cliente Gaia Group', detalhe: 'Carta de imóvel · contemplados no primeiro mês, venderam a carta', aviso: 'Depoimento real, publicado com autorização. Resultado individual: contemplação no primeiro mês é exceção. A HS contempla pela Loteria Federal ou por lance, sem data garantida, e a venda da carta depende do mercado e da aprovação da administradora.', citacao: 'Logo no primeiro mês nós já fomos contemplados. Vendemos essa carta e aumentou o nosso potencial de lance para as próximas.', video: '/casos/caso-carta-vendida-v2.mp4', poster: '/casos/caso-carta-vendida-v2.jpg' },
+  { nome: 'Paulo, empresário', detalhe: 'Carta de imóvel · contemplado no primeiro mês, vendeu a carta', aviso: 'Depoimento real, publicado com autorização. Resultado individual: contemplação no primeiro mês é exceção. A HS contempla pela Loteria Federal ou por lance, sem data garantida, e a venda da carta depende do mercado e da aprovação da administradora.', citacao: 'Logo no primeiro mês nós já fomos contemplados. Vendemos essa carta e aumentou o nosso potencial de lance para as próximas.', video: '/casos/caso-carta-vendida-v2.mp4', poster: '/casos/caso-carta-vendida-v2.jpg' },
   { nome: '[Nome do cliente] · [cidade]', detalhe: 'Plano de investimento · atendido por [consultor] · [mês/ano]' },
   { nome: '[Nome do cliente] · [cidade]', detalhe: 'Contemplado no veículo · atendido por [consultor] · [mês/ano]' },
 ];
