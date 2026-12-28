@@ -22,8 +22,8 @@
   --rule-strong: #CBC3B2;
   --on-green: #F4EFE6;
   --on-green-soft: #C9D3CE;
-  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --sans: 'Montserrat Variable', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Instrument Serif', 'Serif reserva', Georgia, 'Times New Roman', serif;
+  --sans: 'Montserrat Variable', 'Sans reserva', 'Helvetica Neue', Arial, sans-serif;
   --brand: 'Montserrat Variable', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'Montserrat Variable', 'Helvetica Neue', Arial, sans-serif;
   /* Identidade Consórcio Inteligente: verde pinho 60, marfim 30, ouro 10 */
@@ -760,3 +760,8 @@ html { scroll-padding-top: 84px; scroll-padding-bottom: 100px; }
 @media (min-width:1061px) and (max-width:1320px){.topo .nav{gap:16px;flex-wrap:nowrap;white-space:nowrap;font-size:12.5px}.topo .wrap.header-row{padding-left:18px;padding-right:18px}}
 .rx-vazio a.rx-vazio-bt{display:inline-block;padding:12px 20px;border-radius:999px;background:#C9A86A;color:#0B231D;font-weight:600;text-decoration:none}
 @media (min-width:1061px) and (max-width:1199px){.topo .nav a.nav-extra{display:none}}
+
+/* Fontes reservas com a mesma largura das definitivas: o texto não pula quando elas carregam */
+@font-face { font-family: 'Serif reserva'; src: local('Times New Roman'), local('Liberation Serif'); size-adjust: 82.6%; ascent-override: 120%; descent-override: 38%; line-gap-override: 0%; }
+@font-face { font-family: 'Sans reserva'; font-weight: 100 500; src: local('Arial'), local('Liberation Sans'); size-adjust: 111.5%; ascent-override: 87%; descent-override: 22.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Sans reserva'; font-weight: 501 900; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 108.4%; ascent-override: 89%; descent-override: 23%; line-gap-override: 0%; }

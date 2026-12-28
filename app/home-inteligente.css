@@ -4,7 +4,7 @@
   --ouro:#CDA662;--ouro-claro:#E8C480;--ouro-tx:#75561F;
   --tx-escuro:#33463F;--tx-claro:#C9D3CE;--tx-claro2:#AEBDB6;
   --fio-claro:rgba(243,239,230,.14);--fio-escuro:rgba(15,44,36,.14);
-  --serif:'Instrument Serif',Georgia,serif;--sans:'Montserrat Variable','Helvetica Neue',Arial,sans-serif;
+  --serif:'Instrument Serif','Serif reserva',Georgia,serif;--sans:'Montserrat Variable','Sans reserva','Helvetica Neue',Arial,sans-serif;
   --ease:cubic-bezier(.23,1,.32,1);
   accent-color:var(--ouro);
 }

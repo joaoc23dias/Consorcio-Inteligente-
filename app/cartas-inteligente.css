@@ -131,3 +131,9 @@
 @media (max-width:860px){.hi .hi-atalho{display:inline-flex}}
 .hi .ag-feito{margin-top:14px;padding:16px 18px;border:1px solid #2F6B52;border-left-width:4px;border-radius:12px;font-size:15px;line-height:1.5}
 .hi .ag-feito strong{display:block}
+/* No computador, os três valores sobem para a primeira tela */
+@media (min-width:981px){.hi .hi-plano{display:flex;flex-direction:column}
+.hi .hi-plano>*{order:2}
+.hi .hi-plano>.hi-plano-titulo,.hi .hi-plano>.plano-sub{order:0}
+.hi .hi-plano>.leituras{order:1;margin-top:18px;min-height:136px}
+.hi .hi-plano>.mais,.hi .hi-plano>.acao{align-self:flex-start}}
