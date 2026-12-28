@@ -89,6 +89,13 @@ export default function AgendarInteligente() {
           <p className="ag-calma">{C.calma}</p>
         </form>
       </div>
+    </section>
+  );
+}
+
+export function FaqAgendar() {
+  return (
+    <section className="hi ag ag-so-faq">
       <div className="ag-faq">
         <h3 className="hi-h2 ag-faq-t">{C.faqH}</h3>
         <div className="faq">
