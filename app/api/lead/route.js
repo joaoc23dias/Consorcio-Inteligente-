@@ -14,6 +14,10 @@ const LIMITE_NUMERO = 3;       // envios com o mesmo WhatsApp ou e-mail, na mesm
 
 const limpa = (v, max = 200) => (typeof v === 'string' || typeof v === 'number' ? String(v) : '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, max);
 
+// Link digitado no formulário nunca chega ao aviso nem à planilha (evita golpe por clique).
+const LINK = /(?:https?:\/\/|www\.)\S+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|br|io|ly|me|co|app|xyz|top|info|online|site|link|click|shop|ru|cn|gg|to|cc)\b(?:\/\S*)?/gi;
+const semLink = (v, max) => limpa(v, max).replace(LINK, '[link removido]');
+
 function excedeu(chave, limite = LIMITE) {
   const agora = Date.now();
   const lista = (envios.get(chave) || []).filter((t) => agora - t < JANELA);
@@ -79,7 +83,7 @@ export async function POST(req) {
 
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'desconhecido';
   if (excedeu(ip)) {
-    console.warn('LEAD_LIMITE', JSON.stringify(d).slice(0, 600));
+    console.warn('LEAD_LIMITE', 'envios demais do mesmo endereço');
     return Response.json({ ok: false, erro: 'limite' }, { status: 429 });
   }
 
@@ -87,19 +91,19 @@ export async function POST(req) {
   const lead = {
     nome: limpa(d.nome, 80),
     whatsapp: whatsapp.length >= 10 && whatsapp.length <= 11 ? `55${whatsapp}` : whatsapp,
-    cidade: limpa(d.cidade, 80),
+    cidade: semLink(d.cidade, 80),
     email: limpa(d.email, 120).toLowerCase(),
-    origem: limpa(d.origem, 40) || 'site',
-    respostas: Object.fromEntries(Object.entries(d.respostas || {}).slice(0, 10).map(([k, v]) => [limpa(k, 40), limpa(v, 200)])),
-    pagina: limpa(d.pagina, 200),
-    utm: Object.fromEntries(Object.entries(d.utm || {}).filter(([k]) => /^utm_(source|medium|campaign|term|content)$/.test(k)).map(([k, v]) => [k, limpa(v, 100)])),
+    origem: semLink(d.origem, 40) || 'site',
+    respostas: Object.fromEntries(Object.entries(d.respostas || {}).slice(0, 10).map(([k, v]) => [semLink(k, 40), semLink(v, 200)])),
+    pagina: semLink(d.pagina, 200),
+    utm: Object.fromEntries(Object.entries(d.utm || {}).filter(([k]) => /^utm_(source|medium|campaign|term|content)$/.test(k)).map(([k, v]) => [k, semLink(v, 100)])),
     consentimento: d.consentimento === true,
     recebidoEm: new Date().toISOString(),
   };
 
   const zapOk = /^55[1-9][1-9](9\d{8}|[2-8]\d{7})$/.test(lead.whatsapp);
-  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email);
-  if (!lead.nome || /https?:|www\./i.test(lead.nome) || !(zapOk || emailOk) || !lead.consentimento) {
+  const emailOk = /^[^\s@/:?#]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(lead.email);
+  if (!lead.nome || semLink(lead.nome, 80) !== lead.nome || !(zapOk || emailOk) || !lead.consentimento) {
     return Response.json({ ok: false, erro: 'dados' }, { status: 422 });
   }
 
@@ -108,7 +112,8 @@ export async function POST(req) {
     return Response.json({ ok: false, erro: 'limite' }, { status: 429 });
   }
 
-  console.log('LEAD', JSON.stringify(lead));
+  // Sem dados pessoais no log de rotina; o lead completo só é registrado se a entrega falhar.
+  console.log('LEAD', lead.origem, lead.recebidoEm);
 
   const resultados = await Promise.allSettled([avisaWhatsApp(lead), enviaWebhook(lead)]);
   const entregues = resultados.filter((r) => r.status === 'fulfilled' && r.value).map((r) => r.value);
