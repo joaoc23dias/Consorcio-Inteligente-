@@ -3,11 +3,13 @@ import '@fontsource/instrument-serif/400.css';
 import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource-variable/montserrat';
 import '@fontsource-variable/montserrat/wght-italic.css';
-import { Analytics } from '@vercel/analytics/react';
 import Melhorias from './components/Melhorias';
 import { ESCRITORIOS, WHATSAPP, GAIA, OG_BASE } from './content';
 
 const SITE_URL = 'https://consorcio-inteligente.vercel.app';
+
+// CEPs publicados em gaiagroup.com.br
+const CEPS = { 'Ribeirão Preto': '14010-210', 'São José do Rio Pardo': '13720-049' };
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -73,7 +75,7 @@ const jsonLd = {
         '@type': 'FinancialService',
         name: `Gaia Group ${e.cidade}`,
         telephone: TELEFONE,
-        address: { '@type': 'PostalAddress', streetAddress: e.endereco, addressLocality: e.cidade, addressRegion: 'SP', addressCountry: 'BR' },
+        address: { '@type': 'PostalAddress', streetAddress: e.endereco, addressLocality: e.cidade, addressRegion: 'SP', addressCountry: 'BR', ...(CEPS[e.cidade] ? { postalCode: CEPS[e.cidade] } : {}) },
       })),
     }
   ],
@@ -86,7 +88,6 @@ export default function RootLayout({ children }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
         <Melhorias />
-        <Analytics />
       </body>
     </html>
   );

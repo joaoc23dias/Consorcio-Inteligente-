@@ -1,3 +1,4 @@
+import Migalhas from '../../components/Migalhas';
 import { OG_BASE } from '../../content';
 import CartasInteligente from '../../components/CartasInteligente';
 import { META, COPY } from '../../components/cartasCopy';
@@ -13,8 +14,11 @@ export const metadata = {
 export default function PaginaCartas() {
   return (
     <>
+      <Migalhas nome="Cartas contempladas" caminho="/cartas-contempladas" />
+    <>
       <FaqSchema perguntas={COPY.faq.itens} />
       <CartasInteligente />
+    </>
     </>
   );
 }

@@ -218,7 +218,7 @@
 @media (max-width:980px){.hi .rxh-ficha{order:0}}
 .hi .rxh-res dl{grid-template-columns:1fr;max-width:460px}
 
-.hi .ag-so-faq .ag-faq{margin-top:0;padding-top:0;border-top:0}
+.hi.ag-so-faq .ag-faq{margin-top:0;padding-top:0;border-top:0}
 /* No celular, os campos vêm logo depois do título; o que se leva do diagnóstico fica abaixo. */
 @media (max-width:980px){
   .hi.ag .ag-grade{gap:0}

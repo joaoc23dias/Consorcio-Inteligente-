@@ -1,3 +1,4 @@
+import Migalhas from '../../components/Migalhas';
 import { OG_BASE } from '../../content';
 import TopoPagina from '../../components/TopoPagina';
 import DuvidasInteligente from '../../components/DuvidasInteligente';
@@ -14,8 +15,11 @@ export const metadata = {
 export default function PaginaDuvidas() {
   return (
     <>
+      <Migalhas nome="Dúvidas" caminho="/duvidas" />
+    <>
       <FaqSchema perguntas={DUV.itens} />
       <DuvidasInteligente />
+    </>
     </>
   );
 }

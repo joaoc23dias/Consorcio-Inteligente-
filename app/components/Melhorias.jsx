@@ -1,6 +1,7 @@
 'use client';
 import { useEffect } from 'react';
 import { track } from '@vercel/analytics';
+import { Analytics } from '@vercel/analytics/react';
 import { guardaUtm } from './lead';
 
 // Animações de entrada ao rolar (desligadas para quem prefere menos movimento)
@@ -52,5 +53,6 @@ export default function Melhorias() {
       if (observer) observer.disconnect();
     };
   }, []);
-  return null;
+  // O link do Raio-X leva o primeiro nome e as respostas: não vai para a medição.
+  return <Analytics beforeSend={(e) => { const u = new URL(e.url); u.searchParams.delete('d'); return { ...e, url: u.toString() }; }} />;
 }

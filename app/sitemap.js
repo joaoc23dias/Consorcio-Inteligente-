@@ -1,7 +1,7 @@
 const SITE_URL = 'https://consorcio-inteligente.vercel.app';
 
 export default function sitemap() {
-  const p = (path, priority, changeFrequency = 'monthly') => ({ url: `${SITE_URL}${path}`, lastModified: new Date(), changeFrequency, priority });
+  const p = (path, priority, changeFrequency = 'monthly') => ({ url: `${SITE_URL}${path}`, changeFrequency, priority });
   return [
     p('', 1, 'weekly'),
     p('/simulador', 0.9),

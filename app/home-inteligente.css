@@ -25,8 +25,8 @@
 .hi .bt-ouro{background:var(--ouro);color:var(--escuro)}
 .hi .bt-ouro:hover{background:var(--ouro-claro)}
 .hi .termo{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;text-decoration:underline dotted;text-decoration-color:var(--ouro);text-underline-offset:4px}
-.hi .def{position:absolute;z-index:40;max-width:300px;padding:14px 16px;border-radius:12px;background:var(--marfim);color:var(--escuro);font-size:14px;line-height:1.5;box-shadow:0 12px 32px rgba(5,20,16,.35);opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .16s ease,transform .16s var(--ease)}
-.hi .def.hi-on{opacity:1;transform:none;pointer-events:auto}
+.hi .def{position:absolute;z-index:40;max-width:300px;padding:14px 16px;border-radius:12px;background:var(--marfim);color:var(--escuro);font-size:14px;line-height:1.5;box-shadow:0 12px 32px rgba(5,20,16,.35);opacity:0;transform:translateY(4px);pointer-events:none;visibility:hidden;transition:opacity .16s ease,transform .16s var(--ease),visibility .16s}
+.hi .def.hi-on{visibility:visible;opacity:1;transform:none;pointer-events:auto}
 .hi .def b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.1;margin-bottom:4px}
 .hi .hi-topo{position:relative;padding:clamp(40px,5vw,72px) clamp(20px,4vw,56px) clamp(56px,6vw,88px);background:var(--escuro)}
 .hi .hi-topo::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}

@@ -16,12 +16,17 @@ export default function WhatsFlutuante() {
   const caminho = usePathname();
   const [visivel, setVisivel] = useState(false);
   useEffect(() => {
-    const topo = document.querySelector('.mesa');
-    if (!topo) { setVisivel(true); return; }
-    const io = new IntersectionObserver(([e]) => setVisivel(!e.isIntersecting));
-    io.observe(topo);
+    // Some sobre o topo (onde ficam as contas e a triagem) e sobre o rodapé.
+    const alvos = document.querySelectorAll('.pi-topo, .ci-topo, footer');
+    if (!alvos.length) { setVisivel(true); return; }
+    const naTela = new Set();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? naTela.add(e.target) : naTela.delete(e.target)));
+      setVisivel(naTela.size === 0);
+    });
+    alvos.forEach((a) => io.observe(a));
     return () => io.disconnect();
-  }, []);
+  }, [caminho]);
   // Na home, o simulador tem a própria barra de WhatsApp com o plano montado.
   if (caminho === '/') return null;
   return (

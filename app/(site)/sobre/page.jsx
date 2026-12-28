@@ -1,3 +1,4 @@
+import Migalhas from '../../components/Migalhas';
 import { OG_BASE } from '../../content';
 import SobreInteligente from '../../components/SobreInteligente';
 
@@ -10,6 +11,9 @@ export const metadata = {
 
 export default function PaginaSobre() {
   return (
+    <>
+      <Migalhas nome="Sobre" caminho="/sobre" />
     <SobreInteligente />
+    </>
   );
 }

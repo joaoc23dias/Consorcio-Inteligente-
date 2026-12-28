@@ -105,7 +105,7 @@ export default function AgendarInteligente() {
           <ul className="ag-leva">{C.leva.map((x) => <li key={x}>{x}</li>)}</ul>
           <p className="ag-agenda">{C.agenda}</p>
         </div>
-        <form className="ag-form" onChange={() => setEnviado(null)} onClickCapture={(e) => { if (e.target.closest('.seg button')) setEnviado(null); }} noValidate onSubmit={enviar}>
+        <form className="ag-form" onChange={(e) => { setEnviado(null); const c = e.target.name; setErros((x) => (x[c] ? { ...x, [c]: undefined } : x)); }} onClickCapture={(e) => { if (e.target.closest('.seg button')) setEnviado(null); }} noValidate onSubmit={enviar}>
           {planoValido && <p className="plano-vindo ag-plano" role="status">{C.plano.replace('{plano}', planoValido)}</p>}
           {campo('nome', C.lNome, { type: 'text', autoComplete: 'name', placeholder: C.pNome })}
           {campo('whatsapp', C.lWhats, { type: 'tel', inputMode: 'tel', autoComplete: 'tel', placeholder: '(19) 99999-9999' })}
@@ -130,7 +130,7 @@ export function FaqAgendar() {
   return (
     <section className="hi ag ag-so-faq">
       <div className="ag-faq">
-        <h3 className="hi-h2 ag-faq-t">{C.faqH}</h3>
+        <h2 className="hi-h2 ag-faq-t">{C.faqH}</h2>
         <div className="faq">
           {C.faq.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
           <a href="/duvidas" className="ci-link claro">{C.todas}</a>

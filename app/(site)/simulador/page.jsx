@@ -1,3 +1,4 @@
+import Migalhas from '../../components/Migalhas';
 import { OG_BASE } from '../../content';
 import SimuladorInteligente from '../../components/SimuladorInteligente';
 
@@ -11,7 +12,10 @@ export const metadata = {
 export default function PaginaSimulador() {
   return (
     <>
+      <Migalhas nome="Simulador" caminho="/simulador" />
+    <>
       <SimuladorInteligente />
+    </>
     </>
   );
 }

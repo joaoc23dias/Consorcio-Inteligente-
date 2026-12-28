@@ -31,7 +31,7 @@ function Comprar() {
   const rotulo = (k) => (q[k].op.find(([v]) => v === r[k]) || [, ''])[1].toLowerCase();
 
   let v = null;
-  if (r.entrada === 'nao') v = { ...C.buy.v1, href: '/simulador', interno: true, href2: wa(C.fim.msg) };
+  if (r.entrada === 'nao') v = { ...C.buy.v1, href: '/simulador', interno: true, href2: wa('Olá, João. Vim pela página de cartas contempladas. Ainda não tenho a entrada e quero entender o consórcio estratégico.') };
   else if (n === 4 && r.renda === 'nao') v = { ...C.buy.v2, href: wa(fill(C.buy.v2.msg, { bem: rotulo('bem') })), href2: '/simulador' };
   else if (n === 4 && r.prazo === 'planejar') v = { ...C.buy.v3, href: '/#diagnostico', interno: true, href2: wa(fill(C.buy.v4.msg, { bem: rotulo('bem'), entrada: rotulo('entrada'), renda: rotulo('renda'), prazo: rotulo('prazo') })) };
   else if (n === 4) {
