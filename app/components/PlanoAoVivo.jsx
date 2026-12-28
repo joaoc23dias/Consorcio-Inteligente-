@@ -25,7 +25,7 @@ const TABELAS = {
     nome: 'veículo',
     linhas: [
       { credito: 'R$ 50 mil', meia: 'R$ 290,00', inteira: 'R$ 580,00', prazo: '100 meses' },
-      { credito: 'R$ 100 mil', meia: 'R$ 580,00', inteira: 'R$ 1.160,00', prazo: '120 meses' },
+      { credito: 'R$ 100 mil', meia: 'R$ 580,00', inteira: 'R$ 1.160,00', prazo: '100 meses' },
       { credito: 'R$ 200 mil', meia: 'R$ 966,60', inteira: 'R$ 1.933,20', prazo: '120 meses' },
       { credito: 'R$ 300 mil', meia: 'R$ 1.449,90', inteira: 'R$ 2.899,80', prazo: '120 meses' },
     ],
