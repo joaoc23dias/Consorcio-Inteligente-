@@ -29,7 +29,7 @@ export default function RegistroRapido({ origem, objetivo, resumo, nomeInicial =
     const marca = (v) => { if (vez === n.current) setEstado(v); };
     setEstado('enviando');
     const prazo = setTimeout(() => marca('falhou'), 12000);
-    enviaLead({ origem, nome, whatsapp, respostas: { Objetivo: objetivo, Simulação: resumo }, consentimento: true, site: f.site.value })
+    enviaLead({ origem, nome, whatsapp, respostas: { Objetivo: objetivo, Simulação: resumo }, consentimento: true, isca: f.ci_vazio.value })
       .then((ok) => { clearTimeout(prazo); marca(ok ? 'ok' : 'falhou'); track(ok ? 'formulario_enviado' : 'formulario_falhou', { origem }); });
   }
 
@@ -43,7 +43,7 @@ export default function RegistroRapido({ origem, objetivo, resumo, nomeInicial =
         <label htmlFor={`${id}w`}>Seu WhatsApp</label>
         <input id={`${id}w`} name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" placeholder="(19) 99999-9999" />
         <label className="rr-ok"><input type="checkbox" name="ok" /><span>Autorizo João Dias, da Gaia Group, a falar comigo pelo WhatsApp sobre este pedido, conforme a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a></span></label>
-        <input type="text" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" className="rr-isca" />
+        <input type="text" name="ci_vazio" tabIndex={-1} autoComplete="off" aria-hidden="true" className="rr-isca" />
         {erro && <p className="rr-erro" role="alert">{erro}</p>}
         {estado !== 'ok' && <button type="submit" disabled={estado === 'enviando'}>{estado === 'enviando' ? 'Registrando...' : 'Quero ser chamado'}</button>}
         <div role="status">

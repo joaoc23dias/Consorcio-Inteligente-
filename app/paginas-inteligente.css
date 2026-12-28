@@ -240,6 +240,8 @@
 @media (max-width:860px){.hi .pi-mini{display:block;margin-top:12px;font-size:15px}.hi .pi-mini b{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--ouro-claro)}}
 .hi .pi-leituras dd small,.hi .rxh-res dd small{font-family:var(--sans);margin-top:4px}
 
+.hi .ag-enviar:disabled{opacity:.7;cursor:default}
+
 /* retrato inteiro, sem corte */
 .hi .ps-retrato{width:min(100%,400px)}
 
@@ -255,3 +257,5 @@
 .hi .oque .explica-cons{margin-top:6px}
 .hi .mais{min-height:44px}
 .hi .seg button small,.hi .eixo span,.hi .leitura em,.hi .legenda,.hi .ag-calma{font-size:13px}
+/* Nomes do mapa legíveis no celular */
+@media (max-width:620px){.hi .ps-svg{overflow:visible}.hi .ps-svg text{font-size:18px}}

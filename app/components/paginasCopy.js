@@ -111,7 +111,7 @@ export const RX = {
   rMeiaLinha: 'Com ½ parcela, dá para chegar a uma carta de {c}: {p} por mês até a contemplação e, depois, a partir de {cheia} por mês, com renda mínima de {r}. Isso é desenhado no diagnóstico.',
   rMeia: 'Crédito com ½ parcela', rMeiaNota: '½ parcela de {p} até a contemplação',
   nomeL: 'Seu primeiro nome, para o Raio-X completo', nomePh: 'Opcional',
-  abrir: 'Abrir o Raio-X completo', levar: 'Levar meu Raio-X para o diagnóstico',
+  abrir: 'Abrir o Raio-X completo', levar: 'Enviar meu Raio-X pelo WhatsApp',
   msg: 'Olá, João. Fiz o Raio-X Patrimonial no site: perfil {perfil}, carta de {credito}. No meu mês cabe {mes}. Quero levar para o diagnóstico.',
   nota: 'Valores da tabela HS, sem o reajuste anual. Contemplação pela Loteria Federal ou por lance, sem data garantida.',
   ficha: 'Raio-X Patrimonial', fichaAria: 'As suas respostas', fichaN: '{n} de 5', fichaOk: 'pronto',

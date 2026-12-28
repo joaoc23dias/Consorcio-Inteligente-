@@ -29,6 +29,9 @@ function excedeu(chave, limite = LIMITE) {
   return lista.length > limite;
 }
 
+// Para conferir um envio barrado sem guardar o contato inteiro no log.
+const resumoLog = (l) => `${l.origem} ${l.recebidoEm} final ${(l.whatsapp || l.email).slice(-4)}`;
+
 function textoAviso(l) {
   const linhas = [
     `Novo lead do site (${l.origem})`,
@@ -93,7 +96,7 @@ export async function POST(req) {
   if (!d || typeof d !== 'object') return Response.json({ ok: false, erro: 'formato' }, { status: 400 });
 
   // Robôs preenchem o campo invisível: respondemos como sucesso e descartamos.
-  if (limpa(d.site)) return Response.json({ ok: true });
+  if (limpa(d.isca)) return Response.json({ ok: true });
 
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'desconhecido';
   if (excedeu(ip)) {
@@ -122,7 +125,7 @@ export async function POST(req) {
   }
 
   if (excedeu(`contato:${zapOk ? lead.whatsapp : lead.email}`, LIMITE_NUMERO)) {
-    console.warn('LEAD_REPETIDO', JSON.stringify(lead));
+    console.warn('LEAD_REPETIDO', resumoLog(lead));
     return Response.json({ ok: false, erro: 'limite' }, { status: 429 });
   }
 
@@ -131,7 +134,7 @@ export async function POST(req) {
   let robo = false;
   try { robo = (await checkBotId()).isBot; } catch (e) { console.error('BOTID_FALHA', e?.message); }
   if (robo) {
-    console.warn('LEAD_ROBO', JSON.stringify(lead));
+    console.warn('LEAD_ROBO', resumoLog(lead));
     return Response.json({ ok: false, erro: 'robo' }, { status: 403 });
   }
 
@@ -139,7 +142,7 @@ export async function POST(req) {
 
   const resultados = await Promise.allSettled([avisaWhatsApp(lead), enviaWebhook(lead)]);
   const entregues = resultados.filter((r) => r.status === 'fulfilled' && r.value).map((r) => r.value);
-  resultados.filter((r) => r.status === 'rejected').forEach((r) => console.error('LEAD_FALHA', r.reason?.message, JSON.stringify(lead)));
+  resultados.filter((r) => r.status === 'rejected').forEach((r) => console.error('LEAD_FALHA', r.reason?.message));
 
   if (!entregues.length) console.error('LEAD_SEM_ENTREGA', JSON.stringify(lead));
   // Sem destino configurado também é falha: o visitante precisa saber que nada foi registrado.

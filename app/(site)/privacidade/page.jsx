@@ -46,7 +46,7 @@ export default function Privacidade() {
               Com a HS Consórcios, apenas quando você decide seguir com uma proposta, e com fornecedores que operam o site e o atendimento (hospedagem, planilha, e-mail e mensagens), sempre limitados ao necessário. Não vendemos seus dados.
             </p>
             <p>
-              Quando você envia um formulário, o contato passa pelo servidor do site (Vercel), é registrado em uma planilha do Google e gera um aviso por e-mail para o nosso atendimento. A mensagem de WhatsApp que se abre em seguida só é enviada se você confirmar. O envio do formulário só acontece depois que você marca a autorização.
+              Quando você envia um formulário, o contato passa pelo servidor do site (Vercel), é registrado em uma planilha do Google e gera um aviso por e-mail para o nosso atendimento. Se a entrega falhar, os dados do envio ficam temporariamente no registro técnico do servidor, para que o atendimento não se perca. A mensagem de WhatsApp que se abre em seguida só é enviada se você confirmar. O envio do formulário só acontece depois que você marca a autorização.
             </p>
 
             <h2>Por quanto tempo guardamos</h2>

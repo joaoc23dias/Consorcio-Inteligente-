@@ -83,7 +83,7 @@ export default function AgendarInteligente() {
     const n = ++tentativa.current;
     const marca = (estado) => setEnviado((x) => (x && n === tentativa.current ? { ...x, estado } : x));
     const prazo = setTimeout(() => setEnviado((x) => (x && n === tentativa.current && x.estado === 'enviando' ? { ...x, estado: 'falhou' } : x)), 12000);
-    enviaLead(dados).then((ok) => {
+    enviaLead(dados, () => setEnviado((x) => (x && n === tentativa.current ? { ...x, limite: true } : x))).then((ok) => {
       clearTimeout(prazo);
       marca(ok ? 'ok' : 'falhou');
       if (!ok) track('formulario_falhou');
@@ -108,7 +108,7 @@ export default function AgendarInteligente() {
     // Só barra o envio repetido; uma correção vai na hora.
     if (texto === ultimoEnvio.current.texto && Date.now() - ultimoEnvio.current.t < 4000) return;
     ultimoEnvio.current = { t: Date.now(), texto };
-    const dados = { origem: 'agendamento', nome, whatsapp, cidade, respostas: { Objetivo: objetivo, Horário: h, ...(planoValido ? { Simulação: planoValido } : {}) }, consentimento: true, site: form.site.value };
+    const dados = { origem: 'agendamento', nome, whatsapp, cidade, respostas: { Objetivo: objetivo, Horário: h, ...(planoValido ? { Simulação: planoValido } : {}) }, consentimento: true, isca: form.ci_vazio.value };
     track('formulario_enviado', { objetivo });
     const link = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
     setEnviado({ link, horario: h, dados, estado: 'enviando' });
@@ -149,13 +149,13 @@ export default function AgendarInteligente() {
             <div className="seg">{horarios.map((h, i) => <button key={h} type="button" aria-pressed={horario === i} onClick={() => setHorario(i)}>{h}</button>)}</div></div>
           <label className="ag-ok"><input type="checkbox" name="ok" aria-invalid={!!erros.ok} aria-describedby={erros.ok ? 'ag-e-ok' : undefined} /><span>{C.ok} <a href="/privacidade" target="_blank" rel="noopener">{C.okLink}</a></span></label>
           {erros.ok && <p id="ag-e-ok" className="ag-erro" role="alert">{erros.ok}</p>}
-          <input type="text" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" className="ag-isca" />
-          <button type="submit" className="bt bt-ouro ag-enviar">{C.enviar}</button>
+          <input type="text" name="ci_vazio" tabIndex={-1} autoComplete="off" aria-hidden="true" className="ag-isca" />
+          <button type="submit" className="bt bt-ouro ag-enviar" disabled={enviado?.estado === 'enviando' || enviado?.estado === 'ok'}>{enviado?.estado === 'ok' ? 'Pedido enviado' : enviado?.estado === 'enviando' ? 'Registrando...' : C.enviar}</button>
           <p className="ag-calma">{C.calma}</p>
           <div role="status">
             {enviado && enviado.estado !== 'falhou' && <p className={enviado.estado === 'ok' ? 'ag-feito' : 'ag-calma'}>{enviado.estado === 'ok' ? <><strong>Pedido registrado: {enviado.horario}.</strong> Vou confirmar o horário com você.</> : 'Registrando o seu pedido...'} Se o WhatsApp não abriu, <a href={enviado.link} target="_blank" rel="noopener noreferrer">toque aqui para enviar a mensagem</a>.</p>}
             {enviado?.estado === 'falhou' && <div className="ag-falhou">
-              <p>Não consegui confirmar o registro do seu pedido. Para garantir o horário, envie a mensagem pelo WhatsApp.</p>
+              <p>{enviado.limite ? 'Recebi vários envios seguidos daqui e o site pausou por alguns minutos.' : 'Não consegui confirmar o registro do seu pedido.'} Para garantir o horário, envie a mensagem pelo WhatsApp.</p>
               <a href={enviado.link} target="_blank" rel="noopener noreferrer">Enviar pelo WhatsApp</a>
               <button type="button" onClick={() => { setEnviado((x) => ({ ...x, estado: 'enviando' })); registra(enviado.dados); }}>Tentar registrar de novo</button>
             </div>}

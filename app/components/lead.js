@@ -16,11 +16,11 @@ function utmSalva() {
   try { return JSON.parse(sessionStorage.getItem(CHAVE_UTM) || '{}'); } catch { return {}; }
 }
 
-export function enviaLead(dados) {
+export function enviaLead(dados, aoLimitar) {
   const corpo = JSON.stringify({ ...dados, pagina: window.location.pathname, utm: utmSalva() });
   // Só o fetch leva a verificação anti-robô (sendBeacon não leva); keepalive mantém o envio se a aba mudar.
   return fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: corpo, keepalive: true })
-    .then(async (r) => r.ok && (await r.json()).ok === true)
+    .then(async (r) => { if (r.status === 429) aoLimitar?.(); return r.ok && (await r.json()).ok === true; })
     .catch(() => false);
 }
 
