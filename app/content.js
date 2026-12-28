@@ -54,7 +54,7 @@ export const RECLAME_AQUI = { selo: 'Ótimo', nota: '8,8', fonte: 'Reclame Aqui,
 export const NUMEROS_HS_FONTE = 'Demonstrações financeiras auditadas da HS, 31/12/2025.';
 
 export const FAQ = [
-  { q: 'Quando o consórcio não faz sentido?', a: 'Quando você precisa do bem amanhã e não tem entrada, quando a parcela aperta o seu mês, quando o objetivo ainda não está claro ou quando alguém promete data de contemplação. Nesses casos, você ouve isso de mim na primeira conversa.', lista: QUANDO_NAO.map((x) => `${x.t}: ${x.d}`) },
+  { q: 'Quando o consórcio não faz sentido?', a: 'Quando você precisa do bem amanhã e não tem entrada, quando a parcela aperta o seu mês, quando o objetivo ainda não está claro ou quando alguém promete data de contemplação. Nesses casos, eu digo isso na primeira conversa.', lista: QUANDO_NAO.map((x) => `${x.t}: ${x.d}`) },
   { q: 'Qual a relação entre João Dias, a Gaia Group e a HS?', a: 'João atende pela Gaia Group, representante exclusiva da HS Consórcios (Grupo Herval). A HS é autorizada pelo Banco Central e administra os grupos, as assembleias e as contemplações.' },
   { q: 'Em quanto tempo sou contemplado?', a: 'Ninguém pode garantir uma data. A HS contempla todo mês, em assembleia, pela Loteria Federal e pelas modalidades de lance. No diagnóstico, montamos a estratégia de lance com os dados reais do grupo.' },
   { q: 'Consórcio tem juros?', a: 'Não tem juros. Os custos são a taxa de administração, o fundo de reserva e o seguro obrigatório depois da contemplação. Crédito e parcela são reajustados uma vez por ano. Tudo vem por escrito antes da assinatura.' },

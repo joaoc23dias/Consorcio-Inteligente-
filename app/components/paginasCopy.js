@@ -4,7 +4,7 @@ const BC = 'https://olinda.bcb.gov.br/olinda/servico/Instituicoes_em_funcionamen
 const RA = 'https://www.reclameaqui.com.br/empresa/hs-consorcios/';
 
 export const SIM = {
-  h1: 'A conta completa da sua carta, do primeiro mês ao último.',
+  h1: 'A conta completa da sua carta, do primeiro mês ao último',
   lead: 'Escolha o bem, o valor da carta e como quer pagar. A conta mostra a parcela antes e depois da contemplação, a renda que a HS pede e o custo ao lado do financiamento, tudo pela tabela HS.',
   lBem: 'O que você quer conquistar?', lValor: 'Valor da carta de crédito', lPag: 'Como você quer pagar até a contemplação?',
   meia: '½ parcela', cheia: 'Parcela cheia', tabela: 'Tabela HS',
@@ -13,7 +13,7 @@ export const SIM = {
   rAntes: 'Até a contemplação', rAntesMeia: 'por mês, ½ parcela', rAntesCheia: 'por mês, parcela cheia',
   rDepois: 'Depois da contemplação', rDepoisMeia: 'por mês, no mínimo. A diferença da ½ parcela, se diluída nas restantes, aumenta esse valor.', rDepoisCheia: 'por mês, mais o reajuste',
   rRenda: 'Renda mínima para liberar o crédito', rRendaNota: 'Renda líquida de pelo menos 3 vezes a parcela cheia, mesmo pagando ½ parcela. A do cônjuge pode somar. Com a diferença diluída, a exigência sobe.',
-  compTitulo: 'Carta de {credito}: consórcio e financiamento lado a lado.',
+  compTitulo: 'Carta de {credito}: consórcio e financiamento lado a lado',
   compAviso: 'O financiamento entrega o bem na compra. No consórcio, o crédito sai na contemplação, sem data garantida.',
   compCons: 'Consórcio', compFin: 'Financiamento',
   compNotaImovel: 'Financiamento: Caixa, SBPE (SFH), a partir de 10,99% ao ano + TR, taxa publicada em março de 2026. Tabela Price, {meses} meses, entrada de 20% ({entrada}) e prestação de {pf}, num bem com o mesmo valor da carta. Consórcio: tabela HS, taxa de administração de 22% e fundo de reserva de 1%, com um exemplo de reajuste de 5% ao ano (o índice está no contrato). Os dois totais ficam sem seguros; o do financiamento também sem TR e tarifas.',
@@ -21,55 +21,55 @@ export const SIM = {
   cta: 'Levar esta conta para o diagnóstico', cta2: 'Mandar esta conta no WhatsApp',
   nota: 'Consórcio estratégico pela HS Consórcios. Contemplação pela Loteria Federal ou por lance, sem data garantida. Valores da tabela HS, sujeitos a reajuste anual e à análise de crédito.',
   msg: 'Olá, João. Fiz a conta no simulador: carta de {credito} para {bem}, {prazo} meses, {forma} de {parcela} até a contemplação. Quero ver a estratégia de lance para o meu caso.',
-  mostraH2: 'O que a conta não mostra.',
+  mostraH2: 'O que a conta não mostra',
   mostra: [
     { k: 'Reajuste', t: 'No imóvel, crédito e parcela são reajustados uma vez por ano por índice oficial. No veículo, acompanham o preço do bem, pela regra do grupo.' },
     { k: 'Lance', t: 'A conta não inclui lance, e se parte dele sair da própria carta, o crédito que você recebe diminui.' },
     { k: 'Seguro e fundo', t: 'O fundo de reserva de 1% já está na parcela da tabela. O seguro obrigatório só começa depois da contemplação.' },
   ],
-  fimH2: 'No diagnóstico, esta conta ganha a estratégia de lance do seu grupo.',
-  fimP: 'Eu refaço a conta com o seu objetivo, a sua renda e o que você tem para lance. Você sai com crédito, parcela, prazo e estratégia por escrito, sem custo. Enquanto você não entra em um grupo, nenhuma assembleia conta para você.',
+  fimH2: 'No diagnóstico, esta conta ganha a estratégia de lance do seu grupo',
+  fimP: 'Eu refaço a conta com o seu objetivo, a sua renda e o que você tem para lance. Você sai com crédito, parcela, prazo e estratégia por escrito, sem custo.',
   fimCta: 'Agendar meu diagnóstico',
 };
 
 export const SOBRE = {
-  h1: 'Sou de Mococa e faço a conta do seu consórcio antes de você assinar qualquer coisa.',
+  h1: 'Sou de Mococa e faço a conta do seu consórcio antes de você assinar qualquer coisa',
   lead: 'Meu nome é João Dias. Há uma década trabalho nos mercados financeiro e imobiliário, somo mais de R$ 50 milhões em crédito contratado e hoje sou especialista em consórcio estratégico na Gaia Group, representante exclusiva da HS Consórcios.',
   agenda: 'Faço até 3 diagnósticos patrimoniais por dia, para que cada um tenha o tempo que precisa.',
   cta: 'Agendar meu diagnóstico', cta2: 'Falar no WhatsApp',
   msg: 'Olá, João. Vi a sua página no site e quero conversar sobre o meu planejamento.',
-  comoH2: 'Como eu trabalho.',
+  comoH2: 'Como eu trabalho',
   etapas: [
-    { label: 'Objetivo', h3: 'Primeiro, o que você quer conquistar.', p: 'Casa, veículo, crédito para a empresa ou patrimônio para mais tarde. O objetivo define o valor da carta e o tempo que você tem, e só então a gente escolhe o plano.' },
-    { label: 'Parcela', h3: 'Depois, a parcela que cabe com folga.', p: 'A parcela precisa caber no seu mês sem consumir a sua reserva. Se não couber, eu reduzo o crédito ou digo que ainda não é a hora.' },
-    { label: 'Contemplação', h3: 'Por último, a estratégia de contemplação.', p: 'A HS contempla por sorteio da Loteria Federal e por modalidades de lance, como o fixo de 30% e as Fidelidades, conforme o grupo. Eu escolho com você a que combina com o seu caixa e o seu prazo, sem prometer data.' },
+    { label: 'Objetivo', h3: 'Primeiro, o que você quer conquistar', p: 'Casa, veículo, crédito para a empresa ou patrimônio para mais tarde. O objetivo define o valor da carta e o tempo que você tem, e só então a gente escolhe o plano.' },
+    { label: 'Parcela', h3: 'Depois, a parcela que cabe com folga', p: 'A parcela precisa caber no seu mês sem consumir a sua reserva. Se não couber, eu reduzo o crédito ou digo que ainda não é a hora.' },
+    { label: 'Contemplação', h3: 'Por último, a estratégia de contemplação', p: 'A HS contempla por sorteio da Loteria Federal e por modalidades de lance, como o fixo de 30% e as Fidelidades, conforme o grupo. Eu escolho com você a que combina com o seu caixa e o seu prazo, sem prometer data.' },
   ],
-  quemH2: 'Quem está com você.',
+  quemH2: 'Quem está com você',
   gaia: 'É onde você é atendido. Representante exclusiva da HS Consórcios, a Gaia tem escritórios em Mococa, Ribeirão Preto e São José do Rio Pardo e uma advogada que revisa os contratos de cessão de cartas contempladas.',
   hs: 'Administra o seu grupo. É do Grupo Herval, atua desde 1993 e está na relação de administradoras autorizadas pelo Banco Central. Desde 1993, liberou R$ 11 bilhões em créditos e entregou 65 mil bens, e hoje administra 282 grupos com 361 mil consorciados ativos. No Reclame Aqui, tem selo "Ótimo", nota 8,8 no 1º semestre de 2026.',
   fonte: 'Fontes: demonstrações financeiras auditadas da HS Consórcios (31/12/2025), Reclame Aqui (média de 01/01 a 30/06/2026) e relação de administradoras em funcionamento do Banco Central.',
-  ondeH2: 'Onde eu atendo.',
+  ondeH2: 'Onde eu atendo',
   mapaAria: 'Escolha um escritório', mapaImg: 'Mapa da região atendida, com os escritórios em Ribeirão Preto, Mococa e São José do Rio Pardo',
   notas: { Mococa: 'A minha base, na Gaia Mococa', 'Ribeirão Preto': 'Para Ribeirão Preto e arredores', 'São José do Rio Pardo': 'Gaia Group no Centro' },
   comoChegar: 'Como chegar',
   regiao: 'Também atendo Guaxupé, Monte Santo de Minas, Tambaú e Casa Branca. Em outras cidades, o diagnóstico é por vídeo.',
-  docsH2: 'Documentos oficiais.',
+  docsH2: 'Documentos oficiais',
   docs: [
     { href: 'https://hsconsorcios.com.br/entenda-mais#regulamento', t: 'Regulamento Geral da HS Consórcios', d: 'As regras do grupo, da adesão ao encerramento.' },
     { href: 'https://hsconsorcios.com.br/wp-content/uploads/2025/01/Regulamento-Geral.-Requisitos-para-liberacao-do-credito.pdf', t: 'Requisitos para liberação do crédito', d: 'O que a HS pede depois da contemplação: cadastro, renda e garantia.' },
     { href: BC, t: 'HS Consórcios no Banco Central', d: 'A autorização de funcionamento, na consulta oficial.' },
   ],
-  fimH2: 'Traga o seu objetivo. A conta eu faço com você.',
-  fimP: 'No diagnóstico patrimonial, sem custo, presencial ou por vídeo, você sai com crédito, parcela, prazo e estratégia de lance por escrito. Se o consórcio não fizer sentido no seu caso, você ouve isso de mim.',
+  fimH2: 'Traga o seu objetivo. A conta eu faço com você',
+  fimP: 'No diagnóstico patrimonial, sem custo, presencial ou por vídeo, você sai com crédito, parcela, prazo e estratégia de lance por escrito.',
 };
 
 export const DUV = {
-  h1: 'As dúvidas que mais chegam no meu WhatsApp, respondidas pelas regras da HS.',
+  h1: 'As dúvidas que mais chegam no meu WhatsApp, respondidas pelas regras da HS',
   lead: 'Procure pela palavra ou escolha um tema. Se a sua dúvida não estiver aqui, mande pelo WhatsApp e eu respondo.',
   busca: 'Busque por lance, ½ parcela, carta contemplada', buscaAria: 'Buscar dúvida',
   temasAria: 'Filtrar por tema', todos: 'Todas', listaAria: 'Perguntas e respostas',
   uma: '1 resposta', varias: '{n} respostas',
-  vazioH: 'Não achei essa dúvida aqui.', vazioP: 'Mande para mim no WhatsApp e eu respondo com as regras da HS.', vazioCta: 'Perguntar no WhatsApp',
+  vazioH: 'Não achei essa dúvida aqui', vazioP: 'Mande para mim no WhatsApp e eu respondo com as regras da HS.', vazioCta: 'Perguntar no WhatsApp',
   msg: 'Olá, João. Procurei no site e não achei a resposta: {pergunta}',
   temas: ['Contemplação', 'Custos', 'Lance', 'Cartas contempladas', 'Segurança', 'Diagnóstico'],
   itens: [
@@ -85,11 +85,10 @@ export const DUV = {
     { tema: 'Cartas contempladas', q: 'Posso vender a minha carta contemplada?', a: 'Pode. A Gaia Group procura o comprador e negocia por você, a advogada da Gaia revisa o contrato de cessão e a transferência só vale com aprovação da HS. A venda depende de existir comprador, sem garantia de preço ou prazo.' },
     { tema: 'Segurança', q: 'Quem administra o meu consórcio?', a: 'A HS Consórcios, do Grupo Herval, desde 1993, na relação de administradoras autorizadas pelo Banco Central (CNPJ 73.516.106). Eu atendo pela Gaia Group, representante exclusiva da HS, e a HS cuida dos grupos, das assembleias e da liberação do crédito. No Reclame Aqui, a HS tem selo "Ótimo", nota 8,8 no 1º semestre de 2026.', links: [['Ver no Banco Central', BC], ['Ver no Reclame Aqui', RA]] },
     { tema: 'Segurança', q: 'O meu dinheiro fica com a administradora?', a: 'Fica sob a gestão da HS, mas separado. Pela Lei 11.795/2008, cada grupo tem patrimônio próprio, que não se mistura com o de outros grupos nem com o da administradora.' },
-    { tema: 'Segurança', q: 'E se eu precisar parar de pagar?', a: 'Você pode sair do grupo. A cota cancelada passa a concorrer só nos sorteios, para restituição. Quando sorteada, volta o que você pagou ao fundo comum, sem a taxa de administração, menos as multas do regulamento da HS: 10% sobre o valor do crédito (item 42) e 35% sobre o valor a restituir (item 42.1). Confira no seu contrato.' },
     { tema: 'Diagnóstico', q: 'Quanto custa o diagnóstico patrimonial?', a: 'Nada. É presencial em Mococa, Ribeirão Preto ou São José do Rio Pardo, ou por vídeo, e você sai com crédito, parcela, prazo e estratégia de lance por escrito. A decisão fica para depois, com você.' },
     { tema: 'Diagnóstico', q: 'Quando o consórcio não faz sentido?', a: 'Quando você precisa do bem amanhã e não tem entrada para uma carta contemplada, quando a parcela aperta o seu mês ou quando o objetivo ainda não está claro. Nesses casos, eu digo isso no diagnóstico. E desconfie de quem promete data de contemplação.' },
   ],
-  guiaH: '5 perguntas para fazer antes de assinar qualquer consórcio.',
+  guiaH: '5 perguntas para fazer antes de assinar qualquer consórcio',
   guiaP: 'Um PDF curto para conferir qualquer proposta antes de assinar. Chega na conversa do WhatsApp.',
   guiaCta: 'Receber o guia no WhatsApp',
   guiaMsg: 'Olá, João! Quero receber o guia "5 perguntas antes de assinar qualquer consórcio".',
@@ -97,13 +96,13 @@ export const DUV = {
   parcP: 'Quando o seu cliente não tem a entrada do financiamento, o consórcio estratégico pela HS pode ser o caminho para ele comprar mais adiante. Você indica e eu conduzo o atendimento do diagnóstico à contemplação.',
   parcCta: 'Quero ser parceiro',
   parcMsg: 'Olá, João. Sou de imobiliária/construtora e quero conversar sobre parceria.',
-  fimH2: 'A resposta para o seu caso sai no diagnóstico.',
+  fimH2: 'A resposta para o seu caso sai no diagnóstico',
   fimP: 'No diagnóstico patrimonial, sem custo, eu aplico essas regras ao seu objetivo, à sua renda e ao que você tem para lance.',
   fimCta: 'Agendar meu diagnóstico', fimCta2: 'Perguntar no WhatsApp', fimMsg: 'Olá, João. Li as dúvidas no site e quero aplicar ao meu caso.',
 };
 
 export const RX = {
-  h2: 'Em 5 perguntas, o seu Raio-X Patrimonial aparece aqui na tela.',
+  h2: 'Em 5 perguntas, o seu Raio-X Patrimonial aparece aqui na tela',
   lead: 'Você conta o que quer conquistar, quanto cabe no seu mês e o que tem para lance. O Raio-X mostra a carta que essa parcela comporta pela tabela HS e o perfil de estratégia que combina com você.',
   cta: 'Começar o meu Raio-X', meta: '5 perguntas · menos de 1 minuto · resultado na tela',
   prog: 'Pergunta {n} de {t}', voltar: 'Voltar uma pergunta',
@@ -120,7 +119,7 @@ export const RX = {
 };
 
 export const AG = {
-  h2: 'Escolha o horário e saia do diagnóstico com o seu plano por escrito.',
+  h2: 'Escolha o horário e saia do diagnóstico com o seu plano por escrito',
   lead: 'No diagnóstico patrimonial, presencial ou por vídeo e sem custo, eu monto com você o plano do seu objetivo. Se o consórcio não fizer sentido no seu caso, você ouve isso de mim.',
   levaT: 'O que você leva do diagnóstico',
   leva: ['crédito, parcela e prazo por escrito', 'a parcela que cabe no seu mês com folga', 'a estratégia de lance para o seu grupo', 'a conta ao lado do financiamento, com os seus números'],
@@ -132,7 +131,7 @@ export const AG = {
   eNomeLink: 'Escreva só o seu nome, sem links.', eNome: 'Escreva seu nome para eu saber com quem vou falar.', eWhats: 'Confira o número com DDD, por exemplo (19) 99999-9999.', eOk: 'Marque a autorização para eu poder falar com você.',
   enviar: 'Confirmar horário no WhatsApp',
   calma: 'Vai abrir o WhatsApp com a mensagem pronta, é só enviar. Na ligação, eu confirmo o seu dia e se vai ser presencial ou por vídeo.',
-  faqH: 'Dúvidas frequentes.',
-  faq: [14, 1, 7, 10, 13].map((n) => DUV.itens[n - 1]).map(({ q, a }) => ({ q, a })),
+  faqH: 'Dúvidas frequentes',
+  faq: [13, 1, 7, 10, 8, 12].map((n) => DUV.itens[n - 1]).map(({ q, a }) => ({ q, a })),
   todas: 'Ver todas as dúvidas',
 };

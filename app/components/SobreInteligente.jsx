@@ -7,7 +7,6 @@ import './../cartas-inteligente.css';
 import './../paginas-inteligente.css';
 import { WHATSAPP, ESCRITORIOS } from '../content';
 import { SOBRE as C } from './paginasCopy';
-import Selos from './Selos';
 
 const wa = (t) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const mapsUrl = (e) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${e.endereco}, ${e.cidade}, SP`)}`;
@@ -105,7 +104,6 @@ export default function SobreInteligente() {
               <div><dt><img src="/logo-hs.png" alt="HS Consórcios" height="30" /></dt><dd>{C.hs}</dd></div>
             </dl>
             <p className="ci-gaveta">{C.fonte}</p>
-            <Selos className="selos-quem" />
           </div>
         </div>
       </section>

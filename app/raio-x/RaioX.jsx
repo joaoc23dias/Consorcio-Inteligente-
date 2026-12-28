@@ -49,7 +49,7 @@ export default function RaioX() {
         <svg className="rx-selo" viewBox="0 0 120 120" aria-hidden="true">{selo}<circle cx="60" cy="60" r="4" fill="#C9A86A" /></svg>
         <div className="rx-topo">
           <p className="rx-k">Raio-X Patrimonial</p>
-          <h1>{nome ? `${nome}, este` : 'Este'} documento foi montado com as suas cinco respostas.</h1>
+          <h1>{nome ? `${nome}, este` : 'Este'} documento foi montado com as suas cinco respostas</h1>
           <p className="rx-sub">Perfil patrimonial: <b>{pNome}</b>. {pTxt}</p>
         </div>
         <div className="rx-valor">
@@ -71,7 +71,7 @@ export default function RaioX() {
       <section className="rx-pag">
         <div className="rx-cab"><span>{titulo}</span><span>Peça nº {serie}</span></div>
         <p className="rx-cap">Financiamento e consórcio, lado a lado</p>
-        <h2>Carta de {brl(c[0])}: consórcio e financiamento lado a lado.</h2>
+        <h2>Carta de {brl(c[0])}: consórcio e financiamento lado a lado</h2>
         <div className="rx-faixa">
           <div><h3>Financiamento bancário</h3><p><span>Entrada</span><b>{brl(fin.entrada)}</b></p><p><span>Por mês, {fin.meses} meses</span><b>{brl(fin.pmt, true)}</b></p><p><span>Total desembolsado</span><b>{brl(fin.total)}</b></p></div>
           <div className="nos"><h3>Consórcio estratégico</h3><p><span>Entrada</span><b>Nenhuma</b></p><p><span>Por mês, {c[3]} meses</span><b>{brl(c[1], true)}</b></p><p><span>Total desembolsado</span><b>{brl(cons.total)}</b></p></div>
