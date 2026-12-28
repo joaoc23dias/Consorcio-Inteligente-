@@ -83,9 +83,16 @@ export const TABELA_HS = {
   ],
 };
 
-// Segundo prazo do imóvel a partir de R$ 1 milhão (simulador público da HS, 28/12/2026).
-// crédito: [aporte integral, meio aporte] em 240 meses; taxa de administração + fundo de reserva = 24%.
-export const PRAZO_240 = { 1000000: [5166, 2583], 1200000: [6199.2, 3099.6], 1500000: [7749, 3874.5] };
+// Segundo prazo oferecido em algumas cartas (simulador público da HS, 28/12/2026).
+// crédito: [aporte integral, meio aporte, meses]. Imóvel em 240 meses: taxa + fundo = 24%. Veículo de 100 mil em 120 meses: 16%.
+export const PRAZO_ALT = {
+  imovel: { 1000000: [5166, 2583, 240], 1200000: [6199.2, 3099.6, 240], 1500000: [7749, 3874.5, 240] },
+  veiculo: { 100000: [966.6, 483.4, 120] },
+};
+export const NOTA_PRAZO = {
+  imovel: 'Em 240 meses a parcela é menor e o total é maior: taxa de administração e fundo de reserva somam 24%, contra 23% em 220 meses.',
+  veiculo: 'Em 120 meses a parcela é menor, por mais tempo. Taxa de administração e fundo de reserva somam 16% nos dois prazos.',
+};
 
 // Dados institucionais (preencher antes de publicar)
 export const GAIA = {

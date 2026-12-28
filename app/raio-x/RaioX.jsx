@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { calcula, perfil, jogadas, brl, decodifica, FAIXA, PERGUNTAS } from '../raiox';
-import { WHATSAPP } from '../content';
+import { WHATSAPP, PRAZO_ALT, NOTA_PRAZO } from '../content';
 
 // O Raio-X Patrimonial em 3 páginas A4. É o mesmo conteúdo do PDF que vai por e-mail;
 // aqui aparece na tela e pode ser salvo em PDF pela impressão do navegador.
@@ -35,6 +35,7 @@ export default function RaioX() {
   const k = calcula(r);
   const [pNome, pTxt] = perfil(r);
   const { c, fin, cons, meia, bem } = k;
+  const alt = PRAZO_ALT[k.tipo][c[0]];
   const hoje = new Date().toLocaleDateString('pt-BR');
   const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá, João! ${nome ? `Sou ${nome}, ` : ''}recebi o meu Raio-X Patrimonial (peça nº ${serie}) e quero conversar sobre a última página.`)}`;
   const selo = [0, 1, 2, 3, 4].map((i) => <circle key={i} cx="60" cy="60" r={14 + i * 10} fill="none" stroke="#C9A86A" strokeWidth="1" strokeDasharray="1.5 3.2" opacity={0.55 + i * 0.09} />);
@@ -60,6 +61,7 @@ export default function RaioX() {
             <div><span>Prazo</span><b>{c[3]} meses</b></div>
             <div><span>Renda mínima para liberar*</span><b>{brl(c[1] * 3)}</b></div>
           </div>
+          {alt && <p className="rx-segredo"><b>Também existe em {alt[2]} meses:</b> parcela de <b>{brl(alt[0], true)}</b>, com renda mínima de {brl(alt[0] * 3)}. {NOTA_PRAZO[k.tipo]}</p>}
           <p className="rx-segredo"><b>* Regra de liberação do crédito:</b> a administradora só libera o crédito para quem tem renda líquida de pelo menos 3 vezes a parcela, podendo somar a do cônjuge.{meia && meia[0] > c[0] && <> Com ½ parcela de <b>{brl(meia[2], true)}</b> até a contemplação, dá para chegar a uma carta de <b>{brl(meia[0])}</b>. Depois da contemplação, a parcela passa a ser de pelo menos {brl(meia[1], true)}, com renda mínima de {brl(meia[1] * 3)}. Esse caminho é desenhado no diagnóstico.</>}</p>
         </div>
         <div className="rx-linha"><div><b>João Dias</b>Especialista em consórcio estratégico</div><div><b>Gaia Group</b>Investimentos e Consórcios</div><div><b>HS Consórcios</b>Grupo Herval, autorizada pelo Banco Central</div></div>

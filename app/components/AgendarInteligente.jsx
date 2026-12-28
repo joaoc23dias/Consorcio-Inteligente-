@@ -4,7 +4,7 @@ import { track } from '@vercel/analytics';
 import './../home-inteligente.css';
 import './../cartas-inteligente.css';
 import './../paginas-inteligente.css';
-import { WHATSAPP, TABELA_HS, PRAZO_240 } from '../content';
+import { WHATSAPP, TABELA_HS, PRAZO_ALT } from '../content';
 import { enviaLead, whatsValido } from './lead';
 import { AG as C } from './paginasCopy';
 
@@ -36,8 +36,9 @@ export default function AgendarInteligente() {
     const bem = q.get('bem') === 'veiculo' ? 'veiculo' : q.get('bem') === 'imovel' ? 'imovel' : null;
     const linha = bem && TABELA_HS[bem].find((l) => l[0] === Number(q.get('credito')));
     if (!linha) return;
-    const alt = q.get('prazo') === '240' && bem === 'imovel' ? PRAZO_240[linha[0]] : null;
-    const [credito, integral, metade, prazo] = alt ? [linha[0], alt[0], alt[1], 240] : linha;
+    const opcao = PRAZO_ALT[bem][linha[0]];
+    const alt = opcao && Number(q.get('prazo')) === opcao[2] ? opcao : null;
+    const [credito, integral, metade, prazo] = alt ? [linha[0], ...alt] : linha;
     const f0 = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
     const f2 = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 });
     const objetivoPlano = bem === 'imovel' ? 'Imóvel' : 'Veículo';
