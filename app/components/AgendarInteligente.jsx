@@ -138,7 +138,7 @@ export default function AgendarInteligente() {
           <button type="submit" className="bt bt-ouro ag-enviar">{C.enviar}</button>
           <p className="ag-calma">{C.calma}</p>
           <div role="status">
-            {enviado && enviado.estado !== 'falhou' && <p className="ag-calma">{enviado.estado === 'ok' ? `Pedido registrado: ${enviado.horario}.` : 'Registrando o seu pedido...'} Se o WhatsApp não abriu, <a href={enviado.link} target="_blank" rel="noopener noreferrer">toque aqui para enviar a mensagem</a>.</p>}
+            {enviado && enviado.estado !== 'falhou' && <p className={enviado.estado === 'ok' ? 'ag-feito' : 'ag-calma'}>{enviado.estado === 'ok' ? <><strong>Pedido registrado: {enviado.horario}.</strong> Vou confirmar o horário com você.</> : 'Registrando o seu pedido...'} Se o WhatsApp não abriu, <a href={enviado.link} target="_blank" rel="noopener noreferrer">toque aqui para enviar a mensagem</a>.</p>}
             {enviado?.estado === 'falhou' && <div className="ag-falhou">
               <p>Não consegui confirmar o registro do seu pedido. Para garantir o horário, envie a mensagem pelo WhatsApp.</p>
               <a href={enviado.link} target="_blank" rel="noopener noreferrer">Enviar pelo WhatsApp</a>

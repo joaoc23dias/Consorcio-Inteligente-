@@ -9,6 +9,7 @@ export default function Header() {
   const inicio = rota === '/';
   const [aberto, setAberto] = useState(false);
   const diag = inicio ? '#diagnostico' : '/#diagnostico';
+  const raiox = inicio ? '#estrategia' : '/#estrategia';
 
   // Quem chega por um link antigo (/#conta, /#cartas) vai para a página nova.
   useEffect(() => {
@@ -47,7 +48,7 @@ export default function Header() {
           <Image src="/logo-gaia-branco.png" alt="" width={70} height={55} className="marca-gaia" priority />
           <span className="marca-assina">
             <span className="marca-texto">
-              <span className="marca-nome">João Dias</span>
+              <span className="marca-nome">João Dias</span>{' '}
               <span className="marca-tag">Consórcio Inteligente</span>
             </span>
             <span className="marca-fio" aria-hidden="true" />
@@ -56,6 +57,8 @@ export default function Header() {
         </a>
         <nav aria-label="Principal" className="nav">
           {PAGINAS.map((p) => <a key={p.href} href={p.href} aria-current={atual(p.href)}>{p.t}</a>)}
+          <a href={raiox} className="nav-extra">Raio-X</a>
+          <a href="/duvidas" className="nav-extra" aria-current={atual('/duvidas')}>Dúvidas</a>
         </nav>
         <div className="row" style={{ alignItems: 'center', gap: 12 }}>
           <a href={diag} className="btn btn-pri btn-sm" style={{ whiteSpace: 'nowrap', padding: '0 16px' }}><span>Agendar</span><span className="so-desk">diagnóstico</span></a>
@@ -70,6 +73,7 @@ export default function Header() {
           {PAGINAS.map((p) => (
             <li key={p.href}><a href={p.href} aria-current={atual(p.href)} onClick={() => setAberto(false)}>{p.t}</a></li>
           ))}
+          <li><a href={raiox} onClick={() => setAberto(false)}>Raio-X</a></li>
           <li><a href="/duvidas" aria-current={atual('/duvidas')} onClick={() => setAberto(false)}>Dúvidas</a></li>
         </ul>
         <a href={diag} className="btn btn-pri" onClick={() => setAberto(false)}>Agendar meu diagnóstico patrimonial</a>

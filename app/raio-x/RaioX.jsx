@@ -24,7 +24,7 @@ export default function RaioX() {
   try { d = decodifica(codigo); } catch { d = null; }
   // O link é editável por qualquer pessoa: só aceitamos respostas que o questionário oferece.
   const valido = d && d.r && PERGUNTAS.every((p) => p.op.some(([v]) => v === d.r[p.id])) && typeof d.serie === 'string' && /^\d{5}$/.test(d.serie);
-  if (!valido) return <main className="rx-vazio"><p><b>João Dias · Consórcio Inteligente</b></p><p>Este Raio-X não foi encontrado. <a href="/#estrategia">Faça o seu Raio-X na página inicial.</a></p></main>;
+  if (!valido) return <main className="rx-vazio"><p><b>João Dias · Consórcio Inteligente</b></p><h1>Este Raio-X não foi encontrado</h1><p>Responda 5 perguntas e monte o seu agora.</p><p><a className="rx-vazio-bt" href="/#estrategia">Fazer o meu Raio-X</a></p></main>;
 
   const { r, serie } = d;
   // O nome nunca vem do link, só do navegador de quem fez o questionário.

@@ -755,3 +755,8 @@ html { scroll-padding-top: 84px; scroll-padding-bottom: 100px; }
 }
 /* Foco visível sobre verde e sobre os botões do Raio-X. */
 .rx a:focus-visible,.rx button:focus-visible{outline-color:#CDA662}
+
+/* Protótipo etapa 2: menu com seis itens e Raio-X sem dados */
+@media (min-width:1061px) and (max-width:1320px){.topo .nav{gap:16px;flex-wrap:nowrap;white-space:nowrap;font-size:12.5px}.topo .wrap.header-row{padding-left:18px;padding-right:18px}}
+.rx-vazio a.rx-vazio-bt{display:inline-block;padding:12px 20px;border-radius:999px;background:#C9A86A;color:#0B231D;font-weight:600;text-decoration:none}
+@media (min-width:1061px) and (max-width:1199px){.topo .nav a.nav-extra{display:none}}

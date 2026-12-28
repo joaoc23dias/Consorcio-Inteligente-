@@ -124,3 +124,10 @@
 .hi .rr p{margin:0;font-size:14px;line-height:1.5}
 .hi .rr .rr-erro{font-weight:600}
 .hi .rr .rr-isca{position:absolute;left:-9999px}
+
+/* Protótipo etapa 2 */
+.hi .hi-atalho{display:none;margin-top:14px;min-height:44px;align-items:center;justify-content:center;padding:0 18px;border:1px solid rgba(205,166,98,.6);border-radius:999px;color:#E2C48A;font-size:14px;font-weight:600;text-decoration:none;width:fit-content}
+.hi .ci-topo .hi-atalho{display:inline-flex}
+@media (max-width:860px){.hi .hi-atalho{display:inline-flex}}
+.hi .ag-feito{margin-top:14px;padding:16px 18px;border:1px solid #2F6B52;border-left-width:4px;border-radius:12px;font-size:15px;line-height:1.5}
+.hi .ag-feito strong{display:block}
