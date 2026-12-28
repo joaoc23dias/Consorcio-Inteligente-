@@ -207,7 +207,7 @@ export default function CartasInteligente() {
             <nav className="ci-migalha" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">Cartas contempladas</span></nav>
             <h1 id="ci-t1" className="hi-h1">{C.hero.h1}</h1>
             <p className="ci-lead">{C.hero.lead}</p>
-            <div className="hi-prova ci-prova"><p><b className="hi-num">+R$ 50 mi</b><span>em crédito contratado por João Dias, especialista em consórcio estratégico na Gaia Group, pela HS Consórcios.</span></p></div>
+            <div className="hi-prova ci-prova"><img src="/hi/joao-avatar-v2.webp" alt="" width="64" height="64" /><p><b className="hi-num">+R$ 50 mi</b><span>em crédito contratado por João Dias, especialista em consórcio estratégico na Gaia Group, pela HS Consórcios.</span></p></div>
             <p className="ci-confia">{C.hero.trust}</p>
           </div>
           <div className="ci-painel" id={modo}>
@@ -266,7 +266,7 @@ export default function CartasInteligente() {
         <div className="ci-fim-grade">
           <h2 id="ci-t6" className="hi-h2">{C.fim.h2}</h2>
           <div>
-            <div className="ci-fim-quem"><p>{C.fim.p}</p></div>
+            <div className="ci-fim-quem"><img src="/hi/joao-avatar-v2.webp" alt="" width="56" height="56" /><p>{C.fim.p}</p></div>
             <div className="ci-acoes">
               <a className="bt bt-ouro" href={wa(C.fim.msg)} target="_blank" rel="noopener noreferrer" onClick={() => track('cartas_whatsapp', { lado: 'fim' })}>{C.fim.cta}</a>
               <a className="ci-link claro" href="/#diagnostico">{C.fim.cta2}</a>

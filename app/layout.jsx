@@ -25,7 +25,7 @@ export const metadata = {
     description: 'Consórcio de imóvel e veículo pela HS Consórcios, com a estratégia de contemplação desenhada no diagnóstico patrimonial.',
     url: SITE_URL,
   },
-  twitter: { card: 'summary_large_image', images: ['/og-consorcio-inteligente.jpg'] },
+  twitter: { card: 'summary_large_image', images: ['/og-consorcio-joao.jpg'] },
 };
 
 export const viewport = {
@@ -52,7 +52,7 @@ const jsonLd = {
       jobTitle: 'Especialista em consórcio estratégico',
       homeLocation: { '@type': 'City', name: 'Mococa' },
       url: SITE_URL,
-      image: `${SITE_URL}/og-consorcio-inteligente.jpg`,
+      image: `${SITE_URL}/og-consorcio-joao.jpg`,
       sameAs: ['https://www.instagram.com/joaodias.consorcio/'],
       worksFor: { '@id': `${SITE_URL}/#gaia` },
       knowsAbout: ['Consórcio', 'Carta contemplada', 'Planejamento patrimonial', 'Consórcio de imóvel', 'Consórcio de veículo'],
