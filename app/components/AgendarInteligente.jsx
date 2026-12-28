@@ -1,10 +1,10 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { track } from '@vercel/analytics';
 import './../home-inteligente.css';
 import './../cartas-inteligente.css';
 import './../paginas-inteligente.css';
-import { WHATSAPP } from '../content';
+import { WHATSAPP, TABELA_HS } from '../content';
 import { enviaLead, whatsValido } from './lead';
 import { AG as C } from './paginasCopy';
 
@@ -31,27 +31,38 @@ export default function AgendarInteligente() {
   useEffect(() => {
     const dia = proximoDiaUtil(); setHorarios([`${dia} às 9h`, `${dia} às 14h`]);
     if (window.location.hash === '#diagnostico') { const ir = () => document.querySelector(new URLSearchParams(window.location.search).get('credito') ? '.ag-form' : '#diagnostico')?.scrollIntoView(); setTimeout(ir, 60); setTimeout(ir, 600); }
+    // Só aceitamos carta que existe na tabela; prazo e parcela saem dela, nunca do link.
     const q = new URLSearchParams(window.location.search);
-    const credito = Number(q.get('credito')); const bem = q.get('bem');
-    if (!credito || !['imovel', 'veiculo'].includes(bem)) return;
-    const meia = Number(q.get('meia')); const prazo = Number(q.get('prazo'));
+    const bem = q.get('bem') === 'veiculo' ? 'veiculo' : q.get('bem') === 'imovel' ? 'imovel' : null;
+    const linha = bem && TABELA_HS[bem].find((l) => l[0] === Number(q.get('credito')));
+    if (!linha) return;
+    const [credito, integral, metade, prazo] = linha;
     const f0 = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
     const f2 = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 });
-    setObjetivo(bem === 'imovel' ? 'Imóvel' : 'Veículo');
-    setPlano(`carta de ${f0(credito)} para ${bem === 'imovel' ? 'imóvel' : 'veículo'}${prazo ? `, ${prazo} meses` : ''}${meia ? `, ½ parcela de ${f2(meia)}` : ''}`);
+    const objetivoPlano = bem === 'imovel' ? 'Imóvel' : 'Veículo';
+    setObjetivo(objetivoPlano);
+    setPlano({ objetivo: objetivoPlano, texto: `carta de ${f0(credito)} para ${objetivoPlano.toLowerCase()}, ${prazo} meses, ${q.get('cheia') ? `parcela cheia de ${f2(integral)}` : `½ parcela de ${f2(metade)}`}` });
   }, []);
 
-  // Os botões do simulador da home descem até aqui já com o plano montado.
+  // Os botões do simulador da home descem até aqui já com o plano montado,
+  // e o plano acompanha as trocas feitas depois no simulador.
+  const daHome = useRef(false);
   useEffect(() => {
+    const aplica = (json) => { const p = JSON.parse(json); setPlano(p); setObjetivo(p.objetivo); setEnviado(null); };
     const leva = (e) => {
       const a = e.target.closest('a[data-plano]');
       if (!a) return;
-      const p = JSON.parse(a.dataset.plano);
-      setObjetivo(p.objetivo); setPlano(p.texto); track('simulacao_diagnostico', { origem: 'home' });
+      daHome.current = true; aplica(a.dataset.plano); track('simulacao_diagnostico', { origem: 'home' });
     };
+    const mudou = (e) => { if (daHome.current) aplica(e.detail); };
     document.addEventListener('click', leva);
-    return () => document.removeEventListener('click', leva);
+    window.addEventListener('hi-plano', mudou);
+    return () => { document.removeEventListener('click', leva); window.removeEventListener('hi-plano', mudou); };
   }, []);
+
+  // Se a pessoa troca o objetivo no formulário, a conta de outro bem não vai junto.
+  const planoValido = plano && plano.objetivo === objetivo ? plano.texto : null;
+  const ultimoEnvio = useRef(0);
 
   function enviar(e) {
     e.preventDefault();
@@ -66,8 +77,10 @@ export default function AgendarInteligente() {
     setErros(novos);
     if (Object.keys(novos).length) { form[Object.keys(novos)[0]].focus(); return; }
     const h = horarios[horario];
-    const texto = `Olá, João! Sou ${nome}${cidade ? `, de ${cidade}` : ''}. Quero conquistar: ${objetivo}.${plano ? ` Fiz a conta no simulador: ${plano}.` : ''} Melhor horário para a ligação: ${h.toLowerCase()}. Meu WhatsApp: ${whatsapp}.`;
-    enviaLead({ origem: 'agendamento', nome, whatsapp, cidade, respostas: { Objetivo: objetivo, Horário: h, ...(plano ? { Simulação: plano } : {}) }, consentimento: true, site: form.site.value });
+    const texto = `Olá, João! Sou ${nome}${cidade ? `, de ${cidade}` : ''}. Quero conquistar: ${objetivo}.${planoValido ? ` Fiz a conta no simulador: ${planoValido}.` : ''} Melhor horário para a ligação: ${h.toLowerCase()}. Meu WhatsApp: ${whatsapp}.`;
+    if (Date.now() - ultimoEnvio.current < 4000) return;
+    ultimoEnvio.current = Date.now();
+    enviaLead({ origem: 'agendamento', nome, whatsapp, cidade, respostas: { Objetivo: objetivo, Horário: h, ...(planoValido ? { Simulação: planoValido } : {}) }, consentimento: true, site: form.site.value });
     track('formulario_enviado', { objetivo });
     const link = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
     setEnviado({ link, horario: h });
@@ -92,8 +105,8 @@ export default function AgendarInteligente() {
           <ul className="ag-leva">{C.leva.map((x) => <li key={x}>{x}</li>)}</ul>
           <p className="ag-agenda">{C.agenda}</p>
         </div>
-        <form className="ag-form" noValidate onSubmit={enviar}>
-          {plano && <p className="plano-vindo ag-plano" role="status">{C.plano.replace('{plano}', plano)}</p>}
+        <form className="ag-form" onChange={() => setEnviado(null)} onClickCapture={(e) => { if (e.target.closest('.seg button')) setEnviado(null); }} noValidate onSubmit={enviar}>
+          {planoValido && <p className="plano-vindo ag-plano" role="status">{C.plano.replace('{plano}', planoValido)}</p>}
           {campo('nome', C.lNome, { type: 'text', autoComplete: 'name', placeholder: C.pNome })}
           {campo('whatsapp', C.lWhats, { type: 'tel', inputMode: 'tel', autoComplete: 'tel', placeholder: '(19) 99999-9999' })}
           {campo('cidade', C.lCidade, { type: 'text', autoComplete: 'address-level2', placeholder: C.pCidade })}

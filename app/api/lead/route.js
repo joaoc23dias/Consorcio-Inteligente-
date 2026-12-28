@@ -11,7 +11,7 @@ const LIMITE = 5;              // envios por endereço
 const JANELA = 10 * 60 * 1000; // a cada 10 minutos
 const envios = new Map();
 
-const limpa = (v, max = 200) => String(v ?? '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, max);
+const limpa = (v, max = 200) => (typeof v === 'string' || typeof v === 'number' ? String(v) : '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, max);
 
 function excedeu(ip) {
   const agora = Date.now();
@@ -58,8 +58,18 @@ async function enviaWebhook(l) {
 }
 
 export async function POST(req) {
+  // Só aceita envio do próprio site e corpo pequeno.
+  const origemReq = req.headers.get('origin');
+  let mesmaOrigem = true;
+  try { if (origemReq) mesmaOrigem = new URL(origemReq).host === req.headers.get('host'); } catch { mesmaOrigem = false; }
+  if (!mesmaOrigem) return Response.json({ ok: false, erro: 'origem' }, { status: 403 });
+
   let d;
-  try { d = await req.json(); } catch { return Response.json({ ok: false, erro: 'formato' }, { status: 400 }); }
+  try {
+    const bruto = await req.text();
+    if (bruto.length > 10000) return Response.json({ ok: false, erro: 'tamanho' }, { status: 413 });
+    d = JSON.parse(bruto);
+  } catch { return Response.json({ ok: false, erro: 'formato' }, { status: 400 }); }
   if (!d || typeof d !== 'object') return Response.json({ ok: false, erro: 'formato' }, { status: 400 });
 
   // Robôs preenchem o campo invisível: respondemos como sucesso e descartamos.
@@ -97,6 +107,7 @@ export async function POST(req) {
   const entregues = resultados.filter((r) => r.status === 'fulfilled' && r.value).map((r) => r.value);
   resultados.filter((r) => r.status === 'rejected').forEach((r) => console.error('LEAD_FALHA', r.reason?.message, JSON.stringify(lead)));
 
+  if (!entregues.length) console.error('LEAD_SEM_ENTREGA', JSON.stringify(lead));
   const configurado = resultados.some((r) => r.status === 'rejected' || r.value);
   if (configurado && !entregues.length) return Response.json({ ok: false, erro: 'destino' }, { status: 502 });
   return Response.json({ ok: true, entregues });

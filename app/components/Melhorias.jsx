@@ -43,8 +43,12 @@ export default function Melhorias() {
       }
     };
     document.addEventListener('click', clique);
+    // Só um vídeo tocando por vez.
+    const umPorVez = (ev) => document.querySelectorAll('video:not([muted])').forEach((v) => { if (v !== ev.target && !v.muted && !ev.target.muted) v.pause(); });
+    document.addEventListener('play', umPorVez, true);
     return () => {
       document.removeEventListener('click', clique);
+      document.removeEventListener('play', umPorVez, true);
       if (observer) observer.disconnect();
     };
   }, []);

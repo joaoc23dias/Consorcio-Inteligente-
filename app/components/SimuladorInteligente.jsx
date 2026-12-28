@@ -5,6 +5,7 @@ import './../home-inteligente.css';
 import './../cartas-inteligente.css';
 import './../paginas-inteligente.css';
 import { WHATSAPP, TABELA_HS } from '../content';
+import { totalConsorcio } from '../raiox';
 import { SIM as C } from './paginasCopy';
 import LinhaBem from './LinhaBem';
 
@@ -15,7 +16,7 @@ const wa = (t) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const fill = (t, v) => t.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
 
 // Financiamento de referência (mesma base do Raio-X): Price, sem TR, seguros e tarifas.
-const FIN = { imovel: { taxa: 0.1205, meses: 360, entrada: 0.2 }, veiculo: { taxa: 0.2642, meses: 48, entrada: 0.2 } };
+const FIN = { imovel: { taxa: 0.1099, meses: 360, entrada: 0.2 }, veiculo: { taxa: 0.2642, meses: 48, entrada: 0.2 } };
 const price = (pv, aa, n) => { const i = (1 + aa) ** (1 / 12) - 1; return (pv * i) / (1 - (1 + i) ** -n); };
 
 export default function SimuladorInteligente() {
@@ -31,13 +32,13 @@ export default function SimuladorInteligente() {
     const entrada = credito * f.entrada;
     const pf = price(credito - entrada, f.taxa, f.meses);
     const finTotal = pf * f.meses + entrada;
-    const consTotal = integral * prazo;
+    const consTotal = totalConsorcio(integral, prazo, tipo);
     return { pf, finTotal, consTotal, entrada, meses: f.meses };
   }, [tipo, credito, integral, prazo]);
 
   const max = Math.max(conta.finTotal, conta.consTotal);
   const antes = meia ? metade : integral;
-  const linkDiag = `/?bem=${tipo}&credito=${credito}&meia=${metade}&prazo=${prazo}#diagnostico`;
+  const linkDiag = `/?bem=${tipo}&credito=${credito}&${meia ? 'meia' : 'cheia'}=1#diagnostico`;
   const msg = fill(C.msg, { bem: tipo === 'imovel' ? 'imóvel' : 'veículo', credito: brl0(credito), prazo, parcela: brl2(antes), forma: meia ? '½ parcela' : 'parcela cheia' });
   const escolher = (t) => { setTipo(t); setIdx(t === 'imovel' ? 6 : 6); track('sim_bem', { t }); };
 
@@ -66,9 +67,9 @@ export default function SimuladorInteligente() {
             <p className="pi-sr" role="status">{tipo === 'imovel' ? 'Imóvel' : 'Veículo'} de {mil(credito)}: {brl2(antes)} por mês até a contemplação.</p>
             <div className="pi-bem"><LinhaBem nome={tipo === 'imovel' ? 'casa' : 'carro'} className="pi-ico" /><div><h2 className="hi-num">{tipo === 'imovel' ? 'Imóvel' : 'Veículo'} de {mil(credito)}</h2><p>{C.tabela} · {prazo} meses</p></div></div>
             <dl className="pi-leituras">
-              <div className="pi-l-ouro"><dt>{C.rAntes}</dt><dd className="hi-num">{brl2(antes)}</dd><small>{meia ? C.rAntesMeia : C.rAntesCheia}</small></div>
-              <div><dt>{C.rDepois}</dt><dd className="hi-num">{meia && <span className="pi-apartir">a partir de</span>}{brl2(integral)}</dd><small>{meia ? C.rDepoisMeia : C.rDepoisCheia}</small></div>
-              <div><dt>{C.rRenda}</dt><dd className="hi-num">{brl0(integral * 3)}</dd><small>{C.rRendaNota}</small></div>
+              <div className="pi-l-ouro"><dt>{C.rAntes}</dt><dd className="hi-num">{brl2(antes)}<small>{meia ? C.rAntesMeia : C.rAntesCheia}</small></dd></div>
+              <div><dt>{C.rDepois}</dt><dd className="hi-num">{meia && <span className="pi-apartir">a partir de</span>}{brl2(integral)}<small>{meia ? C.rDepoisMeia : C.rDepoisCheia}</small></dd></div>
+              <div><dt>{C.rRenda}</dt><dd className="hi-num">{brl0(integral * 3)}<small>{C.rRendaNota}</small></dd></div>
             </dl>
             <div className="pi-comp">
               <h3>{fill(C.compTitulo, { credito: mil(credito) })}</h3>

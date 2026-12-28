@@ -220,7 +220,7 @@
 
 .hi .ag-so-faq .ag-faq{margin-top:0;padding-top:0;border-top:0}
 /* No celular, os campos vêm logo depois do título; o que se leva do diagnóstico fica abaixo. */
-@media (max-width:860px){
+@media (max-width:980px){
   .hi.ag .ag-grade{gap:0}
   .hi .ag-texto{display:contents}
   .hi .ag-texto h2{order:1}
@@ -235,3 +235,4 @@
 .hi .pi-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hi .pi-mini{display:none}
 @media (max-width:860px){.hi .pi-mini{display:block;margin-top:12px;font-size:15px}.hi .pi-mini b{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--ouro-claro)}}
+.hi .pi-leituras dd small,.hi .rxh-res dd small{font-family:var(--sans);margin-top:4px}

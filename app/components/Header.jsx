@@ -26,10 +26,14 @@ export default function Header() {
     fundo.forEach((el) => el.setAttribute('inert', ''));
     const esc = (e) => { if (e.key === 'Escape') setAberto(false); };
     window.addEventListener('keydown', esc);
+    const largo = window.matchMedia('(min-width: 1061px)');
+    const alargou = (e) => { if (e.matches) setAberto(false); };
+    largo.addEventListener('change', alargou);
     return () => {
       document.documentElement.classList.remove('menu-aberto');
       fundo.forEach((el) => el.removeAttribute('inert'));
       window.removeEventListener('keydown', esc);
+      largo.removeEventListener('change', alargou);
     };
   }, [aberto]);
 
@@ -39,7 +43,7 @@ export default function Header() {
     <>
     <header className="topo">
       <div className="wrap row header-row" style={{ alignItems: 'center', justifyContent: 'space-between', gap: 16, paddingTop: 14, paddingBottom: 14 }}>
-        <a href="/" className="marca" aria-label="João Dias, Consórcio Inteligente, Gaia Group. Página inicial">
+        <a href="/" className="marca" aria-label="João Dias Consórcio Inteligente, Gaia Group. Página inicial">
           <Image src="/logo-gaia-branco.png" alt="" width={70} height={55} className="marca-gaia" priority />
           <span className="marca-assina">
             <span className="marca-texto">

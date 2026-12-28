@@ -1,18 +1,23 @@
 'use client';
 import { useSearchParams } from 'next/navigation';
-import { calcula, perfil, jogadas, brl, decodifica, FAIXA } from '../raiox';
+import { calcula, perfil, jogadas, brl, decodifica, FAIXA, PERGUNTAS } from '../raiox';
 import { WHATSAPP } from '../content';
 
 // O Raio-X Patrimonial em 3 páginas A4. É o mesmo conteúdo do PDF que vai por e-mail;
 // aqui aparece na tela e pode ser salvo em PDF pela impressão do navegador.
+// Primeiro nome: só letras, para o documento não virar espaço de texto livre.
+const nomeLimpo = (v) => (Array.from(v.trim().split(/\s+/)[0] || '').filter((ch) => /[\p{L}'-]/u.test(ch)).slice(0, 18).join(''));
+
 export default function RaioX() {
   const sp = useSearchParams();
   let d = null;
   try { d = decodifica(sp.get('d') || ''); } catch { d = null; }
-  if (!d || !d.r) return <main className="rx-vazio"><p><b>João Dias · Consórcio Inteligente</b></p><p>Este Raio-X não foi encontrado. <a href="/#estrategia">Faça o seu Raio-X na página inicial.</a></p></main>;
+  // O link é editável por qualquer pessoa: só aceitamos respostas que o questionário oferece.
+  const valido = d && d.r && PERGUNTAS.every((p) => p.op.some(([v]) => v === d.r[p.id])) && typeof d.serie === 'string' && /^\d{5}$/.test(d.serie);
+  if (!valido) return <main className="rx-vazio"><p><b>João Dias · Consórcio Inteligente</b></p><p>Este Raio-X não foi encontrado. <a href="/#estrategia">Faça o seu Raio-X na página inicial.</a></p></main>;
 
   const { r, serie } = d;
-  const nome = d.nome && d.nome !== 'você' ? String(d.nome).slice(0, 18) : '';
+  const nome = typeof d.nome === 'string' && d.nome !== 'você' ? nomeLimpo(d.nome) : '';
   const titulo = nome ? `Raio-X Patrimonial de ${nome}` : 'Seu Raio-X Patrimonial';
   const k = calcula(r);
   const [pNome, pTxt] = perfil(r);
@@ -59,7 +64,7 @@ export default function RaioX() {
         <p className="rx-honesto">A conta honesta tem dois lados: o financiamento entrega o {bem} agora, e no consórcio o crédito chega na contemplação, sem data garantida. Por isso a pergunta certa é como chegar antes.</p>
         <p className="rx-cap" style={{ marginTop: '9mm' }}>A jogada para chegar antes</p>
         <div className="rx-jog">{jogadas(r, k).map(([t, x]) => <div key={t} className="rx-bloco"><h3>{t}</h3><p>{x}</p></div>)}</div>
-        <p className="rx-fonte">Financiamento: {fin.fonte} Tabela Price, sem seguros e tarifas. Consórcio: estrutura do grupo de {Math.round(cons.pct * 100)}% sobre o crédito, sem o seguro cobrado após a contemplação; crédito e parcela reajustados juntos a cada 12 meses. Prazos diferentes; valores nominais. A HS tem 6 modalidades de contemplação: o sorteio pela Loteria Federal, o lance fixo de 30% e as Fidelidades de 6, 12, 18 e 24 meses. Lances aumentam as chances, sem garantia de data.</p>
+        <p className="rx-fonte">Financiamento: {fin.fonte} Tabela Price, sem seguros e tarifas. Consórcio: estrutura do grupo de {Math.round(cons.pct * 100)}% sobre o crédito, sem o seguro cobrado após a contemplação; {k.tipo === 'imovel' ? 'o total usa um exemplo de reajuste de 5% ao ano (o índice está no contrato).' : 'o veículo acompanha o preço do bem, e o total não inclui esse reajuste, podendo passar do financiamento.'} Prazos diferentes; valores nominais. A HS contempla por sorteio da Loteria Federal e por modalidades de lance, como o fixo de 30% e as Fidelidades, conforme o grupo. Lances aumentam as chances, sem garantia de data.</p>
         <div className="rx-rod"><span>João Dias · Gaia Group</span><span>2 de 3</span></div>
       </section>
 

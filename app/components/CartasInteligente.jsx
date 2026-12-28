@@ -176,9 +176,9 @@ function Video() {
   };
   return (
     <div className="vbox" ref={box}>
-      <video src="/casos/caso-paulo-investidor.mp4" poster="/casos/caso-paulo-investidor.jpg" playsInline preload="none" aria-label="Depoimento de Paulo, investidor" />
-      <button type="button" className="vplay" onClick={tocar} aria-label="Assistir ao depoimento do Paulo, 37 segundos">
-        <span className="circ"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" /></svg></span><span>Assistir · 0:37</span>
+      <video src="/casos/caso-paulo-v2.mp4" poster="/casos/caso-paulo-investidor.jpg" playsInline preload="none" aria-label="Depoimento de Paulo, investidor" />
+      <button type="button" className="vplay" onClick={tocar} aria-label="Assistir · 0:20, depoimento do Paulo">
+        <span className="circ"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" /></svg></span><span>Assistir · 0:20</span>
       </button>
     </div>
   );

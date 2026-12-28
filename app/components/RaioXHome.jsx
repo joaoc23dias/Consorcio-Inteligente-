@@ -59,10 +59,10 @@ export default function RaioXHome() {
               <h3 ref={foco} tabIndex={-1}>{res.pNome}</h3>
               <p>{res.pTxt} {C.pronto}</p>
               <dl>
-                <div><dt>{C.rCheia}</dt><dd className="hi-num">{brl(res.k.c[0])}</dd><small>{C.rCheiaNota.replace('{p}', brl(res.k.c[1], true)).replace('{m}', res.k.c[3]).replace('{r}', brl(res.k.c[1] * 3))}</small></div>
+                <div><dt>{C.rCheia}</dt><dd className="hi-num">{brl(res.k.c[0])}<small>{C.rCheiaNota.replace('{p}', brl(res.k.c[1], true)).replace('{m}', res.k.c[3]).replace('{r}', brl(res.k.c[1] * 3))}</small></dd></div>
               </dl>
               {res.k.meia && res.k.meia[0] > res.k.c[0] && <p className="rxh-meia">{C.rMeiaLinha.replace('{c}', brl(res.k.meia[0])).replace('{p}', brl(res.k.meia[2], true)).replace('{cheia}', brl(res.k.meia[1], true)).replace('{r}', brl(res.k.meia[1] * 3))}</p>}
-              <label className="rxh-nome"><span className="rotulo">{C.nomeL}</span><input value={nome} onChange={(e) => setNome(e.target.value.slice(0, 18))} placeholder={C.nomePh} autoComplete="given-name" /></label>
+              <label className="rxh-nome"><span className="rotulo">{C.nomeL}</span><input value={nome} onChange={(e) => setNome(Array.from(e.target.value).slice(0, 18).join(''))} placeholder={C.nomePh} autoComplete="given-name" /></label>
               <div className="ci-acoes">
                 <a className="bt bt-ouro" href={res.link} target="_blank" rel="noopener" onClick={() => track('raiox_abrir', {})}>{C.abrir}</a>
                 <a className="ci-link" href={wa(C.msg.replace('{perfil}', res.pNome).replace('{credito}', brl(res.k.c[0])).replace('{mes}', FAIXA[r.mes] || ''))} target="_blank" rel="noopener noreferrer">{C.levar}</a>

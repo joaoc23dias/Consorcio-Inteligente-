@@ -115,7 +115,7 @@ export const CARTAS_DEPOIMENTOS = [
 
 export const CARTAS_CASOS = [
   {
-    video: '/casos/caso-paulo-investidor.mp4',
+    video: '/casos/caso-paulo-v2.mp4',
     poster: '/casos/caso-paulo-investidor.jpg',
     cliente: 'Paulo',
     profissao: 'Corretor de seguros',

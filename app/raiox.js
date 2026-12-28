@@ -1,6 +1,6 @@
 // Raio-X Patrimonial: as contas do presente lacrado, a partir das 5 respostas.
 // Fontes: tabela HS Consórcios (Gaia Group, nov/2026); Regulamento HS item 60.1 (renda de 3x o aporte);
-// financiamento de imóvel: Caixa SBPE 12,05% a.a. + TR, média set/2026 (Banco Central);
+// financiamento de imóvel: Caixa SBPE TR (SFH), mínima de 10,99% a.a. + TR (B3 Bora Investir, mar/2026);
 // financiamento de veículo: 26,42% a.a., média ago/2026 (Banco Central, série 20749).
 
 // [crédito, aporte integral, 1/2 aporte, prazo]
@@ -28,7 +28,7 @@ export const VEICULO = [
   [700000, 5799.5, 2900.1, 140], [800000, 6628, 3314.4, 140],
 ];
 const FIN = {
-  imovel: { taxa: 0.1205, meses: 360, entrada: 0.2, fonte: 'Caixa, SBPE: 12,05% ao ano + TR, média de setembro de 2026 (Banco Central). TR não incluída.' },
+  imovel: { taxa: 0.1099, meses: 360, entrada: 0.2, fonte: 'Caixa, SBPE (SFH): a partir de 10,99% ao ano + TR, taxa publicada em março de 2026. TR não incluída.' },
   veiculo: { taxa: 0.2642, meses: 48, entrada: 0.2, fonte: 'Média de mercado: 26,42% ao ano, agosto de 2026 (Banco Central, série 20749).' },
 };
 // folga mensal: ponto médio de cada faixa respondida
@@ -46,10 +46,21 @@ export const PERGUNTAS = [
 export const brl = (v, cents = false) =>
   'R$ ' + Number(v).toLocaleString('pt-BR', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
 
+// Imóvel: exemplo com reajuste de 5% ao ano (o índice e a regra estão no contrato).
+// Veículo acompanha o preço do bem, sem percentual fixo, por isso fica sem projeção.
+export const REAJUSTE_EXEMPLO = 0.05;
+export function totalConsorcio(parcela, prazo, tipo) {
+  if (tipo !== 'imovel') return parcela * prazo;
+  let t = 0;
+  for (let m = 0; m < prazo; m++) t += parcela * (1 + REAJUSTE_EXEMPLO) ** Math.floor(m / 12);
+  return t;
+}
+
 export function perfil(r) {
-  if ((r.tempo === 'ja' || r.tempo === '12m') && (r.rec === '30' || r.rec === '31' || r.pri === 'vel')) return ['O Acelerador', 'Você quer o crédito logo e tem como acelerar.'];
-  if (r.pri === 'cres' || r.obj === 'renda' || r.obj === 'empresa') return ['O Construtor de Patrimônio', 'Você pensa em patrimônio como algo que se soma, um bem depois do outro.'];
-  if (r.pri === 'custo' || r.tempo === 'plano') return ['O Estrategista', 'Você prefere decidir com calma e pagar menos no total.'];
+  // A prioridade que a pessoa marcou manda no perfil.
+  if (r.pri === 'vel') return ['O Acelerador', r.rec === '30' || r.rec === '31' ? 'Você quer usar o crédito logo e já tem recursos para o lance.' : 'Você quer usar o crédito logo, e o caminho passa por uma estratégia de lance.'];
+  if (r.pri === 'cres') return ['O Construtor de Patrimônio', 'Você pensa em patrimônio como algo que se soma, um bem depois do outro.'];
+  if (r.pri === 'custo') return ['O Estrategista', 'Para você, pagar menos no total pesa na decisão.'];
   return ['O Guardião', 'Para você, segurança vem antes de qualquer pressa.'];
 }
 
@@ -67,7 +78,7 @@ export function calcula(r) {
   const i = Math.pow(1 + f.taxa, 1 / 12) - 1;
   const pmt = (valor * i) / (1 - Math.pow(1 + i, -f.meses));
   const fin = { entrada: c[0] * f.entrada, pmt, meses: f.meses, total: pmt * f.meses + c[0] * f.entrada, fonte: f.fonte };
-  const total = c[1] * c[3];
+  const total = totalConsorcio(c[1], c[3], tipo);
   const cons = { total, pct: total / c[0] - 1 };
   return { tipo, bem: tipo === 'veiculo' ? 'veículo' : 'imóvel', folga, c, meia, jogada, fin, cons };
 }
@@ -75,12 +86,12 @@ export function calcula(r) {
 export function jogadas(r, k) {
   const { c, jogada: j } = k;
   const b = [];
-  if (r.rec === '30' || r.rec === '31') {
+  if (r.rec === '31') {
     b.push(['Lance fixo com recursos próprios', `Você tem recursos para disputar o lance fixo de 30% sem tirar nada da carta. Numa carta de ${brl(c[0])}, o lance seria de ${brl(c[0] * 0.3)}, e o crédito liberado continua sendo ${brl(c[0])}. Aumenta as suas chances nas assembleias, sem data garantida.`]);
-  } else if (r.rec === '10') {
+  } else if (r.rec === '10' || r.rec === '30') {
     b.push(['Lance combinado', `Os recursos que você tem guardados cobrem parte do lance. O restante pode sair da própria carta, com a alavancagem estratégica de até 30%. Numa carta de ${brl(c[0])}, um lance de 30% soma ${brl(c[0] * 0.3)}: uma parte sua, uma parte da carta. A parte que sai da carta reduz o crédito que você recebe.`]);
   } else {
-    b.push(['Alavancagem estratégica, sem capital próprio', 'Mesmo sem recursos guardados, dá para disputar o lance usando até 30% da própria carta. Por isso a carta é dimensionada para que os 70% que ficam cubram o que você quer conquistar.']);
+    b.push(['Alavancagem estratégica, sem capital próprio', 'Mesmo sem recursos guardados, dá para disputar o lance usando até 30% da própria carta. Nesse caso o crédito que você recebe fica menor, e essa conta é feita no diagnóstico antes de escolher o valor.']);
   }
   if (j && j[0] !== c[0]) {
     b.push(['A jogada para o seu caso', `Uma carta de ${brl(j[0])}, com ½ parcela de ${brl(j[2], true)} até a contemplação, cabe no seu mês. Com o lance de 30% saindo da própria carta, ficam cerca de ${brl(j[0] * 0.7)} para o seu objetivo. Depois da contemplação, a parcela passa a ser de pelo menos ${brl(j[1], true)}, e isso entra na conta do diagnóstico.`]);
