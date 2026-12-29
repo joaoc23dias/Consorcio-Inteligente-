@@ -47,10 +47,10 @@ const preenche = async (p) => {
   await p.check('#diagnostico input[name="ok"]');
 };
 const enviar = (p) => p.click('.ag-enviar');
-// Responde uma pergunta do Raio-X: botão, ou o valor digitado.
-const responde = async (p, i, valor = '1500') => {
+// Responde uma pergunta do Raio-X: botão, ou o crédito na lista.
+const responde = async (p, i, credito) => {
   await p.waitForTimeout(450);
-  if (await p.locator('.rxh-valor').count()) { await p.fill('.rxh-valor input', valor); await p.click('.rxh-valor button'); return; }
+  if (await p.locator('.rxh-valor').count()) { await p.selectOption('.rxh-valor select', credito || { index: 3 }); await p.click('.rxh-valor button'); return; }
   await p.locator('.rxh-ops button').nth(i).click();
 };
 
@@ -188,7 +188,7 @@ test('Raio-X: o resultado vai junto para o formulário', async () => {
   const { pagina, leads, fecha } = await abre('/');
   await pagina.click('.rxh-inicio button');
   for (let i = 0; i < 5; i++) await responde(pagina, 0);
-  assert.match(await texto(pagina, '.rxh-res dl'), /Com parcela cheia[\s\S]*Com ½ parcela/);
+  assert.match(await texto(pagina, '.rxh-res dl'), /Parcela cheia[\s\S]*Com ½ parcela/);
   await pagina.click('.rxh-res >> text=Levar esta conta para o diagnóstico');
   assert.match(await texto(pagina, '.ag-plano'), /Raio-X: imóvel para morar/);
   // Barra do navegador recolhendo no celular não pode trocar a conta levada.
@@ -200,18 +200,6 @@ test('Raio-X: o resultado vai junto para o formulário', async () => {
   await pagina.locator('.ag-feito').waitFor();
   assert.match(leads[0].respostas['Simulação'], /Raio-X/);
   await fecha();
-});
-
-test('Raio-X: valor entre a ½ parcela e a cheia mostra só a ½; abaixo disso não há carta', async () => {
-  for (const [valor, esperado] of [['400', /não há carta nesse valor[\s\S]*R\$\s100\.000/], ['300', /não há carta na tabela/]]) {
-    const { pagina, fecha } = await abre('/');
-    await pagina.click('.rxh-inicio button');
-    await responde(pagina, 0);
-    await responde(pagina, 0, valor);
-    for (let i = 2; i < 5; i++) await responde(pagina, 0);
-    assert.match(await texto(pagina, '.rxh-res'), esperado);
-    await fecha();
-  }
 });
 
 test('Início no celular: há agendar ou WhatsApp ao longo da página', async () => {
@@ -232,16 +220,20 @@ test('Início no celular: há agendar ou WhatsApp ao longo da página', async ()
   await fecha();
 });
 
-test('Raio-X: o prazo longo só aparece quando alcança uma carta maior', async () => {
-  for (const [valor, aparece] of [['8000', true], ['1500', false]]) {
+test('Raio-X: a lista só tem créditos da tabela, e o segundo prazo aparece onde existe', async () => {
+  for (const [credito, aparece] of [['1500000', true], ['300000', false]]) {
     const { pagina, fecha } = await abre('/');
     await pagina.click('.rxh-inicio button');
     await responde(pagina, 0);
-    await responde(pagina, 0, valor);
+    await pagina.waitForTimeout(450);
+    const lista = await pagina.locator('.rxh-valor option:not([disabled])').evaluateAll((o) => o.map((x) => Number(x.value)));
+    assert.equal(lista[0], 100000);
+    assert.equal(lista.at(-1), 1500000);
+    await responde(pagina, 0, credito);
     for (let i = 2; i < 5; i++) await responde(pagina, 0);
-    const t = await texto(pagina, '.rxh-res dl');
-    if (aparece) assert.match(t, /Em 240 meses, o mesmo valor alcança R\$\s1\.500\.000, parcela de R\$\s7\.749,00/);
-    else assert.doesNotMatch(t, /o mesmo valor alcança/);
+    const t = await texto(pagina, '.rxh-res');
+    if (aparece) assert.match(t, /Também em 240 meses: parcela cheia de R\$\s7\.749,00/);
+    else assert.doesNotMatch(t, /Também em/);
     await fecha();
   }
 });

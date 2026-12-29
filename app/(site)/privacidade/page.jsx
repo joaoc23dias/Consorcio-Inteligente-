@@ -26,7 +26,7 @@ export default function Privacidade() {
             <h2>Quais dados coletamos</h2>
             <ul>
               <li>Os que você informa nos formulários: nome, WhatsApp, cidade, objetivo e horário preferido para contato.</li>
-              <li>O valor mensal que você digita no Raio-X. Ele vai no link do seu documento e, quando você decide enviar o resultado, também na mensagem ou no contato.</li>
+              <li>O valor de crédito que você escolhe no Raio-X. Ele vai no link do seu documento e, quando você decide enviar o resultado, também na mensagem ou no contato.</li>
               <li>As respostas do Raio-X Patrimonial, do simulador e das perguntas da página de cartas, quando você decide enviá-las pelo WhatsApp ou deixar o seu contato.</li>
               <li>A página de onde o contato foi enviado e, se houver, a campanha de origem (parâmetros UTM).</li>
               <li>Os valores que você escolhe no simulador, quando decide enviá-los pelo WhatsApp ou deixar o seu contato.</li>

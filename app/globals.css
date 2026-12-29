@@ -434,7 +434,7 @@ summary::after { color: var(--green); }
 .rx-expl { font-size: 11pt; color: #C3D7D0; max-width: 140mm; }
 .rx-cartas { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin: 4mm 0; border-top: 1px solid #2E5A4C; border-bottom: 1px solid #2E5A4C; padding: 4mm 0; }
 .rx .rx-cartas p { margin: 0; }
-.rx-cartas > div > p:not(.rx-k):not(.rx-numero):not(.rx-expl) { display: flex; justify-content: space-between; gap: 3mm; padding: 1.2mm 0; }
+.rx-cartas > div > p:not(.rx-k) { display: flex; justify-content: space-between; gap: 3mm; padding: 1.2mm 0; }
 .rx-cartas span { font-size: 8.4pt; color: #C9D3CE; }
 .rx-cartas b { font-size: 10.6pt; color: #F4EFE6; }
 .rx .rx-segredo { max-width: none; margin-bottom: 2mm; padding: 2.5mm 4mm; font-size: 8.8pt; line-height: 1.45; color: #C9D3CE; background: rgba(205,166,98,.08); border: 1px solid rgba(205,166,98,.22); border-radius: 2.5mm; }
@@ -743,4 +743,3 @@ a.marca{min-height:44px}
 /* Tempos de animação do design system */
 :root{--t-toque:160ms; --t-muda:250ms; --t-troca:300ms}
 .rx .rx-faixa b { white-space: nowrap; }
-.rx .rx-cartas p.rx-longo { display: block; margin-top: 2mm; font-size: 8.4pt; line-height: 1.45; color: #F4EFE6; }

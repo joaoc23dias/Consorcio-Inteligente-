@@ -103,24 +103,22 @@ export const DUV = {
 
 export const RX = {
   h2: 'Em 5 perguntas, o seu Raio-X Patrimonial aparece aqui na tela',
-  lead: 'Você conta o que quer conquistar, quanto cabe no seu mês e o que tem para lance. O Raio-X mostra a carta que essa parcela comporta pela tabela HS e o perfil de estratégia que combina com você.',
+  lead: 'Você conta o que quer conquistar, o crédito que deseja e o que tem para lance. O Raio-X mostra a parcela cheia e a ½ parcela dessa carta pela tabela HS e o perfil de estratégia que combina com você.',
   cta: 'Começar o meu Raio-X', meta: '5 perguntas · menos de 1 minuto · resultado na tela',
   prog: 'Pergunta {n} de {t}', voltar: 'Voltar uma pergunta',
   pronto: 'Feito com as suas 5 respostas e a tabela HS.',
-  mesPh: 'Valor em reais, por mês', mesBt: 'Continuar', mesErro: 'Digite o valor que cabe no seu mês.',
-  rCheia: 'Com parcela cheia', rCheiaNota: 'parcela de {p}, {m} meses; renda mínima de {r} para liberar o crédito',
-  rMeia: 'Com ½ parcela', rMeiaNota: '½ parcela de {p} até a contemplação; depois, a partir de {cheia} por mês, {m} meses; renda mínima de {r}',
-  rSemCheia: 'Com parcela cheia, não há carta nesse valor.',
+  credPh: 'Escolha o valor', credBt: 'Continuar', credErro: 'Escolha um valor da lista.',
+  rCred: 'Crédito escolhido',
+  rCheia: 'Parcela cheia', rCheiaNota: '{m} meses; renda mínima de {r} para liberar o crédito',
+  rMeia: 'Com ½ parcela', rMeiaNota: 'até a contemplação; depois, a partir de {cheia} por mês',
   rMeiaExp: 'A ½ parcela vale até a contemplação. Depois, a diferença é diluída nas parcelas restantes, o que aumenta a parcela, ou abatida do crédito.',
-  rLongoCheia: 'Em {m} meses, o mesmo valor alcança {c}, parcela de {p}, com custo total maior.',
-  rLongoMeia: 'Em {m} meses, o mesmo valor alcança {c}, ½ parcela de {p} até a contemplação, com custo total maior.',
-  semCarta: 'Com {v} por mês, não há carta na tabela da HS.',
+  rAlt: 'Também em {m} meses: parcela cheia de {p} ou ½ parcela de {h}, com custo total maior.',
   nomeL: 'Seu primeiro nome, para o Raio-X completo', nomePh: 'Opcional',
   abrir: 'Abrir o Raio-X completo', levar: 'Enviar meu Raio-X pelo WhatsApp',
-  msg: 'Olá, João. Fiz o Raio-X Patrimonial no site: perfil {perfil}, carta de {credito}. No meu mês cabe {mes}. Quero levar para o diagnóstico.',
+  msg: 'Olá, João. Fiz o Raio-X Patrimonial no site: perfil {perfil}, carta de {credito}. Quero levar para o diagnóstico.',
   nota: 'Valores da tabela HS, sem o reajuste anual. Contemplação pela Loteria Federal ou por lance, sem data garantida.',
   ficha: 'Raio-X Patrimonial', fichaAria: 'As suas respostas', fichaN: '{n} de 5', fichaOk: 'pronto',
-  campos: { obj: 'Objetivo', mes: 'No mês', tempo: 'Prazo', rec: 'Para lance', pri: 'Prioridade' },
+  campos: { obj: 'Objetivo', cred: 'Crédito', tempo: 'Prazo', rec: 'Para lance', pri: 'Prioridade' },
 };
 
 export const AG = {
