@@ -1,6 +1,6 @@
 # Etapa 06: registro da implementação
 
-Branch `etapa6-implementacao`, criada a partir de `etapa5-base`. Nada publicado nem enviado ao GitHub.
+Branch `etapa6-implementacao`, criada a partir de `etapa5-base`. Enviada ao GitHub só para gerar prévia na Vercel. Nada publicado em produção.
 
 ## Onde está cada coisa
 - `app/components/layout/`: cabeçalho, rodapé, navegação, migalhas, selos.
@@ -23,3 +23,14 @@ A branch `test/cloudflare-migration` é anterior a esta etapa. A migração prec
 - Sem otimização de imagem da Vercel; limite de CPU do plano grátis e Safari real não testados.
 - Recadastrar as variáveis do aviso de lead; trocar domínio, endereços canônicos e texto de privacidade.
 - Qualquer push cria prévia nos dois projetos da Vercel.
+
+## Ajustes finais (29/12/2026)
+- Raio-X mostra também a ½ parcela da mesma carta.
+- Dúvidas ganhou o link "Simular um plano".
+- Depois do envio, o foco do teclado vai para a resposta do formulário.
+
+## Em aberto
+- Envio real de teste, iPhone, Safari e leitor de tela.
+- Segundo aviso de lead (CallMeBot), domínio, títulos e medição do funil.
+- Cerca de 50 regras `!important` no CSS.
+- Sem registro de Skills executadas nesta etapa; houve um agente de revisão independente.
