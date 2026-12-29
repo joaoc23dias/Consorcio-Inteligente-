@@ -49,6 +49,13 @@
 .hi .metodo-etapas li::before{display:block; margin-bottom:12px; font-size:var(--t-sub)}
 .hi .metodo-etapas h3{font-size:var(--t-sub)}
 
+.hi .regua{margin:32px 0 0}
+.hi .regua-tracos{display:flex; justify-content:space-between; align-items:flex-end; height:44px}
+.hi .regua-tracos i{width:2px; height:100%; background:#8AA398}
+.hi .regua-tracos i.ate{background:var(--ouro)}
+.hi .regua-pontas{display:flex; justify-content:space-between; margin-top:8px; font-size:var(--t-nota); color:var(--ink-soft); font-variant-numeric:tabular-nums}
+.hi .regua figcaption{margin-top:12px; font-size:var(--t-nota); line-height:1.6; color:var(--ink-soft)}
+
 /* 03 Simulador de previdência (awwwards) e Linear: um painel de produto, entradas à esquerda, número grande e gráfico à direita */
 .inicio5 .hi-topo{background:var(--ink)}
 .inicio5 .topo-grade{gap:0; grid-template-columns:minmax(0,4fr) minmax(0,8fr); align-items:stretch; border:1px solid rgba(243,239,230,.14); border-radius:var(--raio); overflow:hidden; max-width:1200px}
