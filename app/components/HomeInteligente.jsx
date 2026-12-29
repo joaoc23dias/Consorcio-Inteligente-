@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import { PRAZO_ALT, NOTA_PRAZO } from '../content';
+import { PRAZO_ALT, NOTA_PRAZO, TABELA_HS } from '../content';
 import './../home-inteligente.css';
 import './../cinco-secoes.css';
 
@@ -16,16 +16,17 @@ function iniciar() {
   const waMsg = (t) => 'https://wa.me/5519998187567?text=' + encodeURIComponent(t);
   document.querySelectorAll('.hi .wa').forEach((a) => a.href = waMsg('Olá, João. Vim pelo seu site e quero agendar meu diagnóstico patrimonial.'));
 
-  // Tabela HS conferida (dez/2026): crédito, parcela integral, ½ parcela, prazo
+  // Valores da tabela HS (app/lib/tabela.js): crédito, parcela integral, ½ parcela, prazo
+  const linhas = (bem, ...creditos) => creditos.map((c) => TABELA_HS[bem].find((l) => l[0] === c));
   const ICO = {
     casa: '<svg viewBox="0 0 120 84" width="120" height="84" aria-hidden="true"><line x1="4" y1="80" x2="116" y2="80"/><polyline points="18,80 18,40 60,10 102,40 102,80"/><polyline points="10,46 60,8 110,46"/><rect x="50" y="52" width="20" height="28"/><rect x="26" y="48" width="16" height="14"/><rect x="78" y="48" width="16" height="14"/><polyline points="80,24 80,12 90,12 90,31"/></svg>',
     carro: '<svg viewBox="0 0 120 64" width="120" height="64" aria-hidden="true"><line x1="4" y1="60" x2="116" y2="60"/><path d="M10 46 V36 Q10 30 18 29 L34 27 L46 14 Q49 11 54 11 H80 Q86 11 90 15 L102 27 Q112 29 112 37 V46 Q112 48 110 48 H100"/><path d="M38 48 H82"/><path d="M20 48 H12 Q10 48 10 46"/><circle cx="29" cy="48" r="9"/><circle cx="91" cy="48" r="9"/><path d="M42 27 L52 16 H64 V27 Z"/><path d="M70 16 H80 Q84 16 86 19 L94 27 H70 Z"/></svg>',
     predio: '<svg viewBox="0 0 120 92" width="120" height="92" aria-hidden="true"><line x1="4" y1="88" x2="116" y2="88"/><rect x="18" y="20" width="40" height="68"/><rect x="64" y="40" width="38" height="48"/><line x1="38" y1="20" x2="38" y2="8"/><line x1="26" y1="32" x2="34" y2="32"/><line x1="42" y1="32" x2="50" y2="32"/><line x1="26" y1="44" x2="34" y2="44"/><line x1="42" y1="44" x2="50" y2="44"/><line x1="26" y1="56" x2="34" y2="56"/><line x1="42" y1="56" x2="50" y2="56"/><line x1="26" y1="68" x2="34" y2="68"/><line x1="42" y1="68" x2="50" y2="68"/><line x1="72" y1="52" x2="80" y2="52"/><line x1="86" y1="52" x2="94" y2="52"/><line x1="72" y1="64" x2="80" y2="64"/><line x1="86" y1="64" x2="94" y2="64"/><rect x="34" y="76" width="8" height="12"/><rect x="79" y="76" width="8" height="12"/></svg>'
   };
   const T = {
-    imovel: { nome: 'Imóvel', botao: 'Comprar imóvel', bem: 'casa', linhas: [[100000, 683.20, 341.50, 180], [200000, 1230.00, 615.00, 200], [300000, 1845.00, 922.50, 200], [500000, 2795.00, 1397.50, 220], [1000000, 5590.90, 2795.00, 220]] },
-    veiculo: { nome: 'Veículo', botao: 'Trocar de veículo', bem: 'carro', linhas: [[50000, 580.00, 290.00, 100], [100000, 1160.00, 580.00, 100], [200000, 1933.33, 966.67, 120], [300000, 2899.80, 1449.90, 120], [500000, 4142.50, 2071.50, 140]] },
-    investir: { nome: 'Patrimônio', botao: 'Formar patrimônio', bem: 'predio', renda: 1, linhas: [[300000, 1845.00, 922.50, 200], [500000, 2795.00, 1397.50, 220], [1000000, 5590.90, 2795.00, 220], [1500000, 8386.00, 4193.00, 220]] }
+    imovel: { nome: 'Imóvel', botao: 'Comprar imóvel', bem: 'casa', linhas: linhas('imovel', 100000, 200000, 300000, 500000, 1000000) },
+    veiculo: { nome: 'Veículo', botao: 'Trocar de veículo', bem: 'carro', linhas: linhas('veiculo', 50000, 100000, 200000, 300000, 500000) },
+    investir: { nome: 'Patrimônio', botao: 'Formar patrimônio', bem: 'predio', renda: 1, linhas: linhas('imovel', 300000, 500000, 1000000, 1500000) }
   };
   // meses múltiplos de 12: o marcador cai sempre na borda de uma barra
   const CEN = [['cedo', 'Cedo', () => 12], ['meio', 'No meio', (n) => Math.round(n / 24) * 12], ['tarde', 'E se demorar?', (n) => n - 24]];

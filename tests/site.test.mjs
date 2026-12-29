@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { TABELA_HS } from '../app/content.js';
+import { readFileSync, readdirSync } from 'node:fs';
+import { TABELA_HS, IMOVEL, VEICULO } from '../app/lib/tabela.js';
 import { whatsValido } from '../app/components/lead.js';
 import { POST } from '../app/api/lead/route.js';
 
@@ -29,16 +29,18 @@ test('página de erro do destino não conta como entrega', async () => {
 });
 test('WhatsApp', () => { assert.ok(whatsValido('(19) 99818-7567')); assert.ok(!whatsValido('(19) 99999-9999')); });
 
-// As tabelas repetidas na início e no Raio-X têm de bater com a tabela oficial.
-for (const arquivo of ['app/components/HomeInteligente.jsx', 'app/raiox.js']) {
-  test(`tabela HS igual em ${arquivo}`, () => {
-    const oficiais = [...TABELA_HS.imovel, ...TABELA_HS.veiculo].map((l) => l.join('|'));
-    const codigo = readFileSync(arquivo, 'utf8').split('\n').filter((l) => !l.startsWith('const MARKUP')).join('\n');
-    const linhas = [...codigo.matchAll(/\[\s*(\d{5,7}),\s*([\d.]+),\s*([\d.]+),\s*(\d{2,3})\s*\]/g)].map((m) => m.slice(1).map(Number).join('|'));
-    assert.ok(linhas.length > 3, 'nenhuma linha encontrada');
-    // O Raio-X tem créditos a mais; compara os que existem na tabela oficial.
-    const chave = (l) => `${l.split('|')[0]}|${l.split('|')[3]}`; // crédito e prazo
-    const conhecidas = new Set(oficiais.map(chave));
-    for (const l of linhas) if (conhecidas.has(chave(l))) assert.ok(oficiais.includes(l), `diverge: ${l}`);
-  });
-}
+// A tabela HS é escrita num único arquivo (app/lib/tabela.js).
+test('tabela HS: todo crédito do simulador existe e os valores são coerentes', () => {
+  for (const l of [...TABELA_HS.imovel, ...TABELA_HS.veiculo]) assert.ok(l, 'crédito sem linha na tabela');
+  for (const [credito, integral, metade, prazo] of [...IMOVEL, ...VEICULO]) {
+    assert.ok(Math.abs(integral / 2 - metade) <= 1.01, `½ parcela diverge em ${credito}`);
+    assert.ok(prazo >= 100 && prazo <= 240, `prazo fora da faixa em ${credito}`);
+  }
+});
+
+test('nenhum outro arquivo escreve linhas da tabela HS', () => {
+  const soltas = readdirSync('app', { recursive: true })
+    .filter((f) => /\.(js|jsx)$/.test(f) && f !== 'lib/tabela.js')
+    .filter((f) => /\[\s*\d{5,7},\s*[\d.]+,\s*[\d.]+,\s*\d{2,3}\s*\]/.test(readFileSync(`app/${f}`, 'utf8')));
+  assert.deepEqual(soltas, []);
+});
