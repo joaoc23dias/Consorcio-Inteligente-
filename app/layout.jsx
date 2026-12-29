@@ -1,3 +1,4 @@
+import './styles/tokens.css';
 import './globals.css';
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource/instrument-serif/400-italic.css';

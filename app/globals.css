@@ -2,48 +2,6 @@
    JOÃO DIAS · CONSÓRCIO INTELIGENTE
    Identidade dez/2026: verde pinho, marfim e ouro
    ============================================ */
-:root {
-  --bg: #F3EFE6;
-  --bg-alt: #EAE4D7;
-  --surface: #FFFFFF;
-  --ink: #12231D;
-  --ink-soft: #3F534B;
-  --ink-muted: #56695F;
-  --green: #1E4A3D;
-  --green-hover: #2A5C4C;
-  --gold: #8A6A2F;
-  --gold-light: #CDA662;
-  /* Tons claros de apoio (antes azul-gelo), agora na família do verde pinho */
-  --ice: #D3E2D8;
-  --ice-bg: #EEF3EE;
-  --ice-line: #CBDCD1;
-  --ice-ink: #1E4A3D;
-  --rule: #DED7C8;
-  --rule-strong: #CBC3B2;
-  --on-green: #F4EFE6;
-  --on-green-soft: #C9D3CE;
-  --serif: 'Instrument Serif', 'Serif reserva', Georgia, 'Times New Roman', serif;
-  --sans: 'Montserrat Variable', 'Sans reserva', 'Helvetica Neue', Arial, sans-serif;
-  --brand: 'Montserrat Variable', 'Helvetica Neue', Arial, sans-serif;
-  --mono: 'Montserrat Variable', 'Helvetica Neue', Arial, sans-serif;
-  /* Identidade Consórcio Inteligente: verde pinho 60, marfim 30, ouro 10 */
-  --pinho: #1E4A3D;
-  --pinho-escuro: #0F2C24;
-  --marfim: #F3EFE6;
-  --ouro: #CDA662;
-  --ouro-claro: #E8C480;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  /* Seis tamanhos de letra */
-  --t-manchete: clamp(42px, 5.4vw, 68px);
-  --t-titulo: clamp(30px, 3.4vw, 46px);
-  --t-sub: 22px;
-  --t-texto: 16px;
-  --t-apoio: 14px;
-  --t-nota: 13px;
-  --raio: 20px;
-  --raio-sm: 12px;
-  --ease: cubic-bezier(.16, 1, .3, 1);
-}
 *, *::before, *::after { box-sizing: border-box; }
 html { color-scheme: light; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
@@ -81,8 +39,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .btn-pri::before { background: var(--ink); }
 .btn-pri:hover { color: var(--on-green); }
 /* Seta aninhada: o ponto dourado que guia o olhar para a ação */
-.btn-pri:not(.btn-sm):not(.btn-ico)::after { content: ''; flex: none; width: 36px; height: 36px; margin: 0 -22px 0 16px; border-radius: 50%; background: var(--gold-light) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231E4A3D' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E") center / 15px no-repeat; transition: transform .6s var(--ease); }
-.btn-pri:not(.btn-sm):not(.btn-ico):hover::after { transform: translateX(3px) rotate(-45deg); }
 .btn-sm { min-height: 44px; padding: 0 22px; }
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn::before, .btn::after { transition: none !important; }
@@ -169,7 +125,6 @@ p, li, dd, figcaption { text-wrap: pretty; }
 /* Transição: o painel nasce recortado com cantos arredondados e se abre até a borda conforme a rolagem */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
-    @keyframes painel-abre { from { clip-path: inset(0 4% round 32px); } to { clip-path: inset(0 0 round 0); } }
   }
 }
 /* Texto que acende palavra por palavra conforme a leitura avança */
@@ -177,13 +132,11 @@ p, li, dd, figcaption { text-wrap: pretty; }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    @keyframes scrub-rp { from { --rp: 0; } to { --rp: 1; } }
   }
 }
 /* Imagens se revelam por recorte, como uma cortina */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes sobe { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-  @keyframes cortina { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 }
 /* Formas coerentes com os botões em pílula */
 .input { border-radius: 10px; transition: border-color .3s var(--ease), box-shadow .3s var(--ease); }
@@ -232,11 +185,8 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .mesa .btn-pri { background: var(--gold-light); color: var(--ink); }
 .mesa .btn-pri::before { background: #DCC491; }
 .mesa .btn-pri:hover { color: var(--ink); }
-.mesa .btn-pri:not(.btn-sm):not(.btn-ico)::after { background-color: var(--pinho); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23C9A86A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E"); }
 .mesa a:focus-visible { outline-color: var(--gold-light); }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes aproxima { from { transform: scale(1.08); opacity: .4; } to { transform: none; opacity: 1; } }
-  @keyframes sobe-j { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
   @keyframes sobe { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 }
 @media (max-width: 960px) {
@@ -280,7 +230,6 @@ summary { font-weight: 550; }
 .barra-mobile { background: rgba(15,44,36,.96) !important; border-top-color: rgba(201,168,106,.2) !important; }
 .barra-mobile .btn-pri { background: var(--gold-light); color: var(--ink); }
 .barra-mobile .btn-pri::before { background: #DCC491; }
-.barra-mobile .btn-pri:not(.btn-sm):not(.btn-ico)::after { background-color: var(--pinho); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23CDA662' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E"); }
 .num, .h1, .h2, .h3 { font-variant-numeric: lining-nums proportional-nums !important; }
 body { font-feature-settings: normal; }
 /* ============ MARCA: Gaia em branco + João Dias | Consórcio Inteligente ============ */
@@ -333,29 +282,22 @@ body { font-feature-settings: normal; }
 /* Aba lateral Simule, no formato do site da HS */
 /* ============ QUAL É A SUA ESTRATÉGIA? ============ */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes estr-entra { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
 }
 /* Método: as quatro etapas dentro da mesma seção */
 /* ============ Estratégia v2: camada tecnológica ============ */
 @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-@keyframes gira { to { --ang: 360deg; } }
 /* perfil montado ao vivo */
 .perfil { margin-top: 26px; padding: 18px 18px 16px; border-radius: var(--raio-sm); background: var(--ink); color: var(--marfim); }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(63,208,122,.55); } 100% { box-shadow: 0 0 0 8px rgba(63,208,122,0); } }
 }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes pisca { 50% { opacity: 0; } }
 }
 /* opções com tecla, preenchimento e confirmação */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes opcao-entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 }
 /* análise em etapas */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes varre { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
 }
-@keyframes gira-s { to { transform: rotate(360deg); } }
 /* mapa de decisão */
 .mapa { display: flex; align-items: center; gap: 0; margin-bottom: 20px; }
 @media (prefers-reduced-motion: no-preference) {
@@ -448,20 +390,15 @@ summary::after { color: var(--green); }
 .menu-movel li a[aria-current="page"] { color: var(--ice); }
 /* 2. Áreas de confiança: simulação e comparação sobre azul-gelo */
 /* ============ CENA VIVA: imagem com profundidade, luz e cursor ============ */
-@keyframes cena-corre { to { stroke-dashoffset: 0; } }
-@keyframes cena-faisca { 0%, 70%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); } 80% { opacity: .95; transform: scale(1) rotate(45deg); } 90% { opacity: 0; transform: scale(.4) rotate(90deg); } }
 /* João acompanha o cursor no sentido contrário do fundo: dá a profundidade */
 /* entrada: a cena se acende uma vez ao carregar */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes cena-acende { from { opacity: .35; transform: scale(1.06); } to { opacity: 1; transform: none; } }
 }
 /* cartas: ao entrar com o cursor, o véu escuro recua e a cena aproxima */
 /* vídeo da mesa: entra suave quando já pode tocar; com ele, os pulsos fixos
    saem de cena (o vídeo já tem a luz) e ficam só os que respondem ao cursor */
 /* ============ QUAL É A SUA ESTRATÉGIA: o presente lacrado ============ */
-@keyframes pres-pulsa { 50% { opacity: .25; } }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes pres-entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 }
 
 /* ============ RAIO-X: as 3 páginas do PDF ============ */
@@ -537,15 +474,12 @@ summary::after { color: var(--green); }
 /* presente lacrado, versão clara: o cartão segue o site; só a peça fica escura, como uma vitrine */
 /* topo: câmera deslizando devagar para a esquerda e a direita, e o cursor empurra mais no eixo horizontal */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes mesa-desliza { from { translate: -3.4% 0; } to { translate: 3.4% 0; } }
 }
 /* cartão do presente: borda dourada discreta */
 /* peça no celular: estado curto no topo e peça baixa até a pessoa começar */
 /* pouso dos bens no topo: cada um desce e assenta na mesa, com a sombra crescendo por baixo.
    Só roda com a classe ci-pouso no <html>; sem ela, a mesa já aparece montada. */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes bem-pousa { 0% { opacity: 0; transform: translateY(var(--p-alt)) scale(1.03); } 30% { opacity: 1; } 100% { opacity: 1; transform: none; } }
-  @keyframes bem-sombra { 0% { opacity: 0; transform: scale(.55); } 100% { opacity: 1; transform: none; } }
 }
 /* topo: o patrimônio protagoniza; João assina o texto com um retrato junto à apresentação.
    Sem deslize contínuo: só a reação suave ao cursor. */
@@ -572,10 +506,7 @@ summary::after { color: var(--green); }
 .garantia::before { content: ''; position: absolute; top: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--surface); border: 1px solid rgba(205,166,98,.7); transition: background .5s var(--ease), box-shadow .5s var(--ease); }
 .garantia:first-child::before { left: -4px; }
 .garantia:not(:first-child)::before { left: 28px; }
-@keyframes friso-corre { 0% { left: -22%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
-@keyframes no-acende { to { background: var(--gold-light); box-shadow: 0 0 0 4px rgba(205,166,98,.18), 0 0 14px rgba(205,166,98,.6); } }
 @media (max-width: 960px) {
-  @keyframes friso-corre-v { 0% { top: -22%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
   .garantia::before, .garantia:first-child::before, .garantia:not(:first-child)::before { left: -26px; top: 30px; }
 }
 
@@ -586,21 +517,16 @@ summary::after { color: var(--green); }
 
 /* resultado: peça da mesa, com o bem pousado sobre o vidro */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes sim-pousa { 0% { opacity: 0; transform: translateY(-22%); } 35% { opacity: 1; } 100% { opacity: 1; transform: none; } }
 }
 
 /* linha do tempo com o friso dourado */
-@keyframes friso-corre-v { 0% { top: -22%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
 
 /* comparativo: a coluna do consórcio em destaque */
 
 /* ===== Sobre no padrão da home ===== */
 
 /* região */
-@keyframes sb-desenha { to { stroke-dashoffset: 0; } }
-@keyframes sb-luz { 0% { stroke-dashoffset: .12; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { stroke-dashoffset: -1; opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes sb-pulsa { 0%, 100% { opacity: .5; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.15); } }
 }
 
 /* método */
@@ -608,7 +534,7 @@ summary::after { color: var(--green); }
 /* documentos */
 
 /* "Responda 5 perguntas": progresso no friso dourado, como no resto do site */
-@media (prefers-reduced-motion: no-preference) { @keyframes seg-pulsa { 50% { box-shadow: 0 0 0 12px rgba(205,166,98,.08), 0 10px 30px rgba(138,106,47,.18); } } }
+@media (prefers-reduced-motion: no-preference) { }
 
 /* ===== Carta do João no padrão da home ===== */
 
@@ -619,7 +545,6 @@ html { scroll-padding-top: 84px; scroll-padding-bottom: 100px; }
 /* bloco Antes de comprar */
 /* perguntas da cena: ponto pulsando sobre o objeto, filete e caixa ao lado, sem cobrir nada */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes cp-pulso { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.2); opacity: 0; } }
 }
 
 /* ============ IDENTIDADE CONSÓRCIO INTELIGENTE (dez/2026) ============
@@ -685,8 +610,6 @@ html { scroll-padding-top: 84px; scroll-padding-bottom: 100px; }
 /* Títulos de seção que estavam em Montserrat */
 
 /* Plano ao vivo: troca suave só quando a estrutura muda (imóvel e veículo trocam só o número) */
-@keyframes plano-troca { from { opacity: 0; transform: translateY(4px); } }
-@keyframes plano-fade { from { opacity: 0; } }
 /* Quatro objetivos: fio dourado acende no hover e no foco; resposta ao toque */
 
 /* ============================================================
@@ -738,7 +661,6 @@ html { scroll-padding-top: 84px; scroll-padding-bottom: 100px; }
 .selos-rodape { padding-bottom: 32px; margin-bottom: 32px; border-bottom: 1px solid var(--rule); }
 .hi .selos-confia { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--fio-escuro); }
 .hi .selos-quem { margin-top: 28px; }
-.hi .confia-selos { max-width: 1320px; margin: 0 auto; }
 .hi .selos-t { color: #33463F; }
 .rodape-nav a { padding-block: 11px; display: inline-block; }
 

@@ -1,0 +1,43 @@
+/* Tokens da identidade (docs/etapa4/DESIGN-SYSTEM.md): cores, fontes, tamanhos, cantos e curvas. */
+:root {
+  --bg: #F3EFE6;
+  --bg-alt: #EAE4D7;
+  --surface: #FFFFFF;
+  --ink: #12231D;
+  --ink-soft: #3F534B;
+  --ink-muted: #56695F;
+  --green: #1E4A3D;
+  --green-hover: #2A5C4C;
+  --gold: #8A6A2F;
+  --gold-light: #CDA662;
+  /* Tons claros de apoio (antes azul-gelo), agora na família do verde pinho */
+  --ice: #D3E2D8;
+  --ice-bg: #EEF3EE;
+  --ice-line: #CBDCD1;
+  --ice-ink: #1E4A3D;
+  --rule: #DED7C8;
+  --rule-strong: #CBC3B2;
+  --on-green: #F4EFE6;
+  --on-green-soft: #C9D3CE;
+  --serif: 'Instrument Serif', 'Serif reserva', Georgia, 'Times New Roman', serif;
+  --sans: 'Montserrat Variable', 'Sans reserva', 'Helvetica Neue', Arial, sans-serif;
+  --brand: 'Montserrat Variable', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'Montserrat Variable', 'Helvetica Neue', Arial, sans-serif;
+  /* Identidade Consórcio Inteligente: verde pinho 60, marfim 30, ouro 10 */
+  --pinho: #1E4A3D;
+  --pinho-escuro: #0F2C24;
+  --marfim: #F3EFE6;
+  --ouro: #CDA662;
+  --ouro-claro: #E8C480;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Seis tamanhos de letra */
+  --t-manchete: clamp(42px, 5.4vw, 68px);
+  --t-titulo: clamp(30px, 3.4vw, 46px);
+  --t-sub: 22px;
+  --t-texto: 16px;
+  --t-apoio: 14px;
+  --t-nota: 13px;
+  --raio: 20px;
+  --raio-sm: 12px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
