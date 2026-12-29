@@ -75,6 +75,8 @@ export default function SimuladorInteligente() {
             <p className="pi-sr" role="status">{tipo === 'imovel' ? 'Imóvel' : 'Veículo'} de {mil(credito)}: {brl2(antes)} por mês até a contemplação.</p>
             <div className="pi-bem"><LinhaBem nome={tipo === 'imovel' ? 'casa' : 'carro'} className="pi-ico" /><div><h2 className="hi-num">{tipo === 'imovel' ? 'Imóvel' : 'Veículo'} de {mil(credito)}</h2><p>{C.tabela} · {prazo} meses</p></div></div>
             <dl className="pi-leituras">
+              <div><dt>Carta de crédito</dt><dd className="hi-num">{brl0(credito)}<small>pela tabela HS</small></dd></div>
+              <div><dt>Prazo do plano</dt><dd className="hi-num">{prazo} meses<small>pela tabela HS</small></dd></div>
               <div className="pi-l-ouro"><dt>{C.rAntes}</dt><dd className="hi-num">{brl2(antes)}<small>{meia ? C.rAntesMeia : C.rAntesCheia}</small></dd></div>
               <div><dt>{C.rDepois}</dt><dd className="hi-num">{meia && <span className="pi-apartir">a partir de</span>}{brl2(integral)}<small>{meia ? C.rDepoisMeia : C.rDepoisCheia}</small></dd></div>
               <div><dt>{C.rRenda}</dt><dd className="hi-num">{brl0(integral * 3)}<small>{C.rRendaNota}</small></dd></div>

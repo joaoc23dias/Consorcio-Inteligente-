@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { calcula, perfil, jogadas, brl, decodifica, FAIXA, PERGUNTAS } from '../raiox';
 import { WHATSAPP, PRAZO_ALT, NOTA_PRAZO } from '../content';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
 
 // O Raio-X Patrimonial em 3 páginas A4. É o mesmo conteúdo do PDF que vai por e-mail;
 // aqui aparece na tela e pode ser salvo em PDF pela impressão do navegador.
@@ -24,7 +26,19 @@ export default function RaioX() {
   try { d = decodifica(codigo); } catch { d = null; }
   // O link é editável por qualquer pessoa: só aceitamos respostas que o questionário oferece.
   const valido = d && d.r && PERGUNTAS.every((p) => p.op.some(([v]) => v === d.r[p.id])) && typeof d.serie === 'string' && /^\d{5}$/.test(d.serie);
-  if (!valido) return <main className="rx-vazio"><p><b>João Dias · Consórcio Inteligente</b></p><h1>Este Raio-X não foi encontrado</h1><p>Responda 5 perguntas e monte o seu agora.</p><p><a className="rx-vazio-bt" href="/#estrategia">Fazer o meu Raio-X</a></p></main>;
+  if (!valido) return (
+    <>
+      <Header />
+      <main id="conteudo" className="rx-vazio">
+        <div>
+          <h1>Este Raio-X não foi encontrado</h1>
+          <p>Responda 5 perguntas e monte o seu agora.</p>
+          <p><a className="rx-vazio-bt" href="/#estrategia">Fazer o meu Raio-X</a></p>
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
 
   const { r, serie } = d;
   // O nome nunca vem do link, só do navegador de quem fez o questionário.
@@ -93,7 +107,7 @@ export default function RaioX() {
           <div><b>O histórico de lances do seu grupo</b><span>Cada grupo tem um comportamento. Mostro os lances recentes e onde a sua estratégia se encaixa.</span></div>
           <div><b>O momento de dar o lance</b><span>Lance fixo ou Fidelidade, e em qual assembleia. Isso define as suas chances, sem garantia de data.</span></div>
         </div>
-        <p className="rx-convite">Esse é o diagnóstico patrimonial: uma conversa presencial em Ribeirão Preto, São José do Rio Pardo ou Mococa, ou por vídeo. Você sai com o plano desenhado, decidindo seguir ou não.</p>
+        <p className="rx-convite">Esse é o diagnóstico patrimonial: uma conversa presencial em Ribeirão Preto, São José do Rio Pardo ou Mococa, ou por vídeo. Você recebe o plano por escrito no WhatsApp, no mesmo dia, e decide se segue ou não.</p>
         <a className="rx-cta" href={wa} target="_blank" rel="noopener noreferrer">Agendar o meu diagnóstico</a>
         <div className="rx-assina"><b>João Dias</b>Especialista em consórcio estratégico · Gaia Group · Consórcio Inteligente</div>
         <p className="rx-legal">Documento informativo, gerado a partir das respostas no site e da tabela de referência da HS Consórcios, sem caráter de proposta ou oferta. Consórcio não é investimento e não tem data de contemplação garantida. A liberação do crédito depende da análise cadastral e de renda da administradora (Regulamento HS, item 60.1). Valores sujeitos a reajuste e confirmados no atendimento. Você recebeu este documento porque o solicitou; para não receber mais contatos, é só avisar no WhatsApp (19) 99818-7567.{r.obj === 'renda' ? ' Renda do bem não garantida.' : ''}</p>

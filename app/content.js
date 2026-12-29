@@ -59,7 +59,7 @@ export const FAQ = [
   { q: 'Em quanto tempo sou contemplado?', a: 'Ninguém pode garantir uma data. A HS contempla todo mês, em assembleia, pela Loteria Federal e pelas modalidades de lance. No diagnóstico, montamos a estratégia de lance com os dados reais do grupo.' },
   { q: 'Consórcio tem juros?', a: 'Não tem juros. Os custos são a taxa de administração, o fundo de reserva e o seguro obrigatório depois da contemplação. Crédito e parcela são reajustados uma vez por ano. Tudo vem por escrito antes da assinatura.' },
   { q: 'Vocês trabalham com carta contemplada?', a: 'Sim. Para quem já tem entrada e quer o crédito agora, ou para quem contemplou e quer vender. A cotação é individual, direto no WhatsApp, na página Cartas contempladas.' },
-  { q: 'Quanto custa o diagnóstico patrimonial?', a: 'Nada. Você sai com crédito, parcela, prazo e estratégia de lance por escrito e decide depois, sem compromisso.' },
+  { q: 'Quanto custa o diagnóstico patrimonial?', a: 'Nada. Depois da conversa, você recebe crédito, parcela, prazo e estratégia de lance por escrito no WhatsApp, no mesmo dia, e decide com calma, sem compromisso.' },
   { q: 'E se eu esperar um momento melhor?', a: 'Esperar não reduz o custo do consórcio, e cada mês fora do grupo é uma assembleia em que você não concorre. Esperar só faz sentido se a parcela ainda não cabe com folga, e isso eu digo no diagnóstico.' },
   { q: 'Já sou cliente. Com quem falo?', a: 'Com o seu consultor, direto no WhatsApp.' },
 ];

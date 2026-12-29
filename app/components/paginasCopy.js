@@ -28,7 +28,7 @@ export const SIM = {
     { k: 'Seguro e fundo', t: 'O fundo de reserva de 1% já está na parcela da tabela. O seguro obrigatório só começa depois da contemplação.' },
   ],
   fimH2: 'No diagnóstico, esta conta ganha a estratégia de lance do seu grupo',
-  fimP: 'Eu refaço a conta com o seu objetivo, a sua renda e o que você tem para lance. Você sai com crédito, parcela, prazo e estratégia por escrito, sem custo.',
+  fimP: 'Eu refaço a conta com o seu objetivo, a sua renda e o que você tem para lance. Depois do diagnóstico, sem custo, você recebe crédito, parcela, prazo e estratégia por escrito no WhatsApp, no mesmo dia.',
   fimCta: 'Agendar meu diagnóstico',
 };
 
@@ -60,7 +60,7 @@ export const SOBRE = {
     { href: BC, t: 'HS Consórcios no Banco Central', d: 'A autorização de funcionamento, na consulta oficial.' },
   ],
   fimH2: 'Traga o seu objetivo. A conta eu faço com você',
-  fimP: 'No diagnóstico patrimonial, sem custo, presencial ou por vídeo, você sai com crédito, parcela, prazo e estratégia de lance por escrito.',
+  fimP: 'No diagnóstico patrimonial, sem custo, presencial ou por vídeo, eu monto o plano com você e envio crédito, parcela, prazo e estratégia de lance por escrito no WhatsApp, no mesmo dia.',
 };
 
 export const DUV = {
@@ -85,7 +85,7 @@ export const DUV = {
     { tema: 'Cartas contempladas', q: 'Posso vender a minha carta contemplada?', a: 'Pode. A Gaia Group procura o comprador e negocia por você, a advogada da Gaia revisa o contrato de cessão e a transferência só vale com aprovação da HS. A venda depende de existir comprador, sem garantia de preço ou prazo.' },
     { tema: 'Segurança', q: 'Quem administra o meu consórcio?', a: 'A HS Consórcios, do Grupo Herval, desde 1993, na relação de administradoras autorizadas pelo Banco Central (CNPJ 73.516.106). Eu atendo pela Gaia Group, representante exclusiva da HS, e a HS cuida dos grupos, das assembleias e da liberação do crédito. No Reclame Aqui, a HS tem selo "Ótimo", nota 8,8 no 1º semestre de 2026.', links: [['Ver no Banco Central', BC], ['Ver no Reclame Aqui', RA]] },
     { tema: 'Segurança', q: 'O meu dinheiro fica com a administradora?', a: 'Fica sob a gestão da HS, mas separado. Pela Lei 11.795/2008, cada grupo tem patrimônio próprio, que não se mistura com o de outros grupos nem com o da administradora.' },
-    { tema: 'Diagnóstico', q: 'Quanto custa o diagnóstico patrimonial?', a: 'Nada. É presencial em Mococa, Ribeirão Preto ou São José do Rio Pardo, ou por vídeo, e você sai com crédito, parcela, prazo e estratégia de lance por escrito. A decisão fica para depois, com você.' },
+    { tema: 'Diagnóstico', q: 'Quanto custa o diagnóstico patrimonial?', a: 'Nada. É presencial em Mococa, Ribeirão Preto ou São José do Rio Pardo, ou por vídeo, e depois você recebe crédito, parcela, prazo e estratégia de lance por escrito no WhatsApp, no mesmo dia. A decisão fica para depois, com você.' },
     { tema: 'Diagnóstico', q: 'Quando o consórcio não faz sentido?', a: 'Quando você precisa do bem amanhã e não tem entrada para uma carta contemplada, quando a parcela aperta o seu mês ou quando o objetivo ainda não está claro. Nesses casos, eu digo isso no diagnóstico. E desconfie de quem promete data de contemplação.' },
   ],
   guiaH: '5 perguntas para fazer antes de assinar qualquer consórcio',
@@ -119,7 +119,7 @@ export const RX = {
 };
 
 export const AG = {
-  h2: 'Escolha o horário e saia do diagnóstico com o seu plano por escrito',
+  h2: 'Escolha o horário e receba o seu plano por escrito no mesmo dia do diagnóstico',
   lead: 'No diagnóstico patrimonial, presencial ou por vídeo e sem custo, eu monto com você o plano do seu objetivo. Se o consórcio não fizer sentido no seu caso, você ouve isso de mim.',
   levaT: 'O que você leva do diagnóstico',
   leva: ['crédito, parcela e prazo por escrito', 'a parcela que cabe no seu mês com folga', 'a estratégia de lance para o seu grupo', 'a conta ao lado do financiamento, com os seus números'],

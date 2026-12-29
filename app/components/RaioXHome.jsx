@@ -11,6 +11,9 @@ import RegistroRapido from './RegistroRapido';
 
 const wa = (t) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 
+// Exemplo mostrado antes de começar: respostas fictícias, valores calculados pela mesma tabela HS.
+const EXEMPLO = { obj: 'imovel', mes: '2', tempo: '3a', rec: '0', pri: 'seg' };
+
 export default function RaioXHome() {
   const [passo, setPasso] = useState(-1);
   const [r, setR] = useState({});
@@ -18,9 +21,14 @@ export default function RaioXHome() {
   const foco = useRef(null);
   const serieRef = useRef(String(Date.now()).slice(-5));
   useEffect(() => { if (passo >= 0) foco.current?.focus({ preventScroll: true }); }, [passo]);
+  useEffect(() => {
+    const comObjetivo = (e) => { setR({ obj: e.detail }); setPasso(1); track('raiox_inicio', { obj: e.detail }); };
+    window.addEventListener('raiox-objetivo', comObjetivo);
+    return () => window.removeEventListener('raiox-objetivo', comObjetivo);
+  }, []);
   const fim = passo >= PERGUNTAS.length;
   const q = PERGUNTAS[passo];
-  const rot = (id) => { const p = PERGUNTAS.find((x) => x.id === id); return (p.op.find(([v]) => v === r[id]) || [, ''])[1]; };
+  const rot = (id, de = r) => { const p = PERGUNTAS.find((x) => x.id === id); return (p.op.find(([v]) => v === de[id]) || [, ''])[1]; };
 
   const ultimaResposta = useRef(0);
   const escolhe = (v) => {
@@ -31,6 +39,10 @@ export default function RaioXHome() {
     setR(novo); setPasso(passo + 1); track('raiox_resposta', { p: q.id, v });
     if (passo + 1 >= PERGUNTAS.length) track('raiox_fim', {});
   };
+
+  const ex = passo < 0;
+  const vista = ex ? EXEMPLO : r;
+  const exK = calcula(EXEMPLO);
 
   let res = null;
   if (fim) {
@@ -51,6 +63,7 @@ export default function RaioXHome() {
           {passo < 0 && (
             <div className="rxh-inicio">
               <button type="button" className="bt bt-ouro" onClick={() => { setPasso(0); track('raiox_inicio', {}); }}>{C.cta}</button>
+              <a className="rxh-pular" href="#diagnostico">Prefiro escolher o horário</a>
               <p className="rxh-meta">{C.meta}</p>
             </div>
           )}
@@ -81,15 +94,19 @@ export default function RaioXHome() {
         </div>
 
         <aside className="rxh-ficha" aria-label={C.fichaAria}>
-          <header><b>{C.ficha}</b><span>{fim ? C.fichaOk : C.fichaN.replace('{n}', Object.keys(r).length)}</span></header>
+          <header><b>{C.ficha}</b><span>{ex ? 'Exemplo' : fim ? C.fichaOk : C.fichaN.replace('{n}', Object.keys(r).length)}</span></header>
           <ol>
             {PERGUNTAS.map((p, i) => (
-              <li key={p.id} className={r[p.id] ? 'on' : passo === i ? 'agora' : ''}>
-                <span>{C.campos[p.id]}</span><b>{r[p.id] ? rot(p.id) : '\u00a0'}</b>
+              <li key={p.id} className={vista[p.id] ? 'on' : passo === i ? 'agora' : ''}>
+                <span>{C.campos[p.id]}</span><b>{vista[p.id] ? rot(p.id, vista) : '\u00a0'}</b>
               </li>
             ))}
           </ol>
-          <div className="rxh-barra" aria-hidden="true"><i style={{ width: `${(Object.keys(r).length / PERGUNTAS.length) * 100}%` }} /></div>
+          {ex ? (
+            <p className="rxh-exemplo">Carta que cabe neste exemplo<b className="hi-num">{brl(exK.c[0])}</b>Parcela cheia de {brl(exK.c[1], true)}, {exK.c[3]} meses, pela tabela HS. Sem data de contemplação garantida.</p>
+          ) : (
+            <div className="rxh-barra" aria-hidden="true"><i style={{ width: `${(Object.keys(r).length / PERGUNTAS.length) * 100}%` }} /></div>
+          )}
         </aside>
       </div>
     </section>
