@@ -24,9 +24,4 @@ export function enviaLead(dados, aoLimitar) {
     .catch(() => false);
 }
 
-export const soDigitos = (v) => String(v || '').replace(/\D/g, '');
-// DDD de 11 a 99; celular com 11 dígitos começa em 9; recusa número repetido.
-export const whatsValido = (v) => {
-  const n = soDigitos(v).replace(/^55(?=\d{10,11}$)/, '');
-  return /^[1-9][1-9](9\d{8}|[2-8]\d{7})$/.test(n) && !/^(\d)\1+$/.test(n.slice(2));
-};
+export { soDigitos, semPais, whatsValido, temLink } from '../lib/contato.js';

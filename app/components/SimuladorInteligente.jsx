@@ -62,6 +62,7 @@ export default function SimuladorInteligente() {
                 <div className="pi-valor"><input id="pi-valor" type="range" min="0" max={tab.length - 1} step="1" value={i} onChange={(e) => setIdx(Number(e.target.value))} aria-valuetext={brl0(credito)} />
                   <output htmlFor="pi-valor" className="hi-num">{mil(credito)}</output></div>
                 <div className="pi-marcas" aria-hidden="true"><span>{mil(tab[0][0])}</span><span>{mil(tab[tab.length - 1][0])}</span></div>
+                <a className="ci-link claro pi-acima" href={wa(`Olá, João. Quero montar uma estratégia de consórcio acima de ${mil(tab[tab.length - 1][0])} (${tipo === 'imovel' ? 'imóvel' : 'veículo'}). Podemos conversar no diagnóstico patrimonial?`)} target="_blank" rel="noopener noreferrer">Acima de {mil(tab[tab.length - 1][0])}? Fale comigo</a>
                 <p className="pi-mini" aria-hidden="true">{meia ? C.meia : C.cheia}: <b>{brl2(antes)}</b> por mês</p></div>
               {alt && <div role="group" aria-labelledby="pi-r-prazo"><span className="rotulo" id="pi-r-prazo">Prazo do plano</span>
                 <div className="seg">{[[false, `${prazo220} meses`], [true, `${alt[2]} meses`]].map(([v, t]) => <button key={t} type="button" aria-pressed={longo === v} onClick={() => setLongo(v)}>{t}</button>)}</div>

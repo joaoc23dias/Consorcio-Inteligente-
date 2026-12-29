@@ -2,7 +2,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { track } from '@vercel/analytics';
 import { WHATSAPP } from '../content';
-import { enviaLead, whatsValido, soDigitos } from './lead';
+import { enviaLead, whatsValido, semPais, temLink } from './lead';
 
 // Contato opcional nos resultados do simulador, do Raio-X e das cartas.
 // Não trava nada: quem quiser segue direto pelo WhatsApp.
@@ -19,8 +19,8 @@ export default function RegistroRapido({ origem, objetivo, resumo, nomeInicial =
     if (estado === 'enviando' || estado === 'ok') return;
     const f = e.currentTarget;
     const nome = f.nome.value.trim();
-    const whatsapp = soDigitos(f.whatsapp.value).replace(/^55(?=\d{10,11}$)/, '');
-    const falta = !nome || /https?:|www\./i.test(nome) ? 'Escreva o seu nome, sem links.'
+    const whatsapp = semPais(f.whatsapp.value);
+    const falta = !nome || temLink(nome) ? 'Escreva o seu nome, sem links.'
       : !whatsValido(whatsapp) ? 'Confira o número com DDD, por exemplo (19) 99999-9999.'
         : !f.ok.checked ? 'Marque a autorização para eu poder falar com você.' : '';
     setErro(falta);

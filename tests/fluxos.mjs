@@ -180,3 +180,19 @@ test('Raio-X: os seis objetivos chegam a um resultado', async () => {
     await fecha();
   }
 });
+
+test('Raio-X: o resultado vai junto para o formulário', async () => {
+  const { pagina, leads, fecha } = await abre('/');
+  await pagina.click('.rxh-inicio button');
+  for (let i = 0; i < 5; i++) {
+    await pagina.waitForTimeout(450);
+    await pagina.locator('.rxh-ops button').first().click();
+  }
+  await pagina.click('.rxh-res >> text=Levar esta conta para o diagnóstico');
+  assert.match(await texto(pagina, '.ag-plano'), /Raio-X: imóvel para morar/);
+  await preenche(pagina);
+  await enviar(pagina);
+  await pagina.locator('.ag-feito').waitFor();
+  assert.match(leads[0].respostas['Simulação'], /Raio-X/);
+  await fecha();
+});

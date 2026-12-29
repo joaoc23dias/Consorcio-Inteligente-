@@ -27,6 +27,7 @@ test('página de erro do destino não conta como entrega', async () => {
   assert.equal((await envia()).status, 502);
   resposta = () => new Response('ok');
 });
+test('link no nome é recusado', async () => assert.equal((await envia({ nome: 'site.com.br' })).status, 422));
 test('WhatsApp', () => { assert.ok(whatsValido('(19) 99818-7567')); assert.ok(!whatsValido('(19) 99999-9999')); });
 
 // A tabela HS é escrita num único arquivo (app/lib/tabela.js).

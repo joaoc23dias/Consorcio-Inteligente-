@@ -5,7 +5,7 @@ import './../home-inteligente.css';
 import './../cartas-inteligente.css';
 import './../paginas-inteligente.css';
 import { WHATSAPP, TABELA_HS, PRAZO_ALT } from '../content';
-import { enviaLead, whatsValido } from './lead';
+import { enviaLead, whatsValido, semPais, temLink } from './lead';
 import { AG as C } from './paginasCopy';
 
 const OBJETIVOS = ['Imóvel', 'Veículo', 'Patrimônio'];
@@ -94,11 +94,11 @@ export default function AgendarInteligente() {
     e.preventDefault();
     const form = e.currentTarget;
     const nome = form.nome.value.trim();
-    const whatsapp = form.whatsapp.value.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
+    const whatsapp = semPais(form.whatsapp.value);
     const cidade = form.cidade.value.trim();
     const novos = {};
     if (!nome) novos.nome = C.eNome;
-    else if (/https?:|www\./i.test(nome)) novos.nome = C.eNomeLink;
+    else if (temLink(nome)) novos.nome = C.eNomeLink;
     if (!whatsValido(whatsapp)) novos.whatsapp = C.eWhats;
     if (!form.ok.checked) novos.ok = C.eOk;
     setErros(novos);

@@ -270,3 +270,4 @@
 @media (max-width:380px){.hi .pi-leituras{grid-template-columns:1fr}}
 .hi .pi-marcas{font-size:var(--t-nota)}
 .hi #pi-valor{min-height:44px}
+.hi .pi-acima{display:inline-block; margin-top:8px; font-size:var(--t-nota)}

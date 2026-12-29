@@ -5,6 +5,7 @@
 // Todo lead também fica registrado nos logs da Vercel, para reenvio manual.
 
 import { checkBotId } from 'botid/server';
+import { whatsValido, emailValido, temLink, LINK } from '../../lib/contato.js';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -17,7 +18,6 @@ const LIMITE_NUMERO = 3;       // envios com o mesmo WhatsApp ou e-mail, na mesm
 const limpa = (v, max = 200) => (typeof v === 'string' || typeof v === 'number' ? String(v) : '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, max);
 
 // Link digitado no formulário nunca chega ao aviso nem à planilha (evita golpe por clique).
-const LINK = /(?:https?:\/\/|www\.)\S+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|br|io|ly|me|co|app|xyz|top|info|online|site|link|click|shop|ru|cn|gg|to|cc)\b(?:\/\S*)?/gi;
 const semLink = (v, max) => limpa(v, max).replace(LINK, '[link removido]');
 
 function excedeu(chave, limite = LIMITE) {
@@ -118,9 +118,9 @@ export async function POST(req) {
     recebidoEm: new Date().toISOString(),
   };
 
-  const zapOk = /^55[1-9][1-9](9\d{8}|[2-8]\d{7})$/.test(lead.whatsapp);
-  const emailOk = /^[^\s@/:?#]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(lead.email);
-  if (!lead.nome || semLink(lead.nome, 80) !== lead.nome || !(zapOk || emailOk) || !lead.consentimento) {
+  const zapOk = lead.whatsapp.startsWith('55') && whatsValido(lead.whatsapp);
+  const emailOk = emailValido(lead.email);
+  if (!lead.nome || temLink(lead.nome) || !(zapOk || emailOk) || !lead.consentimento) {
     return Response.json({ ok: false, erro: 'dados' }, { status: 422 });
   }
 
