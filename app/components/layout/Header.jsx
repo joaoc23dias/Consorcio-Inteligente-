@@ -61,7 +61,7 @@ export default function Header() {
           <a href="/duvidas" className="nav-extra" aria-current={atual('/duvidas')}>Dúvidas</a>
         </nav>
         <div className="row" style={{ alignItems: 'center', gap: 12 }}>
-          <a href={diag} className="btn btn-pri btn-sm" style={{ whiteSpace: 'nowrap', padding: '0 16px' }}><span>Agendar</span><span className="so-desk">diagnóstico</span></a>
+          <a href={diag} className="btn btn-pri btn-sm" style={{ whiteSpace: 'nowrap' }}><span>Agendar</span><span className="so-desk">diagnóstico</span></a>
           <button type="button" className="menu-botao" aria-expanded={aberto} aria-controls="menu-movel" aria-label={aberto ? 'Fechar menu' : 'Abrir menu'} onClick={() => setAberto((v) => !v)}>
             <span /><span />
           </button>

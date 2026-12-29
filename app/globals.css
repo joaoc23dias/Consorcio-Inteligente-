@@ -64,7 +64,7 @@ details[open] summary::after { content: '−'; }
 @media (max-width: 760px) {
   .wrap { padding: 0 22px; }
   .sec { padding: 56px 0; }
-  .header-row { flex-wrap: nowrap !important; }
+  .header-row { flex-wrap: nowrap; }
 }
 /* Linha do tempo do simulador */
 /* Entrada suave ao rolar (só com JavaScript e sem preferência por menos movimento) */
@@ -90,9 +90,10 @@ details[open] summary::after { content: '−'; }
 main > section.sec:not(.alt) + section.sec:not(.alt) { box-shadow: inset 0 1px 0 var(--rule); }
 /* Simulador compacto no topo */
 /* Barra fixa no celular */
+footer { padding: 56px 0 40px; }
 .barra-mobile { display: none; }
 @media (max-width: 760px) {
-  footer { padding-bottom: 96px !important; }
+  footer { padding-bottom: 96px; }
 }
 @media (max-width: 760px) {
   .barra-mobile { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(247,247,243,.96); border-top: 1px solid var(--rule); transform: translateY(110%); transition: transform .5s cubic-bezier(.16,1,.3,1); }
@@ -175,6 +176,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .topo { position: sticky; top: 0; z-index: 20; background: rgba(15,44,36,.94); backdrop-filter: saturate(1.2) blur(10px); -webkit-backdrop-filter: saturate(1.2) blur(10px); border-bottom: 1px solid rgba(201,168,106,.16); }
 .topo .nav a { color: rgba(242,238,228,.72); }
 .topo .nav a:hover { color: var(--surface); }
+.topo .btn.btn-sm { padding: 0 16px; }
 .topo .btn-pri { background: var(--gold-light); color: var(--ink); }
 .topo .btn-pri::before { background: #DCC491; }
 .topo .btn-pri:hover { color: var(--ink); }
@@ -225,12 +227,12 @@ summary { font-weight: 550; }
 @media (max-width: 760px) {
   .whats-flutuante { display: none; }
 }
-.barra-wa { background: #25D366 !important; color: var(--surface) !important; border-color: #25D366 !important; padding-left: 16px; padding-right: 16px; }
-.barra-wa::before { background: #1EBE5A !important; }
-.barra-mobile { background: rgba(15,44,36,.96) !important; border-top-color: rgba(201,168,106,.2) !important; }
+.barra-wa { background: #25D366; color: var(--surface); border-color: #25D366; padding-left: 16px; padding-right: 16px; }
+.barra-wa::before { background: #1EBE5A; }
+.barra-mobile { background: rgba(15,44,36,.96); border-top-color: rgba(201,168,106,.2); }
 .barra-mobile .btn-pri { background: var(--gold-light); color: var(--ink); }
 .barra-mobile .btn-pri::before { background: #DCC491; }
-.num, .h1, .h2, .h3 { font-variant-numeric: lining-nums proportional-nums !important; }
+.num, .h1, .h2, .h3 { font-variant-numeric: lining-nums proportional-nums; }
 body { font-feature-settings: normal; }
 /* ============ MARCA: Gaia em branco + João Dias | Consórcio Inteligente ============ */
 .marca { display: flex; align-items: center; gap: 16px; text-decoration: none; }
@@ -245,7 +247,7 @@ body { font-feature-settings: normal; }
   .marca-tag { font-size: 9.5px; letter-spacing: .26em; }
 }
 @media (max-width: 400px) {
-  .topo .btn-sm { padding: 0 12px !important; font-size: var(--t-nota); }
+  .topo .btn.btn-sm { padding: 0 12px; font-size: var(--t-nota); }
 }
 .marca-nome, .marca-tag { white-space: nowrap; }
 @media (max-width: 760px) {
@@ -604,7 +606,7 @@ html { scroll-padding-top: 84px; scroll-padding-bottom: 100px; }
 }
 /* Números sempre em Instrument Serif peso 400 (a fonte não tem negrito) */
 /* Rótulos: uma voz só, minúscula, sem caixa-alta espaçada */
- .eyebrow { text-transform: none !important; letter-spacing: .01em !important; }
+ .eyebrow { text-transform: none; letter-spacing: .01em; }
 /* Aviso de resultado individual no depoimento */
 /* Contraste no painel escuro: setas e checks visíveis */
 /* Títulos de seção que estavam em Montserrat */
@@ -620,16 +622,16 @@ html { scroll-padding-top: 84px; scroll-padding-bottom: 100px; }
 .on-green .h1 em, .on-green .h2 em { font-style: normal; color: inherit; }
 /* cartões brancos viram blocos com fio, como na home */
  .guia {
-  background: transparent !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; 
-  border-top: 1px solid rgba(15,44,36,.16) !important; padding-left: 0 !important; padding-right: 0 !important; 
+  background: transparent; box-shadow: none; border: 0; border-radius: 0; 
+  border-top: 1px solid rgba(15,44,36,.16); padding-left: 0; padding-right: 0; 
 }
 /* o formulário de agendamento continua legível sobre o verde, sem cara de cartão branco */
 /* ilustração em linha no simulador */
 
 /* Revisão de design pré-lançamento */
 .on-green a:focus-visible, .on-green button:focus-visible { outline: 2px solid var(--ouro); outline-offset: 3px; }
-.nota-seg { border: 0 !important; border-top: 1px solid var(--rule) !important; border-radius: 0 !important; padding: 14px 0 0 !important; background: transparent !important; }
-.nota-seg::before { display: none !important; }
+.nota-seg { border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 14px 0 0; background: transparent; }
+.nota-seg::before { display: none; }
 .assinatura-c { display: inline-flex; align-items: center; gap: 14px; }
 .ac-txt { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
 .ac-nome { font-family: var(--sans, 'Montserrat Variable', sans-serif); font-weight: 600; font-size: var(--t-nota); letter-spacing: .24em; color: var(--ink, var(--pinho-escuro)); }
@@ -639,7 +641,7 @@ html { scroll-padding-top: 84px; scroll-padding-bottom: 100px; }
 .whats-flutuante:hover { background: var(--pinho); color: var(--ouro-claro); }
 .whats-flutuante:focus-visible { outline-color: var(--ouro); }
  .topo nav a { padding-block: 11px; display: inline-block; }
-.barra-wa { background: var(--pinho-escuro) !important; color: var(--ouro-claro) !important; border-color: rgba(205,166,98,.55) !important; }
+.barra-wa { background: var(--pinho-escuro); color: var(--ouro-claro); border-color: rgba(205,166,98,.55); }
 .plano-vindo { margin: 0 0 4px; padding: 0 0 14px; border-bottom: 1px solid var(--rule); font-size: var(--t-apoio); line-height: 1.5; color: var(--ink); }
 /* Auditoria: anel de foco legível nas seções claras */
 .hi .mes :focus-visible, .hi .clientes :focus-visible, .hi .confia :focus-visible, .hi.ci :focus-visible, .hi.pi :focus-visible, .hi.rxh :focus-visible, .hi .ci-quem :focus-visible, .hi .pd-lista :focus-visible, .whats-flutuante:focus-visible { outline-color: #75561F; }
@@ -665,7 +667,7 @@ html { scroll-padding-top: 84px; scroll-padding-bottom: 100px; }
 .rodape-nav a { padding-block: 11px; display: inline-block; }
 
 .rx-conversa .rx-cap { color: var(--rx-goldl); }
-@media (max-width: 860px) { footer { padding-bottom: 96px !important; } }
+@media (max-width: 860px) { footer { padding-bottom: 96px; } }
 
 .menu-movel a:focus-visible { outline-color: var(--gold-light); }
 /* Raio-X no celular: coluna única e letra legível. A impressão continua em A4. */
@@ -698,7 +700,7 @@ html { scroll-padding-top: 84px; scroll-padding-bottom: 100px; }
 @font-face { font-family: 'Sans reserva'; font-weight: 100 500; src: local('Arial'), local('Liberation Sans'); size-adjust: 111.5%; ascent-override: 87%; descent-override: 22.5%; line-gap-override: 0%; }
 @font-face { font-family: 'Sans reserva'; font-weight: 501 900; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 108.4%; ascent-override: 89%; descent-override: 23%; line-gap-override: 0%; }
 /* Rodada 3: nada de texto de apoio abaixo de 13px */
-.selos-t, footer p, footer p a, footer p strong, footer .nota, footer .nota a { font-size: 13px !important; }
+.selos-t, footer p, footer p a, footer p strong, footer .nota, footer .nota a { font-size: 13px; }
 
 /* Área de toque de 44 px no celular: pular para o conteúdo, autorização, fontes e rodapé */
 .skip:focus { display: inline-flex; align-items: center; min-height: 44px; }
@@ -721,16 +723,16 @@ a.marca{min-height:44px}
 /* Design system: largura máxima 1200 */
 .hi .mes .mes-cab,.hi .mes .mes-grade{max-width:1200px}
 /* Design system: entre seções 96px no computador e 64px no celular (aberturas de página não entram) */
-.hi :is(.metodo,.mes,.hi-topo,.confia,.conduz,.clientes,.rxh,.ag,.pi-sec,.ci-quem,.ci-caso,.ci-fim,.transferencia,.ps-onde),
-.hi section:is(#metodo,#mes,#plano,#confia,#conduz,#clientes,#estrategia,#diagnostico),section.sec{padding-top:64px !important; padding-bottom:64px !important}
-.hi :is(.pd-lista,.ci-faq){padding-bottom:64px !important}
+:root .hi :is(.metodo,.mes,.hi-topo,.confia,.conduz,.clientes,.rxh,.ag,.pi-sec,.ci-quem,.ci-caso,.ci-fim,.transferencia,.ps-onde),
+:root .hi section:is(#metodo,#mes,#plano,#confia,#conduz,#clientes,#estrategia,#diagnostico),:root main section.sec{padding-top:64px; padding-bottom:64px}
+:root .hi :is(.pd-lista,.ci-faq){padding-bottom:64px}
 @media (min-width:761px){
-  .hi :is(.metodo,.mes,.hi-topo,.confia,.conduz,.clientes,.rxh,.ag,.pi-sec,.ci-quem,.ci-caso,.ci-fim,.transferencia,.ps-onde),
-  .hi section:is(#metodo,#mes,#plano,#confia,#conduz,#clientes,#estrategia,#diagnostico),section.sec{padding-top:96px !important; padding-bottom:96px !important}
-  .hi :is(.pd-lista,.ci-faq){padding-bottom:96px !important}
+  :root .hi :is(.metodo,.mes,.hi-topo,.confia,.conduz,.clientes,.rxh,.ag,.pi-sec,.ci-quem,.ci-caso,.ci-fim,.transferencia,.ps-onde),
+  :root .hi section:is(#metodo,#mes,#plano,#confia,#conduz,#clientes,#estrategia,#diagnostico),:root main section.sec{padding-top:96px; padding-bottom:96px}
+  :root .hi :is(.pd-lista,.ci-faq){padding-bottom:96px}
 }
-section.hi.ag.ag-so-faq{padding-top:64px !important; padding-bottom:64px !important}
-@media (min-width:761px){section.hi.ag.ag-so-faq{padding-top:96px !important; padding-bottom:96px !important}}
+:root section.hi.ag.ag-so-faq{padding-top:64px; padding-bottom:64px}
+@media (min-width:761px){:root section.hi.ag.ag-so-faq{padding-top:96px; padding-bottom:96px}}
 /* Design system: linha de até 68 caracteres */
-.hi :is(.hi-nota,.aviso,.ag-agenda,.ci-gaveta,.ci-micro,.ci-hint,.pi-comp-nota,.nota-seg),.hi .fontes li,.hi .fontes li p,.hi footer p,.hi .wrap > p,.hi .row p,.wrap.texto p,.wrap.texto li{max-width:51ch !important}
-.wrap.row p{max-width:51ch !important}
+:root .hi :is(.hi-nota,.aviso,.ag-agenda,.ci-gaveta,.ci-micro,.ci-hint,.pi-comp-nota,.nota-seg),:root .hi .fontes li,:root .hi .fontes li p,:root .hi footer p,:root .hi .wrap > p,:root .hi .row p,:root .wrap.texto p,:root .wrap.texto li{max-width:51ch}
+:root .wrap.row p{max-width:51ch}

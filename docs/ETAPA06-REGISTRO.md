@@ -32,9 +32,9 @@ A branch `test/cloudflare-migration` é anterior a esta etapa. A migração prec
 ## Em aberto
 - Envio real de teste, iPhone, Safari e leitor de tela.
 - Segundo aviso de lead (CallMeBot), domínio, títulos e medição do funil.
-- Cerca de 50 regras `!important` no CSS.
 - Régua do Método: um traço por mês; no celular fica presa no topo e marca a etapa (aprovado pelo João).
 
 ## Conferência com Skills (29/12/2026)
 Executadas: web-design-guidelines, design-review e compliance-consorcio-gaia (aprovado; não é parecer jurídico).
 Corrigido: link do Raio-X no rodapé e Régua dos Meses na seção Método, previstos nos documentos aprovados.
+CSS: regras `!important` removidas. Restam só as 3 necessárias (movimento reduzido e impressão do Raio-X).

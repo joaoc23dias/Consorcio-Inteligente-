@@ -5,7 +5,7 @@ import Selos from './Selos';
 
 export default function Footer() {
   return (
-    <footer style={{ padding: '56px 0 40px', background: 'var(--bg)', borderTop: '1px solid var(--rule)' }}>
+    <footer style={{ background: 'var(--bg)', borderTop: '1px solid var(--rule)' }}>
       <div className="wrap"><Selos className="selos-rodape" /></div>
       <div className="wrap row" style={{ gap: 28, alignItems: 'flex-start', justifyContent: 'space-between' }}>
         <div className="row" style={{ alignItems: 'center', gap: 22 }}>
@@ -14,7 +14,7 @@ export default function Footer() {
         <nav aria-label="Páginas" className="rodape-nav">
           {[...PAGINAS, { href: '/#estrategia', t: 'Raio-X' }, { href: '/duvidas', t: 'Dúvidas' }].map((p) => <a key={p.href} href={p.href}>{p.t}</a>)}
         </nav>
-        <div style={{ maxWidth: 640, fontSize: 12, color: 'var(--ink-muted)', lineHeight: 1.7 }}>
+        <div style={{ maxWidth: 640, fontSize: 13, color: 'var(--ink-muted)', lineHeight: 1.7 }}>
           <p style={{ margin: 0 }}>
             João Dias atende pela Gaia Group, representante exclusiva da HS Consórcios (Grupo Herval), autorizada pelo Banco Central. Consórcio não é investimento financeiro; a contemplação acontece pela Loteria Federal ou por lance, sem data garantida.
           </p>
@@ -48,7 +48,7 @@ export default function Footer() {
           <span className="ac-fio" aria-hidden="true" />
           <img src="/hi/cerebro-ouro.svg" alt="" width="30" height="30" />
         </p>
-        <p style={{ fontSize: 12, color: 'var(--ink-muted)', margin: '6px 0 0' }}>© {new Date().getFullYear()} Todos os direitos reservados.</p>
+        <p style={{ fontSize: 13, color: 'var(--ink-muted)', margin: '6px 0 0' }}>© {new Date().getFullYear()} Todos os direitos reservados.</p>
       </div>
     </footer>
   );

@@ -28,7 +28,7 @@
 .hi .ci-veredito.hi-on>p{animation-delay:.04s}
 .hi .ci-veredito.hi-on>.ci-acoes{animation-delay:.08s}
 @keyframes ci-vem{from{opacity:0; transform:translateY(6px)}}
-.hi .ci-espera{color:var(--tx-claro2)!important; font-size:var(--t-apoio)!important}
+:root .hi .ci-espera{color:var(--tx-claro2); font-size:var(--t-apoio)}
 .hi .ci-acoes{display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; margin-top:20px}
 .hi .ci-link{font-size:var(--t-apoio); font-weight:600; color:var(--escuro); text-decoration:none; border-bottom:1px solid var(--ouro); padding:10px 0 4px}
 .hi .ci-veredito .ci-link,.hi .ci-link.claro{color:var(--marfim)}

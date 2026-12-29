@@ -144,7 +144,7 @@
 .hi .rxh-nome .rotulo{color:var(--tx-escuro)}
 .hi .rxh-nome input,.hi .ag-campo input{width:100%; min-height:48px; padding:0 14px; border-radius:12px; border:1px solid var(--fio-escuro); background:var(--marfim); color:var(--escuro); font:500 var(--t-texto) var(--sans)}
 .hi .rxh-nome input:focus,.hi .ag-campo input:focus{outline:none; border-color:var(--ouro); box-shadow:0 0 0 3px rgba(205,166,98,.22)}
-.hi .rxh-nota{color:var(--ink-muted)!important}
+:root .hi .rxh-nota{color:var(--ink-muted)}
 .hi .rxh-ficha{position:sticky; top:100px; background:var(--escuro); color:var(--marfim); border-radius:20px; padding:26px 26px 22px; box-shadow:0 30px 60px -30px rgba(15,44,36,.5)}
 .hi .rxh-ficha header{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--fio-claro)}
 .hi .rxh-ficha header b{font-family:var(--serif); font-weight:400; font-size:var(--t-sub)}
@@ -200,12 +200,12 @@
 .hi .ag-leva li{padding:11px 0; border-top:1px solid var(--fio-claro)}
 .hi .ag-leva li:last-child{border-bottom:1px solid var(--fio-claro)}
 .hi .ag-leva li::first-letter{text-transform:uppercase}
-.hi .rxh-nota{font-size:var(--t-nota)!important; margin-top:16px}
+:root .hi .rxh-nota{font-size:var(--t-nota); margin-top:10px}
 /* Crítica 2 */
 .hi .pi-apartir{display:block; font:500 var(--t-nota) var(--sans); color:var(--tx-claro2); margin-bottom:4px}
 .hi .rxh-qt:focus,.hi .rxh-res h3:focus{outline:none}
 .hi .rxh-meia{margin:14px 0 0; font-size:var(--t-apoio); line-height:1.55; color:var(--tx-escuro); max-width:60ch}
-.hi .rxh-meta,.hi .rxh-res small{color:var(--tx-escuro)!important}
+.hi .rxh-meta,.hi .rxh-res small{color:var(--tx-escuro)}
 .hi .ps-quem dt img{height:42px; width:auto}
 .hi .ps-doc-t a{display:inline-block; padding:6px 0}
 .hi .pi-comp-nota{max-width:72ch}
