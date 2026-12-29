@@ -18,6 +18,9 @@ export default function AgendarInteligente() {
   const [erros, setErros] = useState({});
   const [plano, setPlano] = useState(null);
   const [enviado, setEnviado] = useState(null);
+  // o botão enviado fica desativado ou some: leva o foco para a resposta, para quem usa teclado ou leitor de tela
+  const resposta = useRef(null);
+  useEffect(() => { if ((enviado?.estado === 'ok' || enviado?.estado === 'falhou') && document.activeElement === document.body) resposta.current?.focus(); }, [enviado?.estado]);
 
   useEffect(() => {
     setHorarios(diasUteis());
@@ -132,7 +135,7 @@ export default function AgendarInteligente() {
           <input type="text" name="ci_vazio" tabIndex={-1} autoComplete="off" aria-hidden="true" className="ag-isca" />
           <button type="submit" className="bt bt-ouro ag-enviar" disabled={enviado?.estado === 'enviando' || enviado?.estado === 'ok'}>{enviado?.estado === 'ok' ? 'Pedido enviado' : enviado?.estado === 'enviando' ? 'Registrando...' : C.enviar}</button>
           <p className="ag-calma">{C.calma}</p>
-          <div role="status">
+          <div role="status" tabIndex={-1} ref={resposta}>
             {enviado && enviado.estado !== 'falhou' && <p className={enviado.estado === 'ok' ? 'ag-feito' : 'ag-calma'}>{enviado.estado === 'ok' ? <><strong>Pedido registrado: {enviado.horario}.</strong> Vou confirmar o horário com você.</> : 'Registrando o seu pedido...'} Se o WhatsApp não abriu, <a href={enviado.link} target="_blank" rel="noopener noreferrer">toque aqui para enviar a mensagem</a>.</p>}
             {enviado?.estado === 'falhou' && <div className="ag-falhou">
               <p>{enviado.limite ? 'Recebi vários envios seguidos daqui e o site pausou por alguns minutos.' : 'Não consegui confirmar o registro do seu pedido.'} Para garantir o horário, envie a mensagem pelo WhatsApp.</p>

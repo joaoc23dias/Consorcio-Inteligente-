@@ -98,7 +98,7 @@ export const DUV = {
   parcMsg: 'Olá, João. Sou de imobiliária/construtora e quero conversar sobre parceria.',
   fimH2: 'A resposta para o seu caso sai no diagnóstico',
   fimP: 'No diagnóstico patrimonial, sem custo, eu aplico essas regras ao seu objetivo, à sua renda e ao que você tem para lance.',
-  fimCta: 'Agendar meu diagnóstico', fimCta2: 'Perguntar no WhatsApp', fimMsg: 'Olá, João. Li as dúvidas no site e quero aplicar ao meu caso.',
+  fimCta: 'Agendar meu diagnóstico', fimCta2: 'Perguntar no WhatsApp', fimCta3: 'Simular um plano', fimMsg: 'Olá, João. Li as dúvidas no site e quero aplicar ao meu caso.',
 };
 
 export const RX = {

@@ -10,6 +10,9 @@ export default function RegistroRapido({ origem, objetivo, resumo, nomeInicial =
   const id = useId();
   const [erro, setErro] = useState('');
   const [estado, setEstado] = useState('');
+  // o botão enviado fica desativado ou some: leva o foco para a resposta, para quem usa teclado ou leitor de tela
+  const resposta = useRef(null);
+  useEffect(() => { if ((estado === 'ok' || estado === 'falhou') && document.activeElement === document.body) resposta.current?.focus(); }, [estado]);
   const n = useRef(0);
   // Se a conta muda, o aviso do envio anterior deixa de valer.
   useEffect(() => { n.current += 1; setEstado(''); }, [resumo]);
@@ -46,7 +49,7 @@ export default function RegistroRapido({ origem, objetivo, resumo, nomeInicial =
         <input type="text" name="ci_vazio" tabIndex={-1} autoComplete="off" aria-hidden="true" className="rr-isca" />
         {erro && <p className="rr-erro" role="alert">{erro}</p>}
         {estado !== 'ok' && <button type="submit" disabled={estado === 'enviando'}>{estado === 'enviando' ? 'Registrando...' : 'Quero ser chamado'}</button>}
-        <div role="status">
+        <div role="status" tabIndex={-1} ref={resposta}>
           {estado === 'ok' && <p>Pedido registrado. Vou te chamar pelo WhatsApp.</p>}
           {estado === 'falhou' && <p className="rr-erro">Não consegui confirmar o registro. <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener noreferrer">Envie pelo WhatsApp</a>.</p>}
         </div>
