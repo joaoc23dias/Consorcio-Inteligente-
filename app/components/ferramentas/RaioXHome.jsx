@@ -52,6 +52,8 @@ export default function RaioXHome() {
   const vista = ex ? EXEMPLO : r;
   const exK = calcula(EXEMPLO);
 
+  const longo = (texto, l, i) => l && <small className="rxh-longo">{texto.replace('{m}', l[3]).replace('{c}', brl(l[0])).replace('{p}', brl(l[i], true))}</small>;
+
   let res = null;
   let semCarta = null;
   if (fim) {
@@ -113,8 +115,8 @@ export default function RaioXHome() {
               <dl>
                 <div><dt>{C.rCheia}</dt>{res.k.cheia
                   ? <dd className="hi-num">{brl(res.k.cheia[0])}<small>{C.rCheiaNota.replace('{p}', brl(res.k.cheia[1], true)).replace('{m}', res.k.cheia[3]).replace('{r}', brl(res.k.cheia[1] * 3))}</small></dd>
-                  : <dd><small>{C.rSemCheia}</small></dd>}</div>
-                <div><dt>{C.rMeia}</dt><dd className="hi-num">{brl(res.k.meia[0])}<small>{C.rMeiaNota.replace('{p}', brl(res.k.meia[2], true)).replace('{cheia}', brl(res.k.meia[1], true)).replace('{m}', res.k.meia[3]).replace('{r}', brl(res.k.meia[1] * 3))}</small></dd></div>
+                  : <dd><small>{C.rSemCheia}</small></dd>}{res.k.longo.cheia && <dd className="rxh-aviso">{longo(C.rLongoCheia, res.k.longo.cheia, 1)}</dd>}</div>
+                <div><dt>{C.rMeia}</dt><dd className="hi-num">{brl(res.k.meia[0])}<small>{C.rMeiaNota.replace('{p}', brl(res.k.meia[2], true)).replace('{cheia}', brl(res.k.meia[1], true)).replace('{m}', res.k.meia[3]).replace('{r}', brl(res.k.meia[1] * 3))}</small></dd>{res.k.longo.meia && <dd className="rxh-aviso">{longo(C.rLongoMeia, res.k.longo.meia, 2)}</dd>}</div>
               </dl>
               <p className="rxh-meia">{C.rMeiaExp}</p>
               <label className="rxh-nome"><span className="rotulo">{C.nomeL}</span><input value={nome} onChange={(e) => setNome(Array.from(e.target.value).slice(0, 18).join(''))} placeholder={C.nomePh} autoComplete="given-name" /></label>

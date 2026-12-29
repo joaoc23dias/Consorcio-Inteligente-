@@ -112,6 +112,8 @@ export const RX = {
   rMeia: 'Com ½ parcela', rMeiaNota: '½ parcela de {p} até a contemplação; depois, a partir de {cheia} por mês, {m} meses; renda mínima de {r}',
   rSemCheia: 'Com parcela cheia, não há carta nesse valor.',
   rMeiaExp: 'A ½ parcela vale até a contemplação. Depois, a diferença é diluída nas parcelas restantes, o que aumenta a parcela, ou abatida do crédito.',
+  rLongoCheia: 'Em {m} meses, o mesmo valor alcança {c}, parcela de {p}, com custo total maior.',
+  rLongoMeia: 'Em {m} meses, o mesmo valor alcança {c}, ½ parcela de {p} até a contemplação, com custo total maior.',
   semCarta: 'Com {v} por mês, não há carta na tabela da HS.',
   nomeL: 'Seu primeiro nome, para o Raio-X completo', nomePh: 'Opcional',
   abrir: 'Abrir o Raio-X completo', levar: 'Enviar meu Raio-X pelo WhatsApp',

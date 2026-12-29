@@ -231,3 +231,17 @@ test('Início no celular: há agendar ou WhatsApp ao longo da página', async ()
   assert.deepEqual(vazios, []);
   await fecha();
 });
+
+test('Raio-X: o prazo longo só aparece quando alcança uma carta maior', async () => {
+  for (const [valor, aparece] of [['8000', true], ['1500', false]]) {
+    const { pagina, fecha } = await abre('/');
+    await pagina.click('.rxh-inicio button');
+    await responde(pagina, 0);
+    await responde(pagina, 0, valor);
+    for (let i = 2; i < 5; i++) await responde(pagina, 0);
+    const t = await texto(pagina, '.rxh-res dl');
+    if (aparece) assert.match(t, /Em 240 meses, o mesmo valor alcança R\$\s1\.500\.000, parcela de R\$\s7\.749,00/);
+    else assert.doesNotMatch(t, /o mesmo valor alcança/);
+    await fecha();
+  }
+});

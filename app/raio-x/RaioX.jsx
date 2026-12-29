@@ -48,7 +48,7 @@ export default function RaioX() {
   const nome = nomeLimpo(guardado);
   const titulo = nome ? `Raio-X Patrimonial de ${nome}` : 'Seu Raio-X Patrimonial';
   const [pNome, pTxt] = perfil(r);
-  const { c, fin, cons, cheia, meia, bem } = k;
+  const { c, fin, cons, cheia, meia, longo, bem } = k;
   const alts = [cheia, meia].filter((l, i, a) => l && a.findIndex((x) => x && x[0] === l[0]) === i).map((l) => [l[0], PRAZO_ALT[k.tipo][l[0]]]).filter(([, a]) => a);
   const hoje = new Date().toLocaleDateString('pt-BR');
   const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá, João! ${nome ? `Sou ${nome}, ` : ''}recebi o meu Raio-X Patrimonial (peça nº ${serie}) e quero conversar sobre a última página.`)}`;
@@ -79,6 +79,7 @@ export default function RaioX() {
                 <p><span>Prazo</span><b>{cheia[3]} meses</b></p>
                 <p><span>Renda mínima para liberar*</span><b>{brl(cheia[1] * 3)}</b></p>
               </> : <p className="rx-expl">Não há carta nesse valor.</p>}
+              {longo.cheia && <p className="rx-longo">Em {longo.cheia[3]} meses, o mesmo valor alcança {brl(longo.cheia[0])}, parcela de {brl(longo.cheia[1], true)}, com custo total maior.</p>}
             </div>
             <div>
               <p className="rx-k">Com ½ parcela</p>
@@ -87,6 +88,7 @@ export default function RaioX() {
               <p><span>Depois, a partir de</span><b>{brl(meia[1], true)}</b></p>
               <p><span>Prazo</span><b>{meia[3]} meses</b></p>
               <p><span>Renda mínima para liberar*</span><b>{brl(meia[1] * 3)}</b></p>
+              {longo.meia && <p className="rx-longo">Em {longo.meia[3]} meses, o mesmo valor alcança {brl(longo.meia[0])}, ½ parcela de {brl(longo.meia[2], true)} até a contemplação, com custo total maior.</p>}
             </div>
           </div>
           <p className="rx-segredo">A ½ parcela vale até a contemplação. Depois, a diferença é diluída nas parcelas restantes, o que aumenta a parcela, ou abatida do crédito.</p>

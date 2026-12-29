@@ -276,3 +276,5 @@
 .hi .rxh-valor input{flex:1 1 220px; min-height:52px; padding:0 14px; border-radius:12px; border:1px solid var(--fio-escuro); background:var(--marfim); color:var(--escuro); font:500 var(--t-texto) var(--sans)}
 .hi .rxh-valor .ag-erro{flex-basis:100%}
 .hi .rxh-res dl>div+div{padding-left:0; border-left:0; border-top:1px solid var(--fio-escuro); margin-top:12px}
+.hi .rxh-res dd.rxh-aviso{font-family:var(--sans); font-size:var(--t-nota); line-height:1.45; margin-top:8px}
+.hi .rxh-res .rxh-longo{font-weight:600; color:var(--escuro)}

@@ -1,3 +1,4 @@
+import { PRAZO_ALT } from './content';
 import { IMOVEL, VEICULO } from './lib/tabela.js';
 // Raio-X Patrimonial: as contas do presente lacrado, a partir das 5 respostas.
 // Fontes: tabela HS Consórcios (Gaia Group, nov/2026); Regulamento HS item 60.1 (renda de 3x o aporte);
@@ -71,7 +72,13 @@ export function calcula(r) {
   const fin = { entrada: c[0] * f.entrada, pmt, meses: f.meses, total: pmt * f.meses + c[0] * f.entrada, fonte: f.fonte };
   const total = totalConsorcio(c[1], c[3], tipo);
   const cons = { total, pct: (c[1] * c[3]) / c[0] - 1 }; // custo do grupo, sem o reajuste
-  return { tipo, bem, valorMes, c, cheia, meia, fin, cons };
+  // Prazo longo: só entra como aviso, quando alcança uma carta maior que a do prazo normal.
+  const alcanca = (i, atual) => Object.entries(PRAZO_ALT[tipo])
+    .map(([cred, a]) => [Number(cred), ...a])
+    .filter((l) => l[i] <= valorMes && l[0] > (atual ? atual[0] : 0))
+    .at(-1) || null;
+  const longo = { cheia: alcanca(1, cheia), meia: alcanca(2, meia) };
+  return { tipo, bem, valorMes, c, cheia, meia, longo, fin, cons };
 }
 
 export function jogadas(r, k) {
