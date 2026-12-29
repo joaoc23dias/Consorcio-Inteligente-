@@ -91,6 +91,7 @@ export default function RaioXHome() {
                 <a className="ci-link" href={res.link} target="_blank" rel="noopener" onClick={() => track('raiox_abrir', {})}>{C.abrir}</a>
               </div>
               <p className="ci-micro rxh-nota">{C.nota}{r.obj === 'renda' ? ' Renda do bem não garantida.' : ''}</p>
+              <button type="button" className="rxh-voltar" onClick={() => { setPasso(0); track('raiox_refazer', {}); }}>Mudar respostas</button>
               <RegistroRapido origem="raio-x" objetivo={rot('obj')} nomeInicial={nome} resumo={`Raio-X ${res.pNome}: carta de ${brl(res.k.c[0])}, parcela de ${brl(res.k.c[1], true)}, ${res.k.c[3]} meses.`} />
             </div>
           )}
