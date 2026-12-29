@@ -33,4 +33,8 @@ A branch `test/cloudflare-migration` é anterior a esta etapa. A migração prec
 - Envio real de teste, iPhone, Safari e leitor de tela.
 - Segundo aviso de lead (CallMeBot), domínio, títulos e medição do funil.
 - Cerca de 50 regras `!important` no CSS.
-- Sem registro de Skills executadas nesta etapa; houve um agente de revisão independente.
+- Régua dos Meses na seção Método (prevista na arquitetura, não implementada): aguarda decisão do João.
+
+## Conferência com Skills (29/12/2026)
+Executadas: web-design-guidelines, design-review e compliance-consorcio-gaia (aprovado; não é parecer jurídico).
+Corrigido: link do Raio-X no rodapé, previsto no mapa de páginas.

@@ -12,7 +12,7 @@ export default function Footer() {
           <Image src="/logo-gaia-vermelho.png" alt="Gaia Group Investimentos & Consórcios" width={78} height={62} />
         </div>
         <nav aria-label="Páginas" className="rodape-nav">
-          {[...PAGINAS, { href: '/duvidas', t: 'Dúvidas' }].map((p) => <a key={p.href} href={p.href}>{p.t}</a>)}
+          {[...PAGINAS, { href: '/#estrategia', t: 'Raio-X' }, { href: '/duvidas', t: 'Dúvidas' }].map((p) => <a key={p.href} href={p.href}>{p.t}</a>)}
         </nav>
         <div style={{ maxWidth: 640, fontSize: 12, color: 'var(--ink-muted)', lineHeight: 1.7 }}>
           <p style={{ margin: 0 }}>
