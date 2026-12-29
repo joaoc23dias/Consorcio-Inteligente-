@@ -2,7 +2,7 @@
 import { useEffect } from 'react';
 import { track } from '@vercel/analytics';
 import { Analytics } from '@vercel/analytics/react';
-import { guardaUtm } from './lead';
+import { guardaUtm } from './conversao/lead';
 
 // Animações de entrada ao rolar (desligadas para quem prefere menos movimento)
 // e registro de cliques nos botões de agendamento.

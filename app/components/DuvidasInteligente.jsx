@@ -1,13 +1,12 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { track } from '@vercel/analytics';
-import './../home-inteligente.css';
-import './../cartas-inteligente.css';
-import './../paginas-inteligente.css';
-import { WHATSAPP } from '../content';
+import '../home-inteligente.css';
+import '../cartas-inteligente.css';
+import '../paginas-inteligente.css';
 import { DUV as C } from './paginasCopy';
+import { linkWhats as wa } from '../lib/whatsapp';
 
-const wa = (t) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const norm = (s) => s.toLowerCase().replace(/½/g, 'meia ').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 export default function DuvidasInteligente() {

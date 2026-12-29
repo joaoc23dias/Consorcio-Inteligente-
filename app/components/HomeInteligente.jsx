@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import './../home-inteligente.css';
-import './../cinco-secoes.css';
+import '../home-inteligente.css';
+import '../cinco-secoes.css';
 import iniciar from './home/motor';
 import Abertura from './home/Abertura';
 import Metodo from './home/Metodo';

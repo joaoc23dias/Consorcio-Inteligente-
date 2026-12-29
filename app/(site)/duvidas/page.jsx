@@ -1,6 +1,6 @@
-import Migalhas from '../../components/Migalhas';
+import Migalhas from '../../components/layout/Migalhas';
 import { OG_BASE } from '../../content';
-import TopoPagina from '../../components/TopoPagina';
+import TopoPagina from '../../components/layout/TopoPagina';
 import DuvidasInteligente from '../../components/DuvidasInteligente';
 import FaqSchema from '../../components/FaqSchema';
 import { DUV } from '../../components/paginasCopy';

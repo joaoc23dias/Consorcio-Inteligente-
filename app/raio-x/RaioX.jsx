@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { calcula, perfil, jogadas, brl, decodifica, FAIXA, PERGUNTAS } from '../raiox';
 import { WHATSAPP, PRAZO_ALT, NOTA_PRAZO } from '../content';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
+import Header from '../components/layout/Header';
+import Footer from '../components/layout/Footer';
 
 // O Raio-X Patrimonial em 3 páginas A4. É o mesmo conteúdo do PDF que vai por e-mail;
 // aqui aparece na tela e pode ser salvo em PDF pela impressão do navegador.

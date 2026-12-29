@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';
 import { track } from '@vercel/analytics';
-import { WHATSAPP } from '../content';
+import { WHATSAPP } from '../../content';
 import { enviaLead, whatsValido, semPais, temLink } from './lead';
 
 // Contato opcional nos resultados do simulador, do Raio-X e das cartas.

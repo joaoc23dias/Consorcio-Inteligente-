@@ -1,6 +1,6 @@
-import Migalhas from '../../components/Migalhas';
+import Migalhas from '../../components/layout/Migalhas';
 import { OG_BASE } from '../../content';
-import SimuladorInteligente from '../../components/SimuladorInteligente';
+import SimuladorInteligente from '../../components/ferramentas/SimuladorInteligente';
 
 export const metadata = {
   title: 'Simulador de consórcio de imóvel e veículo HS | João Dias',

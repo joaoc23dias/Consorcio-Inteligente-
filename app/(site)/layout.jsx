@@ -1,7 +1,7 @@
-import Header from '../components/Header';
-import Footer from '../components/Footer';
-import BarraMobile from '../components/BarraMobile';
-import WhatsFlutuante from '../components/WhatsFlutuante';
+import Header from '../components/layout/Header';
+import Footer from '../components/layout/Footer';
+import BarraMobile from '../components/layout/BarraMobile';
+import WhatsFlutuante from '../components/layout/WhatsFlutuante';
 
 export default function SiteLayout({ children }) {
   return (

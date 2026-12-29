@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { GAIA, BC_URL } from '../content';
+import { GAIA, BC_URL } from '../../content';
 import { PAGINAS } from './Paginas';
 import Selos from './Selos';
 

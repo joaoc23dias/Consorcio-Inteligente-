@@ -1,15 +1,14 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { track } from '@vercel/analytics';
-import './../home-inteligente.css';
-import './../cartas-inteligente.css';
-import './../paginas-inteligente.css';
-import { WHATSAPP } from '../content';
-import { PERGUNTAS, calcula, perfil, brl, codifica, FAIXA } from '../raiox';
-import { RX as C } from './paginasCopy';
-import RegistroRapido from './RegistroRapido';
+import '../../home-inteligente.css';
+import '../../cartas-inteligente.css';
+import '../../paginas-inteligente.css';
+import { PERGUNTAS, calcula, perfil, brl, codifica, FAIXA } from '../../raiox';
+import { RX as C } from '../paginasCopy';
+import RegistroRapido from '../conversao/RegistroRapido';
+import { linkWhats as wa } from '../../lib/whatsapp';
 
-const wa = (t) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 
 // Exemplo mostrado antes de começar: respostas fictícias, valores calculados pela mesma tabela HS.
 const EXEMPLO = { obj: 'imovel', mes: '2', tempo: '3a', rec: '0', pri: 'seg' };

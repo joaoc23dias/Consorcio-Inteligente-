@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { track } from '@vercel/analytics';
-import { WHATSAPP } from '../content';
+import { WHATSAPP } from '../../content';
 
 const MSG = 'Olá, João! Vi o seu site e quero conversar sobre um diagnóstico patrimonial.';
 

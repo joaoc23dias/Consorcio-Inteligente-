@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { track } from '@vercel/analytics';
-import { WHATSAPP } from '../content';
+import { WHATSAPP } from '../../content';
 import { IconeWhats } from './WhatsFlutuante';
 
 export default function BarraMobile() {

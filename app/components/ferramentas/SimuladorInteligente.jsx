@@ -1,20 +1,18 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { track } from '@vercel/analytics';
-import './../home-inteligente.css';
-import './../cartas-inteligente.css';
-import './../paginas-inteligente.css';
-import { WHATSAPP, TABELA_HS, PRAZO_ALT, NOTA_PRAZO } from '../content';
-import { totalConsorcio } from '../raiox';
-import { SIM as C } from './paginasCopy';
+import '../../home-inteligente.css';
+import '../../cartas-inteligente.css';
+import '../../paginas-inteligente.css';
+import { TABELA_HS, PRAZO_ALT, NOTA_PRAZO } from '../../content';
+import { totalConsorcio } from '../../raiox';
+import { SIM as C } from '../paginasCopy';
 import LinhaBem from './LinhaBem';
-import RegistroRapido from './RegistroRapido';
+import RegistroRapido from '../conversao/RegistroRapido';
+import { linkWhats as wa } from '../../lib/whatsapp';
+import { preenche as fill, brl0, brl2 } from '../../lib/formatos';
 
-const brl0 = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
-const brl2 = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const mil = (v) => (v >= 1e6 ? `R$ ${(v / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mi` : `R$ ${Math.round(v / 1000)} mil`);
-const wa = (t) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
-const fill = (t, v) => t.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
 
 // Financiamento de referência (mesma base do Raio-X): Price, sem TR, seguros e tarifas.
 const FIN = { imovel: { taxa: 0.1099, meses: 360, entrada: 0.2 }, veiculo: { taxa: 0.2642, meses: 48, entrada: 0.2 } };

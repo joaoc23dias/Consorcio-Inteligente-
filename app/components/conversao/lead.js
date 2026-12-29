@@ -24,4 +24,4 @@ export function enviaLead(dados, aoLimitar) {
     .catch(() => false);
 }
 
-export { soDigitos, semPais, whatsValido, temLink } from '../lib/contato.js';
+export { soDigitos, semPais, whatsValido, temLink } from '../../lib/contato.js';

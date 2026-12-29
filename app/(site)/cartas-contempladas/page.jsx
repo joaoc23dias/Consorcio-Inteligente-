@@ -1,4 +1,4 @@
-import Migalhas from '../../components/Migalhas';
+import Migalhas from '../../components/layout/Migalhas';
 import { OG_BASE } from '../../content';
 import CartasInteligente from '../../components/CartasInteligente';
 import { META, COPY } from '../../components/cartasCopy';

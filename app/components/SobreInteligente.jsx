@@ -2,13 +2,13 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { track } from '@vercel/analytics';
-import './../home-inteligente.css';
-import './../cartas-inteligente.css';
-import './../paginas-inteligente.css';
-import { WHATSAPP, ESCRITORIOS } from '../content';
+import '../home-inteligente.css';
+import '../cartas-inteligente.css';
+import '../paginas-inteligente.css';
+import { ESCRITORIOS } from '../content';
 import { SOBRE as C } from './paginasCopy';
+import { linkWhats as wa } from '../lib/whatsapp';
 
-const wa = (t) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const mapsUrl = (e) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${e.endereco}, ${e.cidade}, SP`)}`;
 
 // Posição real das cidades (latitude e longitude), sem mapa de terceiros.

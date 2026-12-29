@@ -1,14 +1,13 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { track } from '@vercel/analytics';
-import './../home-inteligente.css';
-import './../cartas-inteligente.css';
-import { WHATSAPP } from '../content';
+import '../home-inteligente.css';
+import '../cartas-inteligente.css';
 import { COPY as C } from './cartasCopy';
-import RegistroRapido from './RegistroRapido';
+import RegistroRapido from './conversao/RegistroRapido';
+import { linkWhats as wa } from '../lib/whatsapp';
+import { preenche as fill } from '../lib/formatos';
 
-const wa = (t) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
-const fill = (t, v) => t.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
 
 function Seg({ opcoes, valor, onChange, rotulo, id }) {
   return (

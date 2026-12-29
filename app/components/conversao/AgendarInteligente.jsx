@@ -1,36 +1,16 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { track } from '@vercel/analytics';
-import './../home-inteligente.css';
-import './../cartas-inteligente.css';
-import './../paginas-inteligente.css';
-import { WHATSAPP, TABELA_HS, PRAZO_ALT } from '../content';
+import '../../home-inteligente.css';
+import '../../cartas-inteligente.css';
+import '../../paginas-inteligente.css';
+import { WHATSAPP, TABELA_HS, PRAZO_ALT } from '../../content';
 import { enviaLead, whatsValido, semPais, temLink } from './lead';
-import { AG as C } from './paginasCopy';
+import { diasUteis } from '../../lib/datas';
+import { brl0, brl2 } from '../../lib/formatos';
+import { AG as C } from '../paginasCopy';
 
 const OBJETIVOS = ['Imóvel', 'Veículo', 'Patrimônio'];
-function diasUteis() {
-  const hoje = new Date(); const d = new Date(hoje);
-  // Feriados nacionais (mês-dia). Os móveis precisam ser atualizados a cada ano.
-  const FIXOS = ['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-25'];
-  // Carnaval, Sexta-feira Santa e Corpus Christi são calculados a partir da Páscoa, para qualquer ano.
-  const moveis = (ano) => {
-    const a = ano % 19, b = Math.floor(ano / 100), c = ano % 100;
-    const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
-    const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
-    const m = Math.floor((a + 11 * h + 22 * l) / 451);
-    const pascoa = new Date(ano, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1);
-    return [-48, -47, -2, 60].map((n) => new Date(ano, pascoa.getMonth(), pascoa.getDate() + n).toDateString());
-  };
-  const feriado = (x) => { const md = `${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; return FIXOS.includes(md) || moveis(x.getFullYear()).includes(x.toDateString()); };
-  const amanha = new Date(hoje); amanha.setDate(hoje.getDate() + 1);
-  const proximo = () => {
-    do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0 || d.getDay() === 6 || feriado(d));
-    return d.toDateString() === amanha.toDateString() ? 'Amanhã' : d.toLocaleDateString('pt-BR', { weekday: 'long' }).replace(/^./, (c) => c.toUpperCase());
-  };
-  return [`${proximo()} às 9h`, `${proximo()} às 14h`];
-}
-
 export default function AgendarInteligente() {
   const [horarios, setHorarios] = useState(['Próximo dia útil às 9h', 'Dia útil seguinte às 14h']);
   const [objetivo, setObjetivo] = useState(OBJETIVOS[0]);
@@ -50,11 +30,9 @@ export default function AgendarInteligente() {
     const opcao = PRAZO_ALT[bem][linha[0]];
     const alt = opcao && Number(q.get('prazo')) === opcao[2] ? opcao : null;
     const [credito, integral, metade, prazo] = alt ? [linha[0], ...alt] : linha;
-    const f0 = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
-    const f2 = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 });
     const objetivoPlano = bem === 'imovel' ? 'Imóvel' : 'Veículo';
     setObjetivo(objetivoPlano);
-    setPlano({ objetivo: objetivoPlano, texto: `carta de ${f0(credito)} para ${objetivoPlano.toLowerCase()}, ${prazo} meses, ${q.get('cheia') ? `parcela cheia de ${f2(integral)}` : `½ parcela de ${f2(metade)}`}` });
+    setPlano({ objetivo: objetivoPlano, texto: `carta de ${brl0(credito)} para ${objetivoPlano.toLowerCase()}, ${prazo} meses, ${q.get('cheia') ? `parcela cheia de ${brl2(integral)}` : `½ parcela de ${brl2(metade)}`}` });
   }, []);
 
   // Os botões do simulador da home descem até aqui já com o plano montado,

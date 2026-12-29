@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { TABELA_HS, IMOVEL, VEICULO } from '../app/lib/tabela.js';
-import { whatsValido } from '../app/components/lead.js';
+import { whatsValido } from '../app/components/conversao/lead.js';
 import { POST } from '../app/api/lead/route.js';
 
 process.env.LEAD_WEBHOOK_URL = 'https://destino.teste/exec';
