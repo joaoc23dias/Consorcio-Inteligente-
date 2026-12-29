@@ -104,23 +104,16 @@ export const DUV = {
 export const RX = {
   h2: 'Em 5 perguntas, o seu Raio-X Patrimonial aparece aqui na tela',
   lead: 'Você conta o que quer conquistar, o crédito que deseja e o que tem para lance. O Raio-X mostra a parcela cheia e a ½ parcela dessa carta pela tabela HS e o perfil de estratégia que combina com você.',
-  cta: 'Começar o meu Raio-X', meta: '5 perguntas · menos de 1 minuto · resultado na tela',
-  prog: 'Pergunta {n} de {t}', voltar: 'Voltar uma pergunta',
   pronto: 'Feito com as suas 5 respostas e a tabela HS.',
-  credPh: 'Escolha o valor', credBt: 'Continuar', credErro: 'Escolha um valor da lista.',
   rCred: 'Crédito escolhido',
-  rCheia: 'Parcela cheia', rCheiaNota: '{m} meses; renda mínima de {r} para liberar o crédito',
+  rCheia: 'Parcela cheia', 
   rMeia: 'Com ½ parcela', rMeiaNota: 'até a contemplação; depois, a partir de {cheia} por mês',
   rMeiaExp: 'A ½ parcela vale até a contemplação. Depois, a diferença é diluída nas parcelas restantes, o que aumenta a parcela, ou abatida do crédito.',
-  rAlt: 'Também em {m} meses: parcela cheia de {p} ou ½ parcela de {h}, com custo total maior.',
   nomeL: 'Seu primeiro nome, para o Raio-X completo', nomePh: 'Opcional',
   abrir: 'Abrir o Raio-X completo', levar: 'Enviar meu Raio-X pelo WhatsApp',
   msg: 'Olá, João. Fiz o Raio-X Patrimonial no site: perfil {perfil}, carta de {credito}. Quero levar para o diagnóstico.',
   nota: 'Valores da tabela HS, sem o reajuste anual. Contemplação pela Loteria Federal ou por lance, sem data garantida.',
-  ficha: 'Raio-X Patrimonial', fichaAria: 'As suas respostas', fichaN: '{n} de 5', fichaOk: 'pronto',
-  campos: { obj: 'Objetivo', cred: 'Crédito', tempo: 'Prazo', rec: 'Para lance', pri: 'Prioridade' },
 };
-
 export const AG = {
   h2: 'Escolha o horário e receba o seu plano por escrito no mesmo dia do diagnóstico',
   lead: 'No diagnóstico patrimonial, presencial ou por vídeo e sem custo, eu monto com você o plano do seu objetivo. Se o consórcio não fizer sentido no seu caso, você ouve isso de mim.',

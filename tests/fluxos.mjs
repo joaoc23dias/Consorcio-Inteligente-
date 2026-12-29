@@ -47,11 +47,12 @@ const preenche = async (p) => {
   await p.check('#diagnostico input[name="ok"]');
 };
 const enviar = (p) => p.click('.ag-enviar');
-// Responde uma pergunta do Raio-X: botão, ou o crédito na lista.
-const responde = async (p, i, credito) => {
-  await p.waitForTimeout(450);
-  if (await p.locator('.rxh-valor').count()) { await p.selectOption('.rxh-valor select', credito || { index: 3 }); await p.click('.rxh-valor button'); return; }
-  await p.locator('.rxh-ops button').nth(i).click();
+// Raio-X ao vivo: escolhe o crédito no controle (posição na tabela) e marca uma opção de cada grupo.
+const credito = (p, pos) => p.locator('#rxh-credito').fill(String(pos));
+const marca = (p, grupo, i = 0) => p.locator(`label:has(input[name="rxh-${grupo}"])`).nth(i).click();
+const raiox = async (p, { pos = 3, resposta = 0 } = {}) => {
+  await credito(p, pos);
+  for (const g of ['tempo', 'rec', 'pri']) await marca(p, g, resposta);
 };
 
 test('todas as páginas abrem sem erro, com um h1 e sem rolagem lateral', async () => {
@@ -172,23 +173,28 @@ test('Simulador: leva a carta escolhida para o diagnóstico e registra contato',
 test('Raio-X: os seis objetivos chegam a um resultado', async () => {
   for (let objetivo = 0; objetivo < 6; objetivo++) {
     const { pagina, erros, fecha } = await abre('/');
-    await pagina.click('.rxh-inicio button');
-    const opcoes = await pagina.locator('.rxh-ops button').count();
-    if (objetivo >= opcoes) { await fecha(); assert.fail(`só há ${opcoes} objetivos`); }
-    await pagina.locator('.rxh-ops button').nth(objetivo).click();
-    for (let i = 1; i < 5; i++) await responde(pagina, 1);
+    await marca(pagina, 'obj', objetivo);
+    await raiox(pagina, { resposta: 1 });
     await pagina.locator('.rxh-res').waitFor();
-    assert.match(await texto(pagina, '.rxh-res'), /R\$/);
+    assert.match(await texto(pagina, '.rxh-painel'), /R\$/);
     assert.deepEqual(erros, []);
     await fecha();
   }
 });
 
+test('Raio-X: antes de mexer no crédito é só exemplo e nada vai para o formulário', async () => {
+  const { pagina, fecha } = await abre('/');
+  assert.match(await texto(pagina, '.rxh-cred'), /Exemplo/);
+  for (const g of ['tempo', 'rec', 'pri']) await marca(pagina, g);
+  assert.equal(await pagina.locator('.rxh-res').count(), 0);
+  assert.equal(await pagina.locator('.rxh [data-plano]').count(), 0);
+  await fecha();
+});
+
 test('Raio-X: o resultado vai junto para o formulário', async () => {
   const { pagina, leads, fecha } = await abre('/');
-  await pagina.click('.rxh-inicio button');
-  for (let i = 0; i < 5; i++) await responde(pagina, 0);
-  assert.match(await texto(pagina, '.rxh-res dl'), /Parcela cheia[\s\S]*Com ½ parcela/);
+  await raiox(pagina);
+  assert.match(await texto(pagina, '.rxh-leituras'), /Com ½ parcela[\s\S]*Renda mínima/);
   await pagina.click('.rxh-res >> text=Levar esta conta para o diagnóstico');
   assert.match(await texto(pagina, '.ag-plano'), /Raio-X: imóvel para morar/);
   // Barra do navegador recolhendo no celular não pode trocar a conta levada.
@@ -220,20 +226,29 @@ test('Início no celular: há agendar ou WhatsApp ao longo da página', async ()
   await fecha();
 });
 
-test('Raio-X: a lista só tem créditos da tabela, e o segundo prazo aparece onde existe', async () => {
-  for (const [credito, aparece] of [['1500000', true], ['300000', false]]) {
-    const { pagina, fecha } = await abre('/');
-    await pagina.click('.rxh-inicio button');
-    await responde(pagina, 0);
-    await pagina.waitForTimeout(450);
-    const lista = await pagina.locator('.rxh-valor option:not([disabled])').evaluateAll((o) => o.map((x) => Number(x.value)));
-    assert.equal(lista[0], 100000);
-    assert.equal(lista.at(-1), 1500000);
-    await responde(pagina, 0, credito);
-    for (let i = 2; i < 5; i++) await responde(pagina, 0);
-    const t = await texto(pagina, '.rxh-res');
-    if (aparece) assert.match(t, /Também em 240 meses: parcela cheia de R\$\s7\.749,00/);
-    else assert.doesNotMatch(t, /Também em/);
-    await fecha();
-  }
+test('Raio-X: o controle só passa por créditos da tabela, e o segundo prazo aparece onde existe', async () => {
+  const { pagina, fecha } = await abre('/');
+  const ultimo = Number(await pagina.getAttribute('#rxh-credito', 'max'));
+  await credito(pagina, 0);
+  assert.match(await texto(pagina, '.rxh-grande'), /^R\$\s100\.000$/);
+  assert.equal(await pagina.locator('input[name="rxh-prazo"]').count(), 0);
+  await credito(pagina, ultimo);
+  assert.match(await texto(pagina, '.rxh-grande'), /^R\$\s1\.500\.000$/);
+  await marca(pagina, 'prazo', 1);
+  await marca(pagina, 'modo', 1);
+  assert.match(await texto(pagina, '.rxh-leituras'), /R\$\s7\.749,00[\s\S]*240 meses/);
+  assert.equal(await pagina.locator('.rxh-regua rect').count(), 240);
+  await fecha();
+});
+
+test('Raio-X: a Régua recalcula a parcela depois do mês de exemplo', async () => {
+  const { pagina, fecha } = await abre('/');
+  await credito(pagina, 0); // carta de 100 mil: 683,20 cheia e 341,50 a meia, 180 meses
+  await pagina.locator('.rxh-mes input').fill('36');
+  // diluída: 683,20 + 341,70 x 36 / 144 = 768,63
+  assert.match(await texto(pagina, '.rxh-conta'), /341,50[\s\S]*768,6[23]/);
+  await marca(pagina, 'apos', 1);
+  // abatida: 100.000 - 341,70 x 36 = 87.699
+  assert.match(await texto(pagina, '.rxh-conta'), /683,20[\s\S]*87\.699/);
+  await fecha();
 });

@@ -126,8 +126,6 @@
   .hi.inicio5 .videos .video.principal{order:-1; grid-row:auto; margin-bottom:18px}
   .hi.inicio5 .videos .video.principal figcaption b{font-size:var(--t-sub)}
 }
-.hi .rxh-exemplo{margin:18px 0 0; font-size:var(--t-nota); line-height:1.55; color:var(--tx-claro2)}
-.hi .rxh-exemplo b{display:block; margin:2px 0 4px; font-family:var(--serif); font-weight:400; font-size:var(--t-titulo); color:var(--ouro-claro)}
 /* Ajustes da escala: títulos internos ficam no degrau de subtítulo */
 .hi.inicio5 .videos .video.principal figcaption b,.hi.inicio5 #metodo h3{font-size:var(--t-sub)}
 
@@ -147,23 +145,12 @@
 .inicio5 .hi-plano .quadro .grafico{margin-top:24px}
 @media (max-width:480px){.inicio5 .hi-plano .leitura,.inicio5 .hi-plano .leitura.hi-ouro,.inicio5 .hi-plano .leitura.credito{padding:12px 10px}}
 .inicio5 .hi-plano .b{transition:transform var(--t-muda) var(--ease-out),fill var(--t-muda) ease}
-.hi .rxh-pular{display:inline-flex; align-items:center; min-height:44px; margin-left:20px; font-size:var(--t-apoio); font-weight:600; text-decoration:underline; text-underline-offset:6px}
+.hi .rxh-pular{display:inline-flex; align-items:center; min-height:44px; margin-top:8px; font-size:var(--t-apoio); font-weight:600; text-decoration:underline; text-underline-offset:6px}
 .inicio5 .hi.rxh{padding-top:64px; padding-bottom:64px}
-@media (max-width:480px){.hi .rxh-pular{margin-left:0; display:flex}}
 @media (max-width:380px){.inicio5 .hi-plano .leituras{grid-template-columns:1fr}}
 
-/* Arquitetura aprovada: objetivos em duas colunas no celular; no Raio-X, ficha antes do botão */
+/* Arquitetura aprovada: objetivos em duas colunas no celular */
 @media (max-width:760px){.hi .entradas div{display:grid; grid-template-columns:1fr 1fr}.hi .entradas a:last-child{grid-column:1/-1}}
-@media (max-width:860px){
-  .hi.rxh .rxh-grade{display:flex; flex-direction:column; align-items:stretch}
-  .hi.rxh .rxh-esq{display:contents}
-  .hi.rxh .rxh-esq>*{order:3}
-  .hi.rxh .rxh-esq>h2{order:1}
-  .hi.rxh .rxh-esq>.rxh-lead{order:2}
-  .hi.rxh .rxh-ficha{order:4}
-  .hi.rxh .rxh-grade:has(.rxh-inicio) .rxh-esq>.rxh-inicio{order:5}
-}
-
 /* Ícones das entradas e "você leva" do método */
 .hi .entradas a{gap:8px}
 .hi .entradas a svg{flex:none; color:var(--ouro)}
