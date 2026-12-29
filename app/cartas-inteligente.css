@@ -24,7 +24,7 @@
 .hi .ci-veredito{margin-top:6px; padding-top:22px; border-top:1px solid var(--fio-claro); min-height:150px}
 .hi .ci-veredito h2{margin:0 0 8px; font-family:var(--serif); font-weight:400; font-size:var(--t-sub); line-height:1.08; color:var(--marfim)}
 .hi .ci-veredito p{margin:0; font-size:var(--t-apoio); line-height:1.6; color:var(--tx-claro); max-width:54ch}
-.hi .ci-veredito.hi-on>*{animation:ci-vem .32s var(--ease) both}
+.hi .ci-veredito.hi-on>*{animation:ci-vem var(--t-troca) var(--ease) both}
 .hi .ci-veredito.hi-on>p{animation-delay:.04s}
 .hi .ci-veredito.hi-on>.ci-acoes{animation-delay:.08s}
 @keyframes ci-vem{from{opacity:0; transform:translateY(6px)}}
@@ -39,10 +39,10 @@
 .hi .ci-palco{flex-direction:column}
 .hi .ci-doc{width:min(100%,380px); height:auto; overflow:visible}
 .hi .ci-doc .d-base{fill:var(--surface); stroke:rgba(15,44,36,.22); stroke-width:1.2}
-.hi .ci-doc .d-p *{fill:none; stroke:rgba(15,44,36,.18); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:stroke .5s ease}
+.hi .ci-doc .d-p *{fill:none; stroke:rgba(15,44,36,.18); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:stroke var(--t-troca) ease}
 .hi .ci-doc .d-p path,.hi .ci-doc .d-p circle{stroke-dasharray:600; stroke-dashoffset:0}
 .hi .ci-doc .d-p.on *{stroke:var(--ouro-tx)}
-.hi .ci-doc .d-p.on path,.hi .ci-doc .d-p.on circle{animation:ci-traco 1.1s var(--ease) both}
+.hi .ci-doc .d-p.on path,.hi .ci-doc .d-p.on circle{animation:ci-traco var(--t-troca) var(--ease) both}
 @keyframes ci-traco{from{stroke-dashoffset:600}}
 .hi .ci-palco .progresso{position:static; margin-top:18px}
 
@@ -90,7 +90,7 @@
 
 /* Crítica Impeccable (dez/2026) */
 .hi .ci-veredito{scroll-margin-bottom:110px}
-.hi .ci-veredito.hi-on>div>*{animation:ci-vem .32s var(--ease) both}
+.hi .ci-veredito.hi-on>div>*{animation:ci-vem var(--t-troca) var(--ease) both}
 .hi .ci-veredito.hi-on>div>p{animation-delay:.04s}
 .hi .ci-veredito.hi-on>div>.ci-acoes{animation-delay:.08s}
 .hi .ci-perg .seg{border-color:transparent; background:rgba(243,239,230,.05)}

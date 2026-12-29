@@ -135,7 +135,7 @@
 .hi .entradas{margin-top:24px; padding-top:16px; border-top:1px solid rgba(243,239,230,.18)}
 .hi .entradas p{margin:0 0 12px; font-size:var(--t-apoio); color:var(--tx-claro)}
 .hi .entradas div{display:flex; flex-wrap:wrap; gap:8px}
-.hi .entradas a{display:inline-flex; align-items:center; min-height:44px; padding:0 14px; border:1px solid rgba(243,239,230,.3); border-radius:12px; font-size:var(--t-apoio); font-weight:600; text-decoration:none; transition:border-color 160ms var(--ease-out),transform 160ms var(--ease-out)}
+.hi .entradas a{display:inline-flex; align-items:center; min-height:44px; padding:0 14px; border:1px solid rgba(243,239,230,.3); border-radius:12px; font-size:var(--t-apoio); font-weight:600; text-decoration:none; transition:border-color var(--t-toque) var(--ease-out),transform var(--t-toque) var(--ease-out)}
 .hi .entradas a:hover{border-color:var(--ouro)}
 .hi .entradas a:active{transform:scale(.98)}
 .inicio5 .hi-plano{background:#141B19; font-variant-numeric:tabular-nums}
@@ -146,7 +146,7 @@
 .inicio5 .hi-plano .quadro{margin-top:16px; background:#1D2624; border:1px solid #2F3B38; border-radius:12px; padding:14px 16px}
 .inicio5 .hi-plano .quadro .grafico{margin-top:24px}
 @media (max-width:480px){.inicio5 .hi-plano .leitura,.inicio5 .hi-plano .leitura.hi-ouro,.inicio5 .hi-plano .leitura.credito{padding:12px 10px}}
-.inicio5 .hi-plano .b{transition:transform 250ms var(--ease-out),fill 240ms ease}
+.inicio5 .hi-plano .b{transition:transform var(--t-muda) var(--ease-out),fill var(--t-muda) ease}
 .hi .rxh-pular{display:inline-flex; align-items:center; min-height:44px; margin-left:20px; font-size:var(--t-apoio); font-weight:600; text-decoration:underline; text-underline-offset:6px}
 .inicio5 .hi.rxh{padding-top:64px; padding-bottom:64px}
 @media (max-width:480px){.hi .rxh-pular{margin-left:0; display:flex}}
@@ -163,3 +163,35 @@
   .hi.rxh .rxh-ficha{order:4}
   .hi.rxh .rxh-grade:has(.rxh-inicio) .rxh-esq>.rxh-inicio{order:5}
 }
+
+/* Ícones das entradas e "você leva" do método */
+.hi .entradas a{gap:8px}
+.hi .entradas a svg{flex:none; color:var(--ouro)}
+.hi .metodo-etapas p.leva{font-size:var(--t-apoio)}
+.hi .metodo-etapas p.leva b{font-weight:600}
+
+/* Sala de ponta a ponta */
+:root .hi.inicio5 section#confia{padding-top:0}
+.hi.inicio5 .sala{max-width:none; aspect-ratio:21/9}
+@media (max-width:760px){.hi.inicio5 .sala{aspect-ratio:4/3}}
+
+/* Quem monta o plano ao lado dos relatos, sobre fundo mineral */
+.hi.inicio5 .quem-relatos{background:var(--papel)}
+.hi.inicio5 .conduz{background:transparent; color:var(--escuro)}
+.hi.inicio5 .conduz .bio,.hi.inicio5 .conduz .retrato p,.hi.inicio5 .conduz .acao p{color:var(--tx-escuro)}
+@media (min-width:981px){
+  .hi.inicio5 .quem-relatos{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:56px; align-items:start; padding:96px max(40px, calc((100% - 1200px) / 2))}
+  :root .hi.inicio5 .quem-relatos>section#conduz,:root .hi.inicio5 .quem-relatos>section#clientes{padding:0}
+  .hi.inicio5 .conduz-grade{grid-template-columns:minmax(0,1fr); gap:28px}
+  .hi.inicio5 .conduz .citacao{font-size:var(--t-titulo)}
+  .hi.inicio5 .conduz .retrato{max-width:340px}
+  .hi.inicio5 .videos{grid-template-columns:minmax(0,260px) minmax(0,1fr); column-gap:24px}
+  .hi.inicio5 .videos .video{grid-template-columns:64px minmax(0,1fr); gap:14px}
+  .hi.inicio5 .videos .video.principal figcaption b{font-size:var(--t-sub)}
+}
+
+/* Uma ação dourada por tela: o topo cede quando há outro botão à vista */
+:root body:has(.inicio5) .topo .btn.btn-sm{background:transparent; color:#F4EFE6; box-shadow:none; text-decoration:underline; text-underline-offset:6px}
+:root body.sem-primario:has(.inicio5) .topo .btn.btn-sm{background:var(--ouro); color:var(--ink); text-decoration:none}
+@media (min-width:981px){:root body:has(.inicio5):not(.sem-primario) .topo .btn.btn-sm{display:inline-block; line-height:44px}}
+.hi .legenda{flex-wrap:wrap} .hi .legenda .unidade{flex-basis:100%}

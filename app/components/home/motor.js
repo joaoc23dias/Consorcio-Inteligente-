@@ -112,19 +112,19 @@ export default function iniciar() {
   const mais = $('mais');
   mais.onclick = () => { const ab = mais.getAttribute('aria-expanded') !== 'true'; mais.setAttribute('aria-expanded', ab); $('bloco-modo').hidden = !ab; };
 
-  // uma barra por trimestre: legível em qualquer tela
+  // Régua dos Meses: um traço por mês do plano
   const svg = $('svg'), NS = 'http://www.w3.org/2000/svg';
-  let barras = [], G = 3;
+  let barras = [];
   function construir(onda) {
     controles();
-    const n = linha()[3]; G = innerWidth < 600 ? 6 : 3; const nTri = Math.ceil(n / G);
-    svg.setAttribute('viewBox', '0 0 ' + nTri * 10 + ' 100');
+    const n = linha()[3];
+    svg.setAttribute('viewBox', '0 0 ' + n + ' 100');
     svg.innerHTML = ''; barras = [];
-    for (let q = 0; q < nTri; q++) {
+    for (let q = 0; q < n; q++) {
       const r = document.createElementNS(NS, 'rect');
-      r.setAttribute('x', q * 10 + 1.6); r.setAttribute('width', 6.8); r.setAttribute('y', 0); r.setAttribute('height', 100);
+      r.setAttribute('x', q + .2); r.setAttribute('width', .6); r.setAttribute('y', 0); r.setAttribute('height', 100);
       r.setAttribute('class', 'b'); r.style.transform = 'scaleY(0)';
-      if (onda && !calmo) r.style.transitionDelay = Math.round(Math.pow(q / nTri, .7) * 300) + 'ms';
+      if (onda && !calmo) r.style.transitionDelay = Math.round(Math.pow(q / n, .7) * 300) + 'ms';
       svg.appendChild(r); barras.push(r);
     }
     $('bem').innerHTML = ICO[T[tipo].bem]; $('c-bem').innerHTML = ICO[T[tipo].bem];
@@ -137,7 +137,7 @@ export default function iniciar() {
   const correr = (el, alvo, fmt = brl) => {
     const de = Number(el.dataset.v || 0); el.dataset.v = alvo;
     if (calmo || primeira) { el.textContent = fmt(alvo); return; }
-    const t0 = performance.now(), D = 250;
+    const t0 = performance.now(), D = 250; // --t-muda
     const f = (t) => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(de + (alvo - de) * e); if (k < 1) requestAnimationFrame(f); };
     requestAnimationFrame(f);
   };
@@ -152,10 +152,8 @@ export default function iniciar() {
     const credito = cheia ? cred : (modo === 'diluir' ? cred : cred - dif);
     const max = Math.max(depois, inteira) * 1.12;
     barras.forEach((b, q) => {
-      let s = 0; const fim = Math.min(n, q * G + G);
-      for (let m = q * G; m < fim; m++) s += m < c ? antes : depois;
-      b.style.transform = 'scaleY(' + (s / (fim - q * G) / max).toFixed(4) + ')';
-      b.style.fill = fim <= c ? '#CDA662' : '#3B7A62';
+      b.style.transform = 'scaleY(' + ((q < c ? antes : depois) / max).toFixed(4) + ')';
+      b.style.fill = q < c ? '#CDA662' : '#3B7A62';
     });
     const g = $('grafico'), H = g.clientHeight, W = g.clientWidth;
     $('ref').style.top = (H - inteira / max * H) + 'px';
@@ -193,7 +191,7 @@ export default function iniciar() {
     if (atual >= 0) { const i = atual; atual = -1; passo(i); }
   }
   let largura = innerWidth;
-  addEventListener('resize', () => { if (innerWidth !== largura) { largura = innerWidth; fecharDef(); } if (!barras.length) return; if ((innerWidth < 600 ? 6 : 3) !== G) construir(false); else atualizar(); });
+  addEventListener('resize', () => { if (innerWidth !== largura) { largura = innerWidth; fecharDef(); } if (!barras.length) return; atualizar(); });
 
   // relógio do mês
   const R = 168, C = 200;

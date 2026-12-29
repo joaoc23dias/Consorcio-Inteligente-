@@ -162,7 +162,7 @@ export default function Plano() {
             {" "}
             <p className="legenda hi-num" aria-hidden="true">
               <i />
-              <span id="ref-txt" />
+              <span id="ref-txt" /><span className="unidade">Cada traço é um mês</span>
             </p>
             {" "}
           </div>

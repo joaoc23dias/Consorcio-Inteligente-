@@ -21,6 +21,17 @@ export default function HomeInteligente({ meio }) {
     ligado.current = true;
     iniciar();
   }, []);
+  // Uma ação dourada por tela: o botão do topo só fica dourado quando não há outro à vista.
+  useEffect(() => {
+    const vistos = new Set();
+    const marcar = () => document.body.classList.toggle('sem-primario', vistos.size === 0);
+    const obs = new IntersectionObserver((itens) => {
+      itens.forEach((i) => (i.isIntersecting ? vistos.add(i.target) : vistos.delete(i.target)));
+      marcar();
+    }, { rootMargin: '-72px 0px 0px 0px' });
+    document.querySelectorAll('main .bt-ouro, main .btn:not(.btn-sm), main button[type=submit]').forEach((el) => obs.observe(el));
+    return () => { obs.disconnect(); document.body.classList.remove('sem-primario'); };
+  }, []);
   return (
     <div className="hi inicio5">
       <Abertura />
@@ -28,8 +39,10 @@ export default function HomeInteligente({ meio }) {
       <Mes />
       <Plano />
       <Confia />
-      <Conduz />
-      <Clientes />
+      <div className="quem-relatos">
+        <Conduz />
+        <Clientes />
+      </div>
       {meio}
       <Flutuantes />
     </div>

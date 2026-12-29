@@ -9,7 +9,7 @@ html { color-scheme: light; -webkit-font-smoothing: antialiased; -webkit-tap-hig
 }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; overflow-x: hidden; }
 img { max-width: 100%; height: auto; display: block; }
-a { color: var(--green); transition: color .2s, background-color .2s, border-color .2s; }
+a { color: var(--green); transition: color var(--t-muda), background-color var(--t-muda), border-color var(--t-muda); }
 a:hover { color: var(--green-hover); }
 a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 .on-green a:focus-visible, .on-green button:focus-visible { outline-color: var(--gold-light); }
@@ -30,9 +30,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .label { font-size: var(--t-nota); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); }
 .num { font-variant-numeric: lining-nums tabular-nums; }
 .h1, .h2, .h3 { font-variant-numeric: lining-nums; }
-.btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 30px; border-radius: 999px; font-family: inherit; font-weight: 600; font-size: var(--t-apoio); letter-spacing: .03em; text-decoration: none; cursor: pointer; touch-action: manipulation; border: 1px solid transparent; text-align: center; transition: color .5s var(--ease), border-color .5s var(--ease), transform .25s var(--ease); }
+.btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 30px; border-radius: 999px; font-family: inherit; font-weight: 600; font-size: var(--t-apoio); letter-spacing: .03em; text-decoration: none; cursor: pointer; touch-action: manipulation; border: 1px solid transparent; text-align: center; transition: color var(--t-troca) var(--ease), border-color var(--t-troca) var(--ease), transform var(--t-muda) var(--ease); }
 /* Preenchimento que varre o botão no hover */
-.btn::before { content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; transform: scaleX(0); transform-origin: right center; transition: transform .7s var(--ease); }
+.btn::before { content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; transform: scaleX(0); transform-origin: right center; transition: transform var(--t-troca) var(--ease); }
 .btn:hover::before { transform: scaleX(1); transform-origin: left center; }
 .btn:active { transform: scale(.98); }
 .btn-pri { background: var(--green); color: var(--on-green); }
@@ -69,7 +69,7 @@ details[open] summary::after { content: '−'; }
 /* Linha do tempo do simulador */
 /* Entrada suave ao rolar (só com JavaScript e sem preferência por menos movimento) */
 /* Entrada suave das seções: cada bloco sobe e aparece em cascata */
-.reveal-on main section > .wrap > * { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1.1s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.reveal-on main section > .wrap > * { opacity: 0; transform: translateY(28px); transition: opacity var(--t-troca) var(--ease), transform var(--t-troca) var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
 .reveal-on main section > .wrap.in > * { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal-on main section > .wrap > * { opacity: 1; transform: none; transition: none; }
@@ -96,7 +96,7 @@ footer { padding: 56px 0 40px; }
   footer { padding-bottom: 96px; }
 }
 @media (max-width: 760px) {
-  .barra-mobile { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(247,247,243,.96); border-top: 1px solid var(--rule); transform: translateY(110%); transition: transform .5s cubic-bezier(.16,1,.3,1); }
+  .barra-mobile { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(247,247,243,.96); border-top: 1px solid var(--rule); transform: translateY(110%); transition: transform var(--t-troca) cubic-bezier(.16,1,.3,1); }
   .barra-mobile.on { transform: translateY(0); }
   .barra-mobile .btn-pri { flex: 1; justify-content: center; }
   .barra-wa { padding-left: 14px; padding-right: 14px; }
@@ -140,7 +140,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
   @keyframes sobe { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 }
 /* Formas coerentes com os botões em pílula */
-.input { border-radius: 10px; transition: border-color .3s var(--ease), box-shadow .3s var(--ease); }
+.input { border-radius: 10px; transition: border-color var(--t-troca) var(--ease), box-shadow var(--t-troca) var(--ease); }
 .input:focus { border-color: var(--green); box-shadow: 0 0 0 4px rgba(30,74,61,.08); }
 /* Cartas: etiqueta do card e bloco de garantias */
 .garantia { padding: 36px 32px 8px; display: flex; flex-direction: column; }
@@ -200,7 +200,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 @media (prefers-reduced-motion: no-preference) {
   /* título entra palavra por palavra: o único momento coreografado da página */
   @keyframes palavra { from { transform: translateY(105%); } to { transform: none; } }
-   .mesa-ctas { animation: sobe 1s var(--ease) both; }
+   .mesa-ctas { animation: sobe var(--t-troca) var(--ease) both; }
   .mesa-ctas { animation-delay: .95s; }
 }
 /* ============ TIPOGRAFIA: Schibsted Grotesk em toda a página ============ */
@@ -218,10 +218,10 @@ summary { font-weight: 550; }
 /* ============ CARTAS: capa com imagem ============ */
 /* ============ FECHAMENTO: a mesa como convite ============ */
 /* ============ WHATSAPP em verde ============ */
-.whats-flutuante { isolation: isolate; position: fixed; right: 24px; bottom: 24px; z-index: 45; display: inline-flex; align-items: center; gap: 0; height: 60px; padding: 0 17px; border-radius: 999px; background: #25D366; color: var(--surface); text-decoration: none; box-shadow: 0 14px 30px -10px rgba(37,211,102,.6), 0 4px 10px rgba(0,0,0,.12); transition: gap .5s var(--ease), padding .5s var(--ease), transform .3s var(--ease), background-color .3s; }
+.whats-flutuante { isolation: isolate; position: fixed; right: 24px; bottom: 24px; z-index: 45; display: inline-flex; align-items: center; gap: 0; height: 60px; padding: 0 17px; border-radius: 999px; background: #25D366; color: var(--surface); text-decoration: none; box-shadow: 0 14px 30px -10px rgba(37,211,102,.6), 0 4px 10px rgba(0,0,0,.12); transition: gap var(--t-troca) var(--ease), padding var(--t-troca) var(--ease), transform var(--t-troca) var(--ease), background-color var(--t-troca); }
 .whats-flutuante:hover { color: var(--surface); background: #1EBE5A; gap: 10px; padding: 0 22px 0 18px; }
-.whats-flutuante:active { transform: scale(.97); }
-.whats-texto { max-width: 0; overflow: hidden; white-space: nowrap; font-weight: 600; font-size: var(--t-apoio); transition: max-width .5s var(--ease); }
+.whats-flutuante:active { transform: scale(.98); }
+.whats-texto { max-width: 0; overflow: hidden; white-space: nowrap; font-weight: 600; font-size: var(--t-apoio); transition: max-width var(--t-troca) var(--ease); }
 .whats-flutuante:hover .whats-texto, .whats-flutuante:focus-visible .whats-texto { max-width: 220px; }
 .whats-flutuante:focus-visible { outline: 2px solid #1EBE5A; outline-offset: 3px; }
 @media (max-width: 760px) {
@@ -313,7 +313,7 @@ body { font-feature-settings: normal; }
 /* Fase 2: navegação em páginas */
 .topo .nav a[aria-current="page"] { color: var(--surface); box-shadow: inset 0 -1px 0 var(--gold-light); padding-bottom: 4px; }
 .menu-botao { display: none; position: relative; width: 44px; height: 44px; border: 1px solid rgba(205,166,98,.35); border-radius: 50%; background: transparent; cursor: pointer; }
-.menu-botao span { position: absolute; left: 13px; right: 13px; height: 1.5px; background: var(--marfim); transition: transform .35s var(--ease); }
+.menu-botao span { position: absolute; left: 13px; right: 13px; height: 1.5px; background: var(--marfim); transition: transform var(--t-troca) var(--ease); }
 .menu-botao span:first-child { top: 17px; }
 .menu-botao span:last-child { top: 25px; }
 .menu-botao[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
@@ -347,7 +347,7 @@ body { font-feature-settings: normal; }
 .sec { padding: 112px 0; }
 .cred { padding: 112px 0; }
 @media (max-width: 760px) { .sec, .cred { padding: 64px 0; } }
-.whats-flutuante { transition: gap .5s var(--ease), padding .5s var(--ease), transform .4s var(--ease), opacity .4s var(--ease), background-color .3s; }
+.whats-flutuante { transition: gap var(--t-troca) var(--ease), padding var(--t-troca) var(--ease), transform var(--t-troca) var(--ease), opacity var(--t-troca) var(--ease), background-color var(--t-troca); }
 .whats-flutuante.oculto { opacity: 0; transform: translateY(16px); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .whats-flutuante { transition: none; } }
 
@@ -505,7 +505,7 @@ summary::after { color: var(--green); }
 
 /* friso dourado da segurança: Você, Gaia Group e HS Consórcios ligados na ordem da negociação */
 .garantia { position: relative; }
-.garantia::before { content: ''; position: absolute; top: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--surface); border: 1px solid rgba(205,166,98,.7); transition: background .5s var(--ease), box-shadow .5s var(--ease); }
+.garantia::before { content: ''; position: absolute; top: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--surface); border: 1px solid rgba(205,166,98,.7); transition: background var(--t-troca) var(--ease), box-shadow var(--t-troca) var(--ease); }
 .garantia:first-child::before { left: -4px; }
 .garantia:not(:first-child)::before { left: 28px; }
 @media (max-width: 960px) {
@@ -583,7 +583,7 @@ html { scroll-padding-top: 84px; scroll-padding-bottom: 100px; }
 
 /* Entrada única do topo: só na primeira pintura, título e painel sobem de leve */
 @media (prefers-reduced-motion: no-preference) {
-   .plano { animation: topo2-sobe .7s var(--ease-out) both; }
+   .plano { animation: topo2-sobe var(--t-troca) var(--ease-out) both; }
   .plano { animation-delay: .12s; }
 }
 @keyframes topo2-sobe { from { opacity: 0; transform: translateY(14px); } }
@@ -736,3 +736,6 @@ a.marca{min-height:44px}
 /* Design system: linha de até 68 caracteres */
 :root .hi :is(.hi-nota,.aviso,.ag-agenda,.ci-gaveta,.ci-micro,.ci-hint,.pi-comp-nota,.nota-seg),:root .hi .fontes li,:root .hi .fontes li p,:root .hi footer p,:root .hi .wrap > p,:root .hi .row p,:root .wrap.texto p,:root .wrap.texto li{max-width:51ch}
 :root .wrap.row p{max-width:51ch}
+
+/* Tempos de animação do design system */
+:root{--t-toque:160ms; --t-muda:250ms; --t-troca:300ms}
