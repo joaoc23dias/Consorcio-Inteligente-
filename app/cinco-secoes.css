@@ -49,12 +49,25 @@
 .hi .metodo-etapas li::before{display:block; margin-bottom:12px; font-size:var(--t-sub)}
 .hi .metodo-etapas h3{font-size:var(--t-sub)}
 
+.hi .metodo-esq{background:linear-gradient(90deg,transparent 88%,rgba(14,20,17,.1)); padding:clamp(28px,5vw,72px)}
+.hi .metodo-esq .metodo-capa{padding:0; background:none}
 .hi .regua{margin:32px 0 0}
-.hi .regua-tracos{display:flex; justify-content:space-between; align-items:flex-end; height:44px}
-.hi .regua-tracos i{width:2px; height:100%; background:#8AA398}
-.hi .regua-tracos i.ate{background:var(--ouro)}
+.hi .regua svg{display:block; width:100%; height:44px; fill:#8AA398}
+.hi .regua rect.ate{fill:var(--ouro)}
+.hi .regua-etapa,.hi .regua-curta{display:none}
 .hi .regua-pontas{display:flex; justify-content:space-between; margin-top:8px; font-size:var(--t-nota); color:var(--ink-soft); font-variant-numeric:tabular-nums}
 .hi .regua figcaption{margin-top:12px; font-size:var(--t-nota); line-height:1.6; color:var(--ink-soft)}
+@media (max-width:860px){
+  .hi .metodo-livro{display:block; overflow:clip}
+  .hi .metodo-esq{display:contents}
+  .hi .metodo-esq .metodo-capa{padding:clamp(28px,5vw,72px) clamp(28px,5vw,72px) 0; border-bottom:0}
+  .hi .regua{position:sticky; top:72px; z-index:2; margin:16px 0 0; padding:12px clamp(28px,5vw,72px); background:var(--marfim); border-bottom:1px solid var(--fio-escuro)}
+  .hi .regua svg{height:28px}
+  .hi .regua-etapa{display:block; margin:0 0 8px; font-size:var(--t-apoio); font-weight:700; color:var(--ink)}
+  .hi .regua-longa{display:none}
+  .hi .regua-curta{display:inline}
+  .hi .regua figcaption{margin-top:4px}
+}
 
 /* 03 Simulador de previdência (awwwards) e Linear: um painel de produto, entradas à esquerda, número grande e gráfico à direita */
 .inicio5 .hi-topo{background:var(--ink)}

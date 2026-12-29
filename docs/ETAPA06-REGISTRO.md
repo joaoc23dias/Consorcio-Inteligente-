@@ -33,7 +33,7 @@ A branch `test/cloudflare-migration` é anterior a esta etapa. A migração prec
 - Envio real de teste, iPhone, Safari e leitor de tela.
 - Segundo aviso de lead (CallMeBot), domínio, títulos e medição do funil.
 - Cerca de 50 regras `!important` no CSS.
-- Régua do Método no celular: a arquitetura fala em "marcar a posição"; hoje é fixa. Aguarda decisão do João.
+- Régua do Método: um traço por mês; no celular fica presa no topo e marca a etapa (aprovado pelo João).
 
 ## Conferência com Skills (29/12/2026)
 Executadas: web-design-guidelines, design-review e compliance-consorcio-gaia (aprovado; não é parecer jurídico).
