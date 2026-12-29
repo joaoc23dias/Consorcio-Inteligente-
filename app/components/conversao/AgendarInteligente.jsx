@@ -111,15 +111,11 @@ export default function AgendarInteligente() {
     <section className="hi ag" id="diagnostico" aria-labelledby="ag-t">
       <div className="ag-grade">
         <div className="ag-texto">
-          <h2 id="ag-t" className="hi-h2">{C.h2}</h2>
+          <h3 id="ag-t" className="hi-h2">{C.h2}</h3>
           <p className="ag-lead">{C.lead}</p>
           <p className="ag-leva-t">{C.levaT}</p>
           <ul className="ag-leva">{C.leva.map((x) => <li key={x}>{x}</li>)}</ul>
           <p className="ag-agenda">{C.agenda}</p>
-          <figure className="ag-prova">
-            <blockquote>“Assim que eu vi que deu certo, que funcionava, eu fiz mais três cartas”</blockquote>
-            <figcaption>Paulo, corretor de seguros e investidor. Relato individual: contemplação por sorteio ou lance, sem data garantida.</figcaption>
-          </figure>
         </div>
         <form className="ag-form" onChange={(e) => { setEnviado(null); const c = e.target.name; setErros((x) => (x[c] ? { ...x, [c]: undefined } : x)); }} onClickCapture={(e) => { if (e.target.closest('.seg button')) setEnviado(null); }} noValidate onSubmit={enviar}>
           {planoValido && <p className="plano-vindo ag-plano" role="status">{C.plano.replace('{plano}', planoValido)}</p>}

@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { calcula, perfil, jogadas, brl, decodifica, FAIXA, PERGUNTAS } from '../raiox';
+import { calcula, perfil, jogadas, brl, decodifica, textoMes, respostaValida, PERGUNTAS } from '../raiox';
 import { WHATSAPP, PRAZO_ALT, NOTA_PRAZO } from '../content';
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
@@ -25,13 +25,14 @@ export default function RaioX() {
   let d = null;
   try { d = decodifica(codigo); } catch { d = null; }
   // O link é editável por qualquer pessoa: só aceitamos respostas que o questionário oferece.
-  const valido = d && d.r && PERGUNTAS.every((p) => p.op.some(([v]) => v === d.r[p.id])) && typeof d.serie === 'string' && /^\d{5}$/.test(d.serie);
-  if (!valido) return (
+  const valido = d && d.r && PERGUNTAS.every((p) => respostaValida(p, d.r[p.id])) && typeof d.serie === 'string' && /^\d{5}$/.test(d.serie);
+  const k = valido ? calcula(d.r) : null;
+  if (!valido || !k.c) return (
     <>
       <Header />
       <main id="conteudo" className="rx-vazio">
         <div>
-          <h1>Este Raio-X não foi encontrado</h1>
+          <h1>{valido ? `Com ${brl(k.valorMes)} por mês, não há carta na tabela da HS` : 'Este Raio-X não foi encontrado'}</h1>
           <p>Responda 5 perguntas e monte o seu agora.</p>
           <p><a className="rx-vazio-bt" href="/#estrategia">Fazer o meu Raio-X</a></p>
         </div>
@@ -46,38 +47,51 @@ export default function RaioX() {
   try { guardado = window.localStorage.getItem(`rx-nome-${serie}`) || ''; } catch { guardado = ''; }
   const nome = nomeLimpo(guardado);
   const titulo = nome ? `Raio-X Patrimonial de ${nome}` : 'Seu Raio-X Patrimonial';
-  const k = calcula(r);
   const [pNome, pTxt] = perfil(r);
-  const { c, fin, cons, meia, bem } = k;
-  const alt = PRAZO_ALT[k.tipo][c[0]];
+  const { c, fin, cons, cheia, meia, bem } = k;
+  const alts = [cheia, meia].filter((l, i, a) => l && a.findIndex((x) => x && x[0] === l[0]) === i).map((l) => [l[0], PRAZO_ALT[k.tipo][l[0]]]).filter(([, a]) => a);
   const hoje = new Date().toLocaleDateString('pt-BR');
   const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá, João! ${nome ? `Sou ${nome}, ` : ''}recebi o meu Raio-X Patrimonial (peça nº ${serie}) e quero conversar sobre a última página.`)}`;
-  const selo = [0, 1, 2, 3, 4].map((i) => <circle key={i} cx="60" cy="60" r={14 + i * 10} fill="none" stroke="#C9A86A" strokeWidth="1" strokeDasharray="1.5 3.2" opacity={0.55 + i * 0.09} />);
-
   return (
     <main className="rx">
       <div className="rx-barra"><span>{titulo}</span><button type="button" onClick={() => window.print()}>Salvar em PDF</button></div>
 
       <section className="rx-pag rx-capa">
         <div className="rx-cab"><span>Peça nº {serie}</span><span>Preparado em {hoje}</span></div>
-        <svg className="rx-selo" viewBox="0 0 120 120" aria-hidden="true">{selo}<circle cx="60" cy="60" r="4" fill="#C9A86A" /></svg>
+        <p className="assinatura-c rx-marca">
+          <span className="ac-txt"><span className="ac-nome">JOÃO DIAS</span><span className="ac-tag">Consórcio Inteligente</span></span>
+          <span className="ac-fio" aria-hidden="true" />
+          <img src="/hi/cerebro-ouro.svg" alt="" width="34" height="34" />
+        </p>
         <div className="rx-topo">
           <p className="rx-k">Raio-X Patrimonial</p>
           <h1>{nome ? `${nome}, este` : 'Este'} documento foi montado com as suas cinco respostas</h1>
           <p className="rx-sub">Perfil patrimonial: <b>{pNome}</b>. {pTxt}</p>
         </div>
         <div className="rx-valor">
-          <p className="rx-k">A carta que combina com a sua parcela mensal</p>
-          <p className="rx-numero">{brl(c[0])}</p>
-          <p className="rx-expl">é a carta para {bem} que a sua faixa mensal ({FAIXA[r.mes]}) comporta pela tabela da HS Consórcios. O crédito sai na contemplação, sem data garantida.</p>
-          <div className="rx-trio">
-            <div><span>Parcela mensal</span><b>{brl(c[1], true)}</b></div>
-            <div><span>Prazo</span><b>{c[3]} meses</b></div>
-            <div><span>Renda mínima para liberar*</span><b>{brl(c[1] * 3)}</b></div>
+          <p className="rx-expl">O que o seu valor mensal ({textoMes(r.mes)}) comporta em carta para {bem}, pela tabela da HS Consórcios. O crédito sai na contemplação, sem data garantida.</p>
+          <div className="rx-cartas">
+            <div>
+              <p className="rx-k">Com parcela cheia</p>
+              {cheia ? <>
+                <p className="rx-numero">{brl(cheia[0])}</p>
+                <p><span>Parcela mensal</span><b>{brl(cheia[1], true)}</b></p>
+                <p><span>Prazo</span><b>{cheia[3]} meses</b></p>
+                <p><span>Renda mínima para liberar*</span><b>{brl(cheia[1] * 3)}</b></p>
+              </> : <p className="rx-expl">Não há carta nesse valor.</p>}
+            </div>
+            <div>
+              <p className="rx-k">Com ½ parcela</p>
+              <p className="rx-numero">{brl(meia[0])}</p>
+              <p><span>Até a contemplação</span><b>{brl(meia[2], true)}</b></p>
+              <p><span>Depois, a partir de</span><b>{brl(meia[1], true)}</b></p>
+              <p><span>Prazo</span><b>{meia[3]} meses</b></p>
+              <p><span>Renda mínima para liberar*</span><b>{brl(meia[1] * 3)}</b></p>
+            </div>
           </div>
-          <p className="rx-segredo"><b>Mesma carta com ½ parcela:</b> <b>{brl(c[2], true)}</b> por mês até a contemplação. Depois, a diferença é diluída nas parcelas restantes, o que aumenta a parcela, ou abatida do crédito.</p>
-          {alt && <p className="rx-segredo"><b>Também existe em {alt[2]} meses:</b> parcela de <b>{brl(alt[0], true)}</b>, com renda mínima de {brl(alt[0] * 3)}. {NOTA_PRAZO[k.tipo]}</p>}
-          <p className="rx-segredo"><b>* Regra de liberação do crédito:</b> a administradora só libera o crédito para quem tem renda líquida de pelo menos 3 vezes a parcela, podendo somar a do cônjuge.{meia && meia[0] > c[0] && <> Com ½ parcela de <b>{brl(meia[2], true)}</b> até a contemplação, dá para chegar a uma carta de <b>{brl(meia[0])}</b>. Depois da contemplação, a parcela passa a ser de pelo menos {brl(meia[1], true)}, com renda mínima de {brl(meia[1] * 3)}. Esse caminho é desenhado no diagnóstico.</>}</p>
+          <p className="rx-segredo">A ½ parcela vale até a contemplação. Depois, a diferença é diluída nas parcelas restantes, o que aumenta a parcela, ou abatida do crédito.</p>
+          {alts.map(([credito, a]) => <p key={credito} className="rx-segredo"><b>{brl(credito)} também existe em {a[2]} meses:</b> parcela cheia de <b>{brl(a[0], true)}</b> ou ½ de <b>{brl(a[1], true)}</b>. {NOTA_PRAZO[k.tipo]}</p>)}
+          <p className="rx-segredo"><b>* Regra de liberação do crédito:</b> a administradora só libera o crédito para quem tem renda líquida de pelo menos 3 vezes a parcela cheia, podendo somar a do cônjuge.</p>
         </div>
         <div className="rx-linha"><div><b>João Dias</b>Especialista em consórcio estratégico</div><div><b>Gaia Group</b>Investimentos e Consórcios</div><div><b>HS Consórcios</b>Grupo Herval, autorizada pelo Banco Central</div></div>
         <div className="rx-rod"><span>Documento pessoal e informativo</span><span>1 de 3</span></div>
@@ -89,7 +103,7 @@ export default function RaioX() {
         <h2>Carta de {brl(c[0])}: consórcio e financiamento lado a lado</h2>
         <div className="rx-faixa">
           <div><h3>Financiamento bancário</h3><p><span>Entrada</span><b>{brl(fin.entrada)}</b></p><p><span>Por mês, {fin.meses} meses</span><b>{brl(fin.pmt, true)}</b></p><p><span>Total desembolsado</span><b>{brl(fin.total)}</b></p></div>
-          <div className="nos"><h3>Consórcio estratégico</h3><p><span>Entrada</span><b>Nenhuma</b></p><p><span>Por mês, {c[3]} meses</span><b>{brl(c[1], true)}</b></p><p><span>Total desembolsado</span><b>{brl(cons.total)}</b></p></div>
+          <div className="nos"><h3>Consórcio estratégico</h3><p><span>Entrada</span><b>Nenhuma</b></p>{!cheia && <p><span>½ parcela até a contemplação</span><b>{brl(c[2], true)}</b></p>}<p><span>{cheia ? 'Por mês' : 'Parcela cheia'}, {c[3]} meses</span><b>{brl(c[1], true)}</b></p><p><span>Total desembolsado</span><b>{brl(cons.total)}</b></p></div>
         </div>
         <p className="rx-honesto">A conta honesta tem dois lados: o financiamento entrega o {bem} agora, e no consórcio o crédito chega na contemplação, sem data garantida. Por isso a pergunta certa é como chegar antes.</p>
         <p className="rx-cap" style={{ marginTop: '9mm' }}>A jogada para chegar antes</p>

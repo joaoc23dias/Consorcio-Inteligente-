@@ -47,6 +47,12 @@ const preenche = async (p) => {
   await p.check('#diagnostico input[name="ok"]');
 };
 const enviar = (p) => p.click('.ag-enviar');
+// Responde uma pergunta do Raio-X: botão, ou o valor digitado.
+const responde = async (p, i, valor = '1500') => {
+  await p.waitForTimeout(450);
+  if (await p.locator('.rxh-valor').count()) { await p.fill('.rxh-valor input', valor); await p.click('.rxh-valor button'); return; }
+  await p.locator('.rxh-ops button').nth(i).click();
+};
 
 test('todas as páginas abrem sem erro, com um h1 e sem rolagem lateral', async () => {
   for (const largura of [320, 390, 768, 1366]) {
@@ -170,10 +176,7 @@ test('Raio-X: os seis objetivos chegam a um resultado', async () => {
     const opcoes = await pagina.locator('.rxh-ops button').count();
     if (objetivo >= opcoes) { await fecha(); assert.fail(`só há ${opcoes} objetivos`); }
     await pagina.locator('.rxh-ops button').nth(objetivo).click();
-    for (let i = 1; i < 5; i++) {
-      await pagina.waitForTimeout(450);
-      await pagina.locator('.rxh-ops button').nth(1).click();
-    }
+    for (let i = 1; i < 5; i++) await responde(pagina, 1);
     await pagina.locator('.rxh-res').waitFor();
     assert.match(await texto(pagina, '.rxh-res'), /R\$/);
     assert.deepEqual(erros, []);
@@ -184,11 +187,8 @@ test('Raio-X: os seis objetivos chegam a um resultado', async () => {
 test('Raio-X: o resultado vai junto para o formulário', async () => {
   const { pagina, leads, fecha } = await abre('/');
   await pagina.click('.rxh-inicio button');
-  for (let i = 0; i < 5; i++) {
-    await pagina.waitForTimeout(450);
-    await pagina.locator('.rxh-ops button').first().click();
-  }
-  assert.match(await texto(pagina, '.rxh-meia'), /Mesma carta com ½ parcela: R\$\s[\d.]+,\d{2}/);
+  for (let i = 0; i < 5; i++) await responde(pagina, 0);
+  assert.match(await texto(pagina, '.rxh-res dl'), /Com parcela cheia[\s\S]*Com ½ parcela/);
   await pagina.click('.rxh-res >> text=Levar esta conta para o diagnóstico');
   assert.match(await texto(pagina, '.ag-plano'), /Raio-X: imóvel para morar/);
   // Barra do navegador recolhendo no celular não pode trocar a conta levada.
@@ -199,5 +199,35 @@ test('Raio-X: o resultado vai junto para o formulário', async () => {
   await enviar(pagina);
   await pagina.locator('.ag-feito').waitFor();
   assert.match(leads[0].respostas['Simulação'], /Raio-X/);
+  await fecha();
+});
+
+test('Raio-X: valor entre a ½ parcela e a cheia mostra só a ½; abaixo disso não há carta', async () => {
+  for (const [valor, esperado] of [['400', /não há carta nesse valor[\s\S]*R\$\s100\.000/], ['300', /não há carta na tabela/]]) {
+    const { pagina, fecha } = await abre('/');
+    await pagina.click('.rxh-inicio button');
+    await responde(pagina, 0);
+    await responde(pagina, 0, valor);
+    for (let i = 2; i < 5; i++) await responde(pagina, 0);
+    assert.match(await texto(pagina, '.rxh-res'), esperado);
+    await fecha();
+  }
+});
+
+test('Início no celular: há agendar ou WhatsApp ao longo da página', async () => {
+  const { pagina, fecha } = await abre('/');
+  const altura = await pagina.evaluate(() => document.body.scrollHeight);
+  const vazios = [];
+  for (let y = 0; y < altura - 844; y += 400) {
+    await pagina.evaluate((v) => scrollTo(0, v), y);
+    await pagina.waitForTimeout(250);
+    const n = await pagina.evaluate(() => [...document.querySelectorAll('a,button')].filter((e) => {
+      if (!/agendar|diagn|whats|wa\.me|escolher hor|enviar|pedido/i.test((e.textContent || '') + (e.href || ''))) return false;
+      const r = e.getBoundingClientRect();
+      return r.width > 2 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden';
+    }).length);
+    if (!n) vazios.push(y);
+  }
+  assert.deepEqual(vazios, []);
   await fecha();
 });

@@ -11,7 +11,7 @@ export default function Conduz() {
         </div>
         <div>
           {" "}
-          <h2 id="t4" className="citacao">Quem vai montar o seu plano</h2>
+          <h3 id="t4" className="citacao">Quem vai montar o seu plano</h3>
           {" "}
           <p className="bio">
             Sou João Dias, especialista em consórcio estratégico na Gaia Group, representante exclusiva da HS Consórcios. Atendo clientes de Mococa e região que querem casa própria, veículo, crédito para a empresa ou formar patrimônio.

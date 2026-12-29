@@ -13,10 +13,11 @@ export function diasUteis() {
     return [-48, -47, -2, 60].map((n) => new Date(ano, pascoa.getMonth(), pascoa.getDate() + n).toDateString());
   };
   const feriado = (x) => { const md = `${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; return FIXOS.includes(md) || moveis(x.getFullYear()).includes(x.toDateString()); };
-  const amanha = new Date(hoje); amanha.setDate(hoje.getDate() + 1);
   const proximo = () => {
     do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0 || d.getDay() === 6 || feriado(d));
-    return d.toDateString() === amanha.toDateString() ? 'Amanhã' : d.toLocaleDateString('pt-BR', { weekday: 'long' }).replace(/^./, (c) => c.toUpperCase());
+    // Sempre com a data, para o horário não mudar de sentido quando o lead é lido depois.
+    const dia = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'][d.getDay()];
+    return `${dia}, ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
   };
   return [`${proximo()} às 9h`, `${proximo()} às 14h`];
 }

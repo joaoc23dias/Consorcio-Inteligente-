@@ -110,6 +110,7 @@ export async function POST(req) {
     whatsapp: whatsapp.length >= 10 && whatsapp.length <= 11 ? `55${whatsapp}` : whatsapp,
     cidade: semLink(d.cidade, 80),
     email: limpa(d.email, 120).toLowerCase(),
+    // (validado logo abaixo: o que não for e-mail, ou trouxer link antes do @, não segue)
     origem: semLink(d.origem, 40) || 'site',
     respostas: Object.fromEntries(Object.entries(d.respostas || {}).slice(0, 10).map(([k, v]) => [semLink(k, 40), semLink(v, 200)])),
     pagina: semLink(d.pagina, 200),
@@ -119,7 +120,8 @@ export async function POST(req) {
   };
 
   const zapOk = lead.whatsapp.startsWith('55') && whatsValido(lead.whatsapp);
-  const emailOk = emailValido(lead.email);
+  const emailOk = emailValido(lead.email) && !temLink(lead.email.split('@')[0]);
+  if (!emailOk) lead.email = '';
   if (!lead.nome || temLink(lead.nome) || !(zapOk || emailOk) || !lead.consentimento) {
     return Response.json({ ok: false, erro: 'dados' }, { status: 422 });
   }

@@ -5,11 +5,11 @@ export default function Mes() {
       {" "}
       <div className="mes-cab">
         {" "}
-        <h2 id="t2" className="hi-h2">
+        <h3 id="t2" className="hi-h2">
           {"O que acontece com a sua "}
           <button type="button" className="termo" data-t="cota">cota</button>
           {" todo mês"}
-        </h2>
+        </h3>
         {" "}
         <p>Do vencimento até o crédito na compra do bem.</p>
         {" "}

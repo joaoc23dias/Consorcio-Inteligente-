@@ -7,7 +7,7 @@ export default function Clientes() {
         {" "}
         <div>
           {" "}
-          <h2 id="t3" className="hi-h2">Clientes contam como usaram o consórcio</h2>
+          <h3 id="t3" className="hi-h2">Clientes contam como usaram o consórcio</h3>
           {" "}
           <p className="clientes-lead">Uns montam patrimônio, outros vendem a carta depois da contemplação ou usam o crédito no bem. Ouça cada um.</p>
           {" "}

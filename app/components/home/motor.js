@@ -225,15 +225,21 @@ export default function iniciar() {
     { rootMargin: matchMedia('(max-width:980px)').matches ? '-60% 0px -30% 0px' : '-45% 0px -45% 0px' });
   passos.forEach((p) => io.observe(p));
 
-  // WhatsApp fixo no celular depois do título
-  const fixo = $('fixo'); let passouTitulo = false; const vis = new Set();
-  const conferir = () => fixo.classList.toggle('hi-on', passouTitulo && vis.size === 0);
-  new IntersectionObserver(([e]) => { passouTitulo = !e.isIntersecting && e.boundingClientRect.top < 0; conferir(); }).observe($('t1'));
-  new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); conferir(); })
-    .observe(document.querySelector('#plano .acao'));
-  ['grafico'].forEach((id) => new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); conferir(); }).observe($(id)));
-  new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); conferir(); }).observe(document.querySelector('.leituras'));
-  document.querySelectorAll('#conduz .acao, #estrategia, #diagnostico').forEach((el) => new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); conferir(); }).observe(el));
+  // Barra fixa do celular: agendar e WhatsApp em qualquer ponto depois do topo.
+  // Sai de cima do formulário; o botão só fica dourado quando não há outro dourado à vista.
+  const fixo = $('fixo'), fa = $('fixo-a'), topo = document.querySelector('.hi section'), form = document.querySelector('#diagnostico .ag-form'), plano = $('plano');
+  let noTopo = true;
+  const conferir = () => {
+    // fora do caminho enquanto o formulário ocupa a parte de baixo da tela
+    const f = form.getBoundingClientRect();
+    const noForm = f.top < innerHeight && f.bottom > innerHeight * 0.45;
+    fixo.classList.toggle('hi-on', !noTopo && !noForm);
+    // "com este plano" só depois que a pessoa passou pela simulação
+    fa.textContent = plano.getBoundingClientRect().top < innerHeight / 2 ? 'Escolher horário com este plano' : 'Agendar diagnóstico';
+  };
+  new IntersectionObserver(([e]) => { noTopo = e.isIntersecting; conferir(); }, { rootMargin: '-70% 0px 0px 0px' }).observe(topo);
+  let tique = 0;
+  addEventListener('scroll', () => { if (!tique) tique = requestAnimationFrame(() => { tique = 0; conferir(); }); }, { passive: true });
 
   document.querySelectorAll('.vplay').forEach((bt) => bt.onclick = () => { const box = bt.parentElement, v = box.querySelector('video'), fig = box.parentElement; if (!fig.classList.contains('principal')) { fig.parentElement.querySelectorAll('.video').forEach((f) => f.classList.toggle('principal', f === fig)); document.querySelectorAll('.hi video').forEach((o) => { o.controls = false; o.parentElement.classList.remove('tocando'); }); requestAnimationFrame(() => box.scrollIntoView({ block: 'nearest' })); } v.controls = true; box.classList.add('tocando'); document.querySelectorAll('.hi video').forEach((o) => { if (o !== v) o.pause(); }); v.play(); v.focus(); });
 

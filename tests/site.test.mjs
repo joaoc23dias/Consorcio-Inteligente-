@@ -28,6 +28,13 @@ test('página de erro do destino não conta como entrega', async () => {
   resposta = () => new Response('ok');
 });
 test('link no nome é recusado', async () => assert.equal((await envia({ nome: 'site.com.br' })).status, 422));
+test('link no campo de e-mail não chega ao destino', async () => {
+  for (const email of ['https://golpe.example/pix', 'www.golpe.com@x.com']) {
+    recebido = null;
+    await envia({ email, whatsapp: '19998187561' });
+    assert.equal(recebido.email, '', email);
+  }
+});
 test('WhatsApp', () => { assert.ok(whatsValido('(19) 99818-7567')); assert.ok(!whatsValido('(19) 99999-9999')); });
 
 // A tabela HS é escrita num único arquivo (app/lib/tabela.js).

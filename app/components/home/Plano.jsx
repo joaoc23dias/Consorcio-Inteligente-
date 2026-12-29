@@ -78,7 +78,7 @@ export default function Plano() {
         {" "}
         <div className="hi-plano" role="region" aria-labelledby="t-plano">
           {" "}
-          <h2 className="hi-plano-titulo hi-num" id="t-plano">Imóvel de R$ 300 mil</h2>
+          <h3 className="hi-plano-titulo hi-num" id="t-plano">Imóvel de R$ 300 mil</h3>
           {" "}
           <p className="plano-sub">
             <span id="v-sub">Tabela HS · 200 meses</span>

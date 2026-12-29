@@ -26,6 +26,7 @@ export default function Privacidade() {
             <h2>Quais dados coletamos</h2>
             <ul>
               <li>Os que você informa nos formulários: nome, WhatsApp, cidade, objetivo e horário preferido para contato.</li>
+              <li>O valor mensal que você digita no Raio-X. Ele vai no link do seu documento e, quando você decide enviar o resultado, também na mensagem ou no contato.</li>
               <li>As respostas do Raio-X Patrimonial, do simulador e das perguntas da página de cartas, quando você decide enviá-las pelo WhatsApp ou deixar o seu contato.</li>
               <li>A página de onde o contato foi enviado e, se houver, a campanha de origem (parâmetros UTM).</li>
               <li>Os valores que você escolhe no simulador, quando decide enviá-los pelo WhatsApp ou deixar o seu contato.</li>
@@ -35,6 +36,7 @@ export default function Privacidade() {
 
             <h2>Para que usamos</h2>
             <ul>
+              <li>Barrar envios automáticos e repetidos: o envio passa pela verificação anti-robô da Vercel (BotID), que analisa dados técnicos do navegador, e o endereço IP e o contato informado são usados por alguns minutos para limitar a quantidade de envios.</li>
               <li>Entrar em contato para agendar e realizar o seu diagnóstico patrimonial.</li>
               <li>Apresentar propostas de consórcio administradas pela HS Consórcios, quando você pedir.</li>
               <li>Melhorar o site e o atendimento.</li>
@@ -49,6 +51,12 @@ export default function Privacidade() {
               Quando você envia um formulário, o contato passa pelo servidor do site (Vercel), é registrado em uma planilha do Google e gera um aviso por e-mail para o nosso atendimento. Se a entrega falhar, os dados do envio ficam temporariamente no registro técnico do servidor, para que o atendimento não se perca. A mensagem de WhatsApp que se abre em seguida só é enviada se você confirmar. O envio do formulário só acontece depois que você marca a autorização.
             </p>
 
+            <h2>O que fica guardado no seu navegador</h2>
+            <p>O primeiro nome digitado no Raio-X fica salvo só no seu aparelho, para aparecer no documento, até você apagar os dados do navegador. A campanha de origem (parâmetros UTM) fica salva enquanto a aba está aberta.</p>
+
+            <h2>Dados fora do Brasil</h2>
+            <p>Os fornecedores do site e do atendimento, como a Vercel e o Google, podem armazenar e processar dados em servidores fora do Brasil.</p>
+
             <h2>Por quanto tempo guardamos</h2>
             <p>Pelo tempo necessário ao atendimento ou ao cumprimento de obrigações legais. Depois disso, os dados são eliminados ou anonimizados.</p>
 
@@ -57,7 +65,7 @@ export default function Privacidade() {
               Você pode pedir, a qualquer momento, confirmação do tratamento, acesso, correção, eliminação dos dados, informação sobre compartilhamento e revogação do consentimento. Basta {temEmail ? `escrever para ${GAIA.email} ou ` : ''}chamar no WhatsApp {whats}.
             </p>
 
-            <p style={{ marginTop: 40, fontSize: 13 }}>Última atualização: 28/12/2026.</p>
+            <p style={{ marginTop: 40, fontSize: 13 }}>Última atualização: 29/12/2026.</p>
           </div>
         </section>
   );
