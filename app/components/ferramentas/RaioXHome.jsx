@@ -86,7 +86,7 @@ export default function RaioXHome() {
               <label className="rxh-nome"><span className="rotulo">{C.nomeL}</span><input value={nome} onChange={(e) => setNome(Array.from(e.target.value).slice(0, 18).join(''))} placeholder={C.nomePh} autoComplete="given-name" /></label>
               <div className="ci-acoes">
                 <a className="bt bt-ouro" href={wa(C.msg.replace('{perfil}', res.pNome).replace('{credito}', brl(res.k.c[0])).replace('{mes}', FAIXA[r.mes] || ''))} target="_blank" rel="noopener noreferrer">{C.levar}</a>
-                <a className="ci-link" href="#diagnostico" data-plano={res.plano}>Levar esta conta para o diagnóstico</a>
+                <a className="ci-link" href="#diagnostico" data-plano={res.plano} data-origem="raiox">Levar esta conta para o diagnóstico</a>
                 <a className="ci-link" href={res.link} target="_blank" rel="noopener" onClick={() => track('raiox_abrir', {})}>{C.abrir}</a>
               </div>
               <p className="ci-micro rxh-nota">{C.nota}{r.obj === 'renda' ? ' Renda do bem não garantida.' : ''}</p>

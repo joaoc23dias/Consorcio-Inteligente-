@@ -43,7 +43,9 @@ export default function AgendarInteligente() {
     const leva = (e) => {
       const a = e.target.closest('a[data-plano]');
       if (!a) return;
-      daHome.current = true; aplica(a.dataset.plano); track('simulacao_diagnostico', { origem: 'home' });
+      // Só a conta do simulador acompanha as trocas seguintes; a do Raio-X fica como foi levada.
+      const origem = a.dataset.origem || 'home';
+      daHome.current = origem === 'home'; aplica(a.dataset.plano); track('simulacao_diagnostico', { origem });
     };
     const mudou = (e) => { if (daHome.current) aplica(e.detail); };
     document.addEventListener('click', leva);
