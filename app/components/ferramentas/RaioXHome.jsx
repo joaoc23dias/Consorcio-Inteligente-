@@ -82,6 +82,7 @@ export default function RaioXHome() {
               <dl>
                 <div><dt>{C.rCheia}</dt><dd className="hi-num">{brl(res.k.c[0])}<small>{C.rCheiaNota.replace('{p}', brl(res.k.c[1], true)).replace('{m}', res.k.c[3]).replace('{r}', brl(res.k.c[1] * 3))}</small></dd></div>
               </dl>
+              <p className="rxh-meia">{C.rMesma.replace('{p}', brl(res.k.c[2], true))}</p>
               {res.k.meia && res.k.meia[0] > res.k.c[0] && <p className="rxh-meia">{C.rMeiaLinha.replace('{c}', brl(res.k.meia[0])).replace('{p}', brl(res.k.meia[2], true)).replace('{cheia}', brl(res.k.meia[1], true)).replace('{r}', brl(res.k.meia[1] * 3))}</p>}
               <label className="rxh-nome"><span className="rotulo">{C.nomeL}</span><input value={nome} onChange={(e) => setNome(Array.from(e.target.value).slice(0, 18).join(''))} placeholder={C.nomePh} autoComplete="given-name" /></label>
               <div className="ci-acoes">

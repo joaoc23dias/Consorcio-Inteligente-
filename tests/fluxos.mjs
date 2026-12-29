@@ -188,6 +188,7 @@ test('Raio-X: o resultado vai junto para o formulário', async () => {
     await pagina.waitForTimeout(450);
     await pagina.locator('.rxh-ops button').first().click();
   }
+  assert.match(await texto(pagina, '.rxh-meia'), /Mesma carta com ½ parcela: R\$\s[\d.]+,\d{2}/);
   await pagina.click('.rxh-res >> text=Levar esta conta para o diagnóstico');
   assert.match(await texto(pagina, '.ag-plano'), /Raio-X: imóvel para morar/);
   // Barra do navegador recolhendo no celular não pode trocar a conta levada.

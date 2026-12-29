@@ -108,6 +108,7 @@ export const RX = {
   prog: 'Pergunta {n} de {t}', voltar: 'Voltar uma pergunta',
   pronto: 'Feito com as suas 5 respostas e a tabela HS.',
   rCheia: 'A carta que combina com a sua parcela mensal', rCheiaNota: 'parcela cheia de {p}, {m} meses; renda mínima de {r} para liberar o crédito',
+  rMesma: 'Mesma carta com ½ parcela: {p} por mês até a contemplação. Depois, a diferença é diluída nas parcelas restantes, o que aumenta a parcela, ou abatida do crédito.',
   rMeiaLinha: 'Com ½ parcela, dá para chegar a uma carta de {c}: {p} por mês até a contemplação e, depois, a partir de {cheia} por mês, com renda mínima de {r}. Isso é desenhado no diagnóstico.',
   rMeia: 'Crédito com ½ parcela', rMeiaNota: '½ parcela de {p} até a contemplação',
   nomeL: 'Seu primeiro nome, para o Raio-X completo', nomePh: 'Opcional',

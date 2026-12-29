@@ -75,6 +75,7 @@ export default function RaioX() {
             <div><span>Prazo</span><b>{c[3]} meses</b></div>
             <div><span>Renda mínima para liberar*</span><b>{brl(c[1] * 3)}</b></div>
           </div>
+          <p className="rx-segredo"><b>Mesma carta com ½ parcela:</b> <b>{brl(c[2], true)}</b> por mês até a contemplação. Depois, a diferença é diluída nas parcelas restantes, o que aumenta a parcela, ou abatida do crédito.</p>
           {alt && <p className="rx-segredo"><b>Também existe em {alt[2]} meses:</b> parcela de <b>{brl(alt[0], true)}</b>, com renda mínima de {brl(alt[0] * 3)}. {NOTA_PRAZO[k.tipo]}</p>}
           <p className="rx-segredo"><b>* Regra de liberação do crédito:</b> a administradora só libera o crédito para quem tem renda líquida de pelo menos 3 vezes a parcela, podendo somar a do cônjuge.{meia && meia[0] > c[0] && <> Com ½ parcela de <b>{brl(meia[2], true)}</b> até a contemplação, dá para chegar a uma carta de <b>{brl(meia[0])}</b>. Depois da contemplação, a parcela passa a ser de pelo menos {brl(meia[1], true)}, com renda mínima de {brl(meia[1] * 3)}. Esse caminho é desenhado no diagnóstico.</>}</p>
         </div>
